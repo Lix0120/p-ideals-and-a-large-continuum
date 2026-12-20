@@ -1,5 +1,5 @@
 ## Abstract
 
-Guzmán and Todorčević ask whether the $P$-ideal dichotomy implies $2^{\aleph_0}\leq\aleph_2$. Let $\kappa$ be supercompact. For every cardinal $\lambda>\kappa$ with $\operatorname{cf}(\lambda)\geq\kappa$, we propose a model of the $P$-ideal dichotomy with $\kappa=\aleph_2$ and $2^{\aleph_0}=\lambda$. The forcing also preserves every ground model Luzin set.
+Guzmán and Todorčević ask whether the $P$-ideal dichotomy implies $2^{\aleph_0}\leq\aleph_2$. Let $\kappa$ be supercompact. For every cardinal $\lambda>\kappa$ with $\mathrm{cf}(\lambda)\geq\kappa$, we propose a model of the $P$-ideal dichotomy with $\kappa=\aleph_2$ and $2^{\aleph_0}=\lambda$. The forcing also preserves every ground model Luzin set.
 
 We first obtain the dichotomy for $\aleph_1$-generated $P$-ideals on $\omega_1$. We then use a supercompact embedding to obtain the dichotomy on arbitrary sets.
