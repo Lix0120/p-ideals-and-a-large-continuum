@@ -41,13 +41,13 @@ dichotomy on arbitrary sets.
 
 \section{The dichotomy}
 Let $X$ be a set and $\I$ an ideal with
-$[X]^{<\omega}\subseteq\I\subseteq[X]^{\leq\aleph_0}$. We allow $\I=[X]^{\leq\aleph_0}$.
+$[X]^{<\omega}\subseteq\I\subseteq[X]^{\leq\aleph_0}$.
 Let $a\subseteq^*b$ mean $|a\sm b|<\aleph_0$. Define
 \[
   \I^\perp=\{Y\subseteq X:(\forall a\in\I)\ |a\cap Y|<\aleph_0\},\hspace{1em}
   \sigma(\I^\perp)=\{\textstyle\bigcup_n Y_n:(Y_n)_{n<\omega}\in(\I^\perp)^\omega\}.
 \]
-Let $\I$ be a $P$-ideal if
+We say that $\I$ is a $P$-ideal if
 \[
  (\forall (a_n)_{n<\omega}\in\I^\omega)\
  (\exists b\in\I)(\forall n<\omega)\ a_n\subseteq^*b.
@@ -59,8 +59,8 @@ and each $P$-ideal $\I$ on $X$, exactly one of the following holds.
   \hspace{1em}\text{or}\hspace{1em}
   X\in\sigma(\I^\perp).
 \]
-Let $H$ be homogeneous for $\I$ if $[H]^{\leq\aleph_0}\subseteq\I$.
-For every $Y\in\I^\perp$, $[H\cap Y]^{\aleph_0}\subseteq
+We say that $H$ is homogeneous for $\I$ if $[H]^{\leq\aleph_0}\subseteq\I$.
+For each homogeneous $H$ and every $Y\in\I^\perp$, $[H\cap Y]^{\aleph_0}\subseteq
 \I\cap[Y]^{\aleph_0}=\varnothing$.
 Thus, if $X=\bigcup_n Y_n$ with $Y_n\in\I^\perp$,
 $|H|\leq\sum_n|H\cap Y_n|\leq\aleph_0$.
@@ -73,11 +73,11 @@ $\pid$ implies $2^{\aleph_0}\leq\aleph_2$.
 Theorem~\ref{full} is the proposed negative answer assuming
 the consistency of a supercompact cardinal.
 
-Let $\I$ be $\aleph_1$-generated if
+We say that $\I$ is $\aleph_1$-generated if
 $(\exists\mathcal A\in[\I]^{\leq\aleph_1})\
 \I=\bigcup_{a\in\mathcal A}\mathcal P(a)$.
-Let a Luzin set be an uncountable subset of $\omega^\omega$
-whose intersection with every meager set is countable.
+We say that an uncountable subset of $\omega^\omega$ is a Luzin set
+if its intersection with every meager set is countable.
 \begin{theorem}\label{main}
 Assume $\ch$ and let $\lambda>\aleph_2$ be a cardinal with $\lambda^{\aleph_1}=\lambda$. There is a countably closed $\aleph_2$-cc forcing $\C$ and a $\C$-name for a ccc forcing $S$ such that $\C*S$ preserves every ground model Luzin set and forces
 \[
@@ -91,12 +91,11 @@ By Proposition~\ref{diagonal} we take the old preparations first.
 Asper\'o and Golshani~\cite[Theorem~2.5 and Corollary~2.21(6)]{AG}
 obtain the consistency of the dichotomy for $\aleph_1$-generated
 $P$-ideals on $\om$ with $2^{\aleph_0}>\aleph_2$.
-In Theorem~\ref{main} we also preserve the ground model Luzin sets.
 Neeman~\cite{Nee} obtains the consistency of the open coloring
 axiom on spaces of size less than the continuum with an
 arbitrarily large continuum.
 
-Let $a\in(\pwr)^{\om}$ be a tower if $(\forall\xi<\om)(\forall\zeta<\xi)\ a_\zeta\subseteq^*a_\xi$. Define
+We say that $a\in(\pwr)^{\om}$ is a tower if $(\forall\xi<\om)(\forall\zeta<\xi)\ a_\zeta\subseteq^*a_\xi$. Define
 \[
   \I(a)=\{b\in\pwr:(\exists\xi<\om)\ b\subseteq^* a_\xi\}.
 \]
@@ -127,7 +126,7 @@ Then, $\tau^{\dot H}[G_R]=\tau[\dot H[G_R]]$ by induction and the forcing theore
 A complete embedding preserves order and incompatibility and
 takes maximal antichains to maximal antichains.
 For each complete suborder $P$ of $R$ and every $q\in R$,
-let $p\in P$ be a reduction of $q$ if
+we say that $p\in P$ is a reduction of $q$ if
 $(\forall u\leq_P p)\ u\parallel_R q$.
 For each complete embedding $e:P\to R$, let $H=e^{-1}[G_R]$.
 For each dense suborder $P\subseteq R$, $G_P=G_R\cap P$ and
@@ -135,7 +134,7 @@ $G_R=\{r\in R:(\exists p\in G_P)\ p\leq_R r\}$.
 The cut at $\alpha$ includes exactly the stages $\xi<\alpha$.
 
 Use the same symbol for a name and its value. For each formula $\varphi$,
-let $\tau'$ have default $u$ off $\varphi$ if
+we say that $\tau'$ has default $u$ off $\varphi$ if
 $1_P\f[(\varphi\to\tau'=\tau)\land(\neg\varphi\to\tau'=\check u)]$.
 Use trivial entries off the support and representatives of names
 for conditions up to forced equality. For each name $U$ for a subset
@@ -185,7 +184,7 @@ define in the $S$-extension
  (\forall (b_i)_{i<d}\in\textstyle\prod_{i<d}\I_{t_i})\
             |F\cap\textstyle\prod_{i<d}b_i|<\aleph_0
 \end{equation}
-for every $F\subseteq\om^d$. Let $F$ be small if $F\in\J_{\vec t}$.
+for every $F\subseteq\om^d$. We say that $F$ is small if $F\in\J_{\vec t}$.
 Then, $\J_{(t)}=\I_t^\perp$ with $\om^1=\om$.
 Smallness is absolute for fixed $F$ and towers since
 $\prod_i b_i\subseteq\prod_i(a_{t_i,\alpha}\cup E)$
@@ -445,8 +444,8 @@ A stronger prefix decides each finite assignment in $[E_t\sqcup Z]^{<\omega}$,
 so the words are dense. At limits use Jech~\cite[Theorem~16.9]{Jech}.
 
 For every countable $A\subseteq S_\delta$, let $T=\bigcup_{a\in A}\operatorname{supp}(a)$.
-For each $t\in T$, let $B_t^0$ be the countable set of Section~5
-at $\{a(t):a\in A\}$ using $\eta$ above all possible values by the ccc.
+For each $t\in T$, define $A^t=\{a(t):a\in A\}$. Let $B_t^0$ be the countable set of Section~5
+at $A^t$ using $\eta$ above all possible values by the ccc.
 For each $b\in B_t^0$ and $a\in A$, choose a maximal antichain $Y_{b,a}$ in
 $\{u\leq a\restr t:u\f b\parallel_{\K_t}a(t)\}$.
 By induction choose $C_t$ by \eqref{cat} in $S_t$ at $Y=\bigcup_{b,a}Y_{b,a}$, countable by the ccc. Define
@@ -455,7 +454,7 @@ By induction choose $C_t$ by \eqref{cat} in $S_t$ at $Y=\bigcup_{b,a}Y_{b,a}$, c
 \]
 For every $p\in S_\delta$, use $1$ if $T\cap\operatorname{supp}(p)=\varnothing$.
 Otherwise, let $t=\max(T\cap\operatorname{supp}(p))$.
-Let $A^t=\{a(t):a\in A\}$. By Section~5 choose $b\in B_t^0$ and
+By Section~5 choose $b\in B_t^0$ and
 $p'\leq p\restr t$ with $p'\f A^t(b)\subseteq A^t(p(t))$.
 Choose $c\in C_t$ with $Y(c)\subseteq Y(p')$.
 For each $a\in A(c\cup\{(t,b)\})$, a common extension restricted to $t$ is
@@ -463,7 +462,7 @@ compatible with some $u\in Y_{b,a}$ by maximality.
 Then, $u\parallel c$, so $u\parallel p'$. A common extension of $u,p'$ forces
 $a(t)\parallel_{\K_t}p(t)$. Above $t$ the supports are disjoint, so $a\parallel p$.
 
-The rows determine the preparation filter $H$. Let $H_{<t}=H\cap\C_t$. For each $p\in\C_\delta$,
+For each $\C_\delta$-generic $H$ and every $t<\delta$, let $H_{<t}=H\cap\C_t$. For each $p\in\C_\delta$,
 \begin{equation}\label{memall}
  p\in H\ \Longleftrightarrow\
  (\forall t\in\operatorname{supp}(p))\ r_t\leq p(t)[H_{<t}].
@@ -491,7 +490,7 @@ Antichains and tower comparisons agree by Section~2.
 
 Every preparation name of a nice tower name has a code.
 For every $p\in\C_\delta$ and $t\in\operatorname{supp}(p)$,
-let $f$ be bad if it disagrees with $r^{p(t)}$ or violates \eqref{avoid}
+we say that $f$ is bad if it disagrees with $r^{p(t)}$ or violates \eqref{avoid}
 on legal nonblank entries at a test of $p(t)$. By the row bound there are $\leq\aleph_1$ possible $f$.
 Choose $A_{t,f}$ maximal among antichains in $\{q\in\C_t:q\f f\text{ is bad}\}$
 with trivial default for $p(t)$. Define recursively
@@ -593,7 +592,7 @@ For each $(\vec t,F)$ in $m$, use $(F',\eta)$ at $\alpha$ with
  F'=\{v\restr J:v\in F,\ (\forall i\in d\sm J)\ v_i\in
  \{x_{\beta,\xi}:\xi\in U_\beta\sm\eta\}\}.
 \]
-Use $F'=F$ at $J=d$. Otherwise, $\beta\in I_L(\alpha)\sm B$ and $F'$ is small
+If $J\ne d$, $\beta\in I_L(\alpha)\sm B$ and $F'$ is small
 by Section~7. Interchange $L,R$ to define $p_R(m)$.
 By \eqref{memall}, $p_D(m)\in H$ iff the rows agree below $\eta$ with the same defaults and
 for every test of $m$,
@@ -775,7 +774,7 @@ $(\mu_\alpha^+)^{<\kappa}=\mu_\alpha^+$. By $\operatorname{cf}(\lambda)\geq\kapp
  =\sum_{\alpha<\lambda}\mu_\alpha^+=\lambda .
 \]
 For every $\xi\geq\om$, let $L_\xi={}^{<\om}\xi$
-with $l'\leq l\Longleftrightarrow l'\supseteq l$. Let $L=\prod_{\om\leq\xi<\kappa}L_\xi$ with countable support $\{\xi:l(\xi)\ne\varnothing\}$ and default $\varnothing$.
+with $l'\leq l\Longleftrightarrow l'\supseteq l$. Let $L=\prod_{\om\leq\xi<\kappa}L_\xi$ with countable support $\{\xi:l(\xi)\ne\varnothing\}$.
 For every $\om\leq\xi<\kappa$, all decreasing $(l_n)$ and each $L$-generic $G_L$,
 $(\inf_n l_n)(\xi)=\bigcup_n l_n(\xi)$ and
 $\bigcup_{l\in G_L}l(\xi):\om\twoheadrightarrow\xi$
