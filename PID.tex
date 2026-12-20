@@ -45,11 +45,12 @@ dichotomy on arbitrary sets.
 Let $X$ be a set. For all sets $a,b$, let $a\subseteq^*b$
 mean $|a\sm b|<\aleph_0$. We allow the ideal of all countable
 subsets of $X$, including when $X$ is countable.
-Let $\I\subseteq[X]^{\leq\aleph_0}$ be an ideal containing the finite subsets of $X$. Define
+Let $\I$ be an ideal with $[X]^{<\omega}\subseteq\I\subseteq[X]^{\leq\aleph_0}$. Define
 \[
-  \I^\perp=\{Y\subseteq X:(\forall a\in\I)\ |a\cap Y|<\aleph_0\}.
+  \I^\perp=\{Y\subseteq X:(\forall a\in\I)\ |a\cap Y|<\aleph_0\},\hspace{1em}
+  \sigma(\I^\perp)=\{\textstyle\bigcup_n Y_n:(Y_n)_{n<\omega}\in(\I^\perp)^\omega\}.
 \]
-Let $\sigma(\I^\perp)$ be the ideal of countable unions of members of $\I^\perp$. Let $\I$ be a $P$-ideal if
+Let $\I$ be a $P$-ideal if
 \[
  (\forall (a_n)_{n<\omega}\in\I^\omega)\
  (\exists b\in\I)(\forall n<\omega)\ a_n\subseteq^*b.
@@ -61,12 +62,12 @@ and each $P$-ideal $\I$ on $X$, exactly one of the following holds.
   \hspace{1em}\text{or}\hspace{1em}
   X\in\sigma(\I^\perp).
 \]
-Indeed, if the first alternative holds, every $Y\in\I^\perp$
-meets $H$ in a finite set, since otherwise $H\cap Y$ has a
-countably infinite subset in $\I$. Thus, no countable union of
-members of $\I^\perp$ contains $H$. We call $H$ homogeneous
-for $\I$ if $[H]^{\leq\aleph_0}\subseteq\I$. A countable orthogonal cover
-of $X$ is a sequence $(Y_n)_{n<\omega}$ in $\I^\perp$ with union $X$.
+Let $H$ be homogeneous for $\I$ if $[H]^{\leq\aleph_0}\subseteq\I$.
+For each such $H$ and every $Y\in\I^\perp$, $|H\cap Y|<\aleph_0$.
+Otherwise, choose $a\in[H\cap Y]^{\aleph_0}$. Then, $a\in\I$ and
+$|a\cap Y|=\aleph_0$. Thus, for each countable orthogonal cover
+$(Y_n)_{n<\omega}\in(\I^\perp)^\omega$ with $X=\bigcup_nY_n$,
+$|H|=|\bigcup_n(H\cap Y_n)|\leq\aleph_0$.
 
 The dichotomy on $\om$ is due to Abraham and
 Todor\v cevi\'c~\cite{AT}, and the dichotomy on arbitrary sets
@@ -91,14 +92,12 @@ Assume $\ch$ and let $\lambda>\aleph_2$ be a cardinal with $\lambda^{\aleph_1}=\
 \]
 \end{theorem}
 In Theorem~\ref{full} we use a supercompact embedding.
-At the critical point the old family is of size at most
+In the image extension the old family has size at most
 $\aleph_1$. The question is whether an additional countable
-orthogonal cover occurs before the preparation at that point.
-Theorem~\ref{mixedmaster} is a preservation theorem for a
-remaining iteration. Propositions~\ref{swap}, \ref{single},
-\ref{blocks} and~\ref{diagonal} allow us to take the old
-preparations first. Proposition~\ref{extra0} concerns the
-additional collapse and Cohen coordinates.
+orthogonal cover occurs in that extension.
+Propositions~\ref{swap} and~\ref{diagonal}
+allow us to take the old preparations first, including before
+the additional collapse.
 
 Asper\'o and Golshani~\cite[Theorem~2.5 and Corollary~2.21(6)]{AG}
 obtain the consistency of the dichotomy for $\aleph_1$-generated
@@ -108,22 +107,22 @@ Neeman~\cite{Nee} obtains the consistency of the open coloring
 axiom on spaces of size less than the continuum with an
 arbitrarily large continuum.
 
-For each sequence $a=\langle a_\xi:\xi<\om\rangle$ of countable subsets of $\om$ increasing modulo finite sets, define
+Let $a\in(\pwr)^{\om}$ be a tower if $(\forall\xi<\om)(\forall\zeta<\xi)\ a_\zeta\subseteq^*a_\xi$. Define
 \[
   \I(a)=\{b\in\pwr:(\exists\xi<\om)\ b\subseteq^* a_\xi\}.
 \]
-We call $a$ a tower. The family $\I(a)$ is a $P$-ideal.
-Indeed, a countable set of witnessing indices has an upper
-bound $\eta<\om$. Then, $a_\eta$ is a bound modulo finite sets
-for the corresponding family.
+For every $(b_n)_{n<\omega}\in\I(a)^\omega$, choose $\xi_n<\om$ with
+$b_n\subseteq^*a_{\xi_n}$. Then, $\eta=\sup_n\xi_n<\om$ and
+$b_n\subseteq^*a_{\xi_n}\subseteq^*a_\eta$ for each $n<\omega$.
+Thus, $\I(a)$ is a $P$-ideal.
 The sets $a_\xi\cup e$ with $\xi<\om$ and $e\in[\om]^{<\omega}$
 generate $\I(a)$. Conversely, enumerate a generating family
 of an $\aleph_1$-generated $P$-ideal $\I$ on $\om$, including
-all singletons, as $(b_\xi)_{\xi<\om}$. At $\xi<\om$ choose
-$c_\xi\in\I$ almost containing every earlier $a_\zeta$ and
-define $a_\xi=c_\xi\cup b_\xi$. Then, $\I\subseteq\I(a)$
-since $b_\xi\subseteq a_\xi$. The converse follows since
-$\I$ contains all finite sets.
+all singletons, as $(b_\xi)_{\xi<\om}$. For each $\xi<\om$,
+choose $c_\xi\in\I$ with $(\forall\zeta<\xi)\ a_\zeta\subseteq^*c_\xi$
+by the $P$-ideal property. Define $a_\xi=c_\xi\cup b_\xi\in\I$.
+Then, $\I\subseteq\I(a)$ since $b_\xi\subseteq a_\xi$, and
+$\I(a)\subseteq\I$ since $[\om]^{<\omega}\subseteq\I$.
 
 \subsection*{Forcing conventions}
 We use the forcing theorem, the maximum principle, Boolean
@@ -132,61 +131,68 @@ Write $q\leq p$ if $q$ extends $p$. Let $\B(P)$ be the Boolean
 completion of the separative quotient of $P$. In Boolean
 expressions $p$ denotes its value $\bv{\check p\in\dot G_P}$
 in $\B(P)$, where $\dot G_P$ is the canonical name for the
-generic filter. Write $P\simeq R$ if $\B(P)$ and $\B(R)$
-are isomorphic. A complete embedding preserves order
-and incompatibility and takes maximal antichains to maximal
-antichains. For each complete suborder $P$ of $R$ and each
-$q\in R$, a reduction of $q$ is a $p\in P$ all of whose
-extensions in $P$ are compatible with $q$ in $R$.
-For every $P$-generic filter $G$, define
+generic filter. Write $P\simeq R$ if $\B(P)\cong\B(R)$,
+and $p\parallel_R q$ if $(\exists r\in R)\ r\leq_R p,q$.
+A complete embedding preserves order and incompatibility and
+takes maximal antichains to maximal antichains.
+For each complete suborder $P$ of $R$ and every $q\in R$,
+let $p\in P$ be a reduction of $q$ if
+$(\forall u\leq_P p)\ u\parallel_R q$.
+For each $P$-generic filter $G$, define
 \[
-       R/G=\{q\in R:(\forall p\in G)\ q\text{ is compatible with }p\}.
+       R/G=\{q\in R:(\forall p\in G)\ q\parallel_R p\}.
 \]
 We use $R\simeq P*(R/\dot G_P)$ with the induced order on the
 quotient. A cut at $\alpha$ includes exactly the stages
 $\xi<\alpha$.
 
 We use the same symbol for a name and its value when the
-filter is specified. A name with default $u$ off a Boolean
-value $b$ is a name equal to the original name below $b$
-and to $\check u$ below $\neg b$. A condition in a countable
+filter is specified. For each name $\tau$, let $\tau'$ have
+default $u$ off $b$ if $b\f\tau'=\tau$ and $\neg b\f\tau'=\check u$.
+A condition in a countable
 support iteration has the trivial entry off its support.
 At each stage use a set of representatives of names for
 conditions up to forced equality. The ordinal
 names recorded in a row are the actual antichain codes of
 Section~3. In particular, a name for a subset
-of a ground set $Z$ has a nice name with one antichain for
-each $z\in Z$, consisting of conditions forcing membership
-of $z$ and maximal below that Boolean value.
-
-We record the $\Delta$-system argument used below. Let
-$\mu<\rho$ be infinite regular cardinals with
-$\lambda^{<\mu}<\rho$ for each cardinal $\lambda<\rho$.
-For every sequence $(u_\xi)_{\xi<\rho}$ of sets of size
-less than $\mu$, some subsequence of size $\rho$ has constant
-pairwise intersection. Indeed, identify the union with a
-subset of $\rho$. The set of limit $\delta<\rho$ with
-$u_\xi\subseteq\delta$ for all $\xi<\delta$ is closed unbounded
-by regularity. Intersect it with the stationary set of ordinals
-of cofinality $\mu$. On the intersection,
-$\sup(u_\delta\cap\delta)<\delta$. By the pressing down lemma
-\cite[Chapter~8]{Jech} choose a stationary subset with a common
-bound. There are fewer than $\rho$ possible intersections
-with $\delta$ under that bound. Thin to $\rho$ indices with
-$u_\delta\cap\delta=a$ fixed. For all remaining $\xi<\delta$,
-$u_\xi\subseteq\delta$ and $a\subseteq u_\xi$, so
-$u_\xi\cap u_\delta=a$. We use $\mu=\aleph_0$ for finite
-sets and $\mu=\aleph_1$ for countable sets.
+of a ground set $Z$ has a nice name
+$\{(\check z,p):z\in Z,\ p\in A_z\}$,
+where $A_z$ is a maximal antichain below the Boolean value of
+membership of $z$.
 
 \section{Names on a small set of coordinates}
-We use finite support iterations $S$ with a dense set of finite words. At each coordinate the possible letters are fixed, with at most $\aleph_1$ choices. At each coordinate $\gamma$, fix a set $\operatorname{pred}(\gamma)$ of at most $\aleph_1$ earlier coordinates on which the name of its order depends. Here $\operatorname{pred}(\gamma)$ contains $\operatorname{pred}(\xi)$ for every $\xi\in \operatorname{pred}(\gamma)$ and the name is a name over the words on $\operatorname{pred}(\gamma)$. A set $A$ of coordinates is closed if $\operatorname{pred}(\gamma)\subseteq A$ for every $\gamma\in A$. Write $S[A]$ for the words supported on $A$, with the same order names there. Define the closure of $B$ by $\operatorname{cl}(B)=B\cup\bigcup_{\gamma\in B}\operatorname{pred}(\gamma)$. Thus, the closure of a set of size at most $\aleph_1$ has size at most $\aleph_1$.
-
+Let $S$ be a finite support iteration with a dense set of finite words.
+At each coordinate $\gamma$ use a fixed set of at most $\aleph_1$
+letters and an order name over a set $\operatorname{pred}(\gamma)$
+of at most $\aleph_1$ earlier coordinates. Require
+\[
+ (\forall\xi\in\operatorname{pred}(\gamma))\
+ \operatorname{pred}(\xi)\subseteq\operatorname{pred}(\gamma).
+\]
+Let $\operatorname{cl}(A)=A\cup\bigcup_{\gamma\in A}\operatorname{pred}(\gamma)$.
+If $|A|\leq\aleph_1$, then $|\operatorname{cl}(A)|\leq\aleph_1$.
+Let $A$ be closed if $\operatorname{cl}(A)=A$.
+For each closed $A$, let $S[A]$ be the words on $A$ with the same order names.
 In the iterations below all the letters are legal. Let $s(\gamma)$ be the largest letter off the finite support of $s$. For each pair of words $u,s$, define $u\leq s$ if
 \[
  (\forall\gamma\in\operatorname{supp}(s))\
  u\restr\gamma\f_{S_{<\gamma}} u(\gamma)\leq_\gamma s(\gamma).
 \]
-Here $S_{<\gamma}$ is the order before $\gamma$ and $\leq_\gamma$ is the name of the order at $\gamma$. For every closed $A$, $S[A]$ is a complete suborder and $s\restr A$ is a reduction of $s$. Indeed, inductively the earlier generic restricts to a generic on the earlier coordinates of $A$, with the same interpretation of the local order names in $A$. If a full prefix forces a comparison in $A$, so does its restriction. Otherwise, a contrary decision on the restriction is compatible with the full prefix by induction. For each $b\leq s\restr A$, use $b$ on $A$ and $s$ elsewhere. On $A$ the comparisons hold by the preceding argument. Outside $A$ the letters of $s$ are unchanged. Thus, $(s\restr(\operatorname{supp}(s)\sm A))\cup b$ extends $s$ and $b$. The restriction of a common extension of two words on $A$ extends both on $A$, by the same argument on comparisons. Hence, incompatibility is preserved and every maximal antichain on $A$ is predense in $S$. At limits the words are finite. In particular, a union of increasing closed sets again has a complete suborder, the union of the corresponding word orders.
+Here $S_{<\gamma}$ is the prefix and $\leq_\gamma$ the order name at $\gamma$.
+For each closed $A$, $S[A]$ is complete and $s\restr A$ is a reduction of $s$.
+Indeed, by induction on prefixes, for each $\gamma\in A$,
+\[
+ u\restr\gamma\f_{S_{<\gamma}}u(\gamma)\leq_\gamma s(\gamma)
+ \ \Longleftrightarrow\
+ u\restr(A\cap\gamma)\f_{S[A\cap\gamma]}u(\gamma)\leq_\gamma s(\gamma).
+\]
+The name uses only $\operatorname{pred}(\gamma)\subseteq A\cap\gamma$.
+A contrary decision below $u\restr(A\cap\gamma)$ is compatible
+with $u\restr\gamma$ by induction. Thus, restriction preserves
+order and takes common extensions to common extensions.
+For each $b\leq_{S[A]}s\restr A$, $b\cup(s\restr(\operatorname{supp}(s)\sm A))\leq_S b,s$
+by the same comparisons on $A$ and equality elsewhere.
+Hence, maximal antichains on $A$ are predense. At limits use finite support.
 
 \begin{lemma}\label{menu}
 Let $\dot\I$ be an $S$-name for an ideal of countable subsets of $\om$. Suppose $S$ is ccc and $1_S\f\om\notin\sigma(\dot\I^\perp)$. There is a closed $A$ of size at most $\aleph_1$ such that for every $S$-name $U$ forced to be in $\sigma(\dot\I^\perp)$ there is an $S[A]$-name $x$ with
@@ -201,624 +207,575 @@ For each closed $A$ and every $U\in\mathcal U$, define
  D_A(U)=\{s\in S[A]:(\exists\xi<\om)\ s\f_S\xi\notin U\}.
 \]
 If $D_A(U)$ is dense in $S[A]$, choose a maximal antichain
-in $D_A(U)$ and a witness $\xi_s$ at each member $s$.
-For each $s$ in the antichain, let $s\f_{S[A]} x=\xi_s$.
-By completeness, $1_S\f x\in\om\sm U$.
+$B\subseteq D_A(U)$ and witnesses $\xi_s$ for each $s\in B$.
+Let $x=\{(\check\eta,s):s\in B,\ \eta<\xi_s\}$.
+Then, $s\f_{S[A]}x=\xi_s$ for every $s\in B$. By completeness, $1_S\f x\in\om\sm U$.
 
 Let $A_0=\varnothing$. For each $n<\omega$, choose a maximal
 antichain $B_n$ in the set
 \[
- \{s\in S[A_n]:(\exists U\in\mathcal U)
+ C_n=\{s\in S[A_n]:(\exists U\in\mathcal U)
              (\forall v\leq_{S[A_n]}s)\ v\notin D_{A_n}(U)\},
 \]
 with incompatibility in $S[A_n]$. Choose a witness $U_{n,s}$
-for each $s\in B_n$. Let $U_n$ be a nice name for
-$\bigcup_{s\in B_n}U_{n,s}$. Since $B_n$ is countable,
-$U_n\in\mathcal U$. Define
+for each $s\in B_n$. Let $U_n=\bigcup_{s\in B_n}U_{n,s}$ with a nice name.
+Then, $U_n\in\mathcal U$ since $|B_n|\leq\aleph_0$. Define
 \[
  A_{n+1}=\operatorname{cl}\Bigl(A_n\cup
           \bigcup\{\operatorname{supp}(w):w\text{ occurs in }U_n\}\Bigr).
 \]
-Each name has at most $\aleph_1$ words by the ccc. Thus, $A=\bigcup_n A_n$
-is closed of size at most $\aleph_1$.
+By the ccc, $|\{w:w\text{ occurs in }U_n\}|\leq|\om\times\omega|=\aleph_1$ in $V$.
+Thus, $A=\bigcup_n A_n=\operatorname{cl}(A)$ and $|A|\leq\aleph_1$.
 
-Suppose $U\in\mathcal U$ and $s\in S[A]$ has no extension in $D_A(U)$.
-For each $\xi<\om$ and every $v\leq_{S[A]}s$, choose
-$n$ with $s,v\in S[A_n]$ by finite support. Then, $U$
-witnesses that $v$ is in the set defining $B_n$.
-Choose $b\in B_n$ and $w\leq v,b$ in $S[A_n]$.
-Since $w\notin D_{A_n}(U_{n,b})$, some extension in $S$ forces
-$\xi\in U_{n,b}\subseteq U_n$. As $U_n$ is on $A$, restriction
-to $A$ forces $\xi\in U_n$. Thus,
-$s\f_S\om=\bigcup_n U_n$ by completeness, a contradiction.
+Suppose $U\in\mathcal U$, $s\in S[A]$ and
+$(\forall v\leq_{S[A]}s)\ v\notin D_A(U)$.
+For each $\xi<\om$ and every $v\leq_{S[A]}s$, choose $n$ with
+$s,v\in S[A_n]$ by finite support. Then, $v\in C_n$ with witness $U$.
+Since $B_n$ is maximal in $C_n$, choose $b\in B_n$, $w\leq_{S[A_n]}v,b$.
+Since $w\notin D_{A_n}(U_{n,b})$, choose $w'\leq_S w$ with
+$w'\f_S\xi\in U_{n,b}\subseteq U_n$.
+Thus, $w'\restr A\leq_{S[A]}v$ and $w'\restr A\f_S\xi\in U_n$
+since $U_n$ is on $A$. Thus, $\{u\leq_{S[A]}s:(\exists n<\omega)\ u\f_S\xi\in U_n\}$
+is dense in $\{v\in S[A]:v\leq s\}$. By completeness,
+$s\f_S\om=\bigcup_n U_n$, a contradiction.
 \end{proof}
 
 \section{The preparation at one stage}
-Work in a model $V$ of $\ch$. Let $S$ be a ccc word order as in Section~2. Assume also that for every $S$-name $D$ for a dense open subset of $\omega^\omega$ there is a ground model dense $G_\delta$ set $E$ with
+Let $V\models\ch$ and let $S$ be a ccc word order as in Section~2.
+Assume that for every $S$-name $D$ for a dense open subset of $\omega^\omega$
+there is a ground model dense $G_\delta$ set $E$ with
 \begin{equation}\label{cat}
   1_S\f\check E\subseteq D .
 \end{equation}
-Here $\check E$ consists of the old points. For each name for a sequence of dense open sets, choose in $V$ one $E_n$ by \eqref{cat} for each term. By the Baire category theorem $\bigcap_n E_n$ is dense in $V$. In particular, in $V[G_S]$ every dense $G_\delta$ contains an old point.
+Here $\check E$ is the set of old points.
+For each sequence $(D_n)_{n<\omega}$ of such names,
+choose $E_n$ by \eqref{cat}. By the Baire category theorem
+$\bigcap_n E_n$ is dense in $V$. Thus,
+$1_S\f\varnothing\ne\bigcap_n\check E_n\subseteq\bigcap_n D_n$
+and every dense $G_\delta$ in $V[G_S]$ contains an old point.
 
-Let $T$ be a set of ordinal labels. For each $t\in T$, choose an $S$-name for a sequence $a_t$ as in Section~1, with
-\[
-  1_S\f\om\notin\sigma(\I(a_t)^\perp).
-\]
-In each extension define $\I_t=\I(a_t)$ anew by the formula in Section~1. Use a nice name for $a_t$, with a countable deciding antichain for each assertion $\zeta\in a_{t,\xi}$ for $\zeta,\xi<\om$. Enlarge the set in Lemma~\ref{menu} by all supports of words in those antichains and take its closure $A_t$. Its size is at most $\aleph_1$, and the conclusion of Lemma~\ref{menu} persists by completeness. The order $S[A_t]$ has size at most $\aleph_1$. Thus, the collection of nice $S[A_t]$-names for countable ordinals, coded by countable maximal antichains labelled by countable ordinals, has size at most $\aleph_1$ by $\ch$.
+Let $T$ be a set of ordinal labels. For each $t\in T$, choose a closed
+menu $A_t$ of at most $\aleph_1$ coordinates and a nice $S[A_t]$-name
+for a tower $a_t$, with countable antichains deciding $\zeta\in a_{t,\xi}$ for all $\zeta,\xi<\om$. In each extension define
+$\I_t=\I(a_t)$ by Section~1. Since $|S[A_t]|\leq\aleph_1$, there are at most
+$\aleph_1^{\aleph_0}=\aleph_1$ nice $S[A_t]$-names for countable ordinals
+by $\ch$, using countable maximal antichains labelled by countable ordinals.
 
-For every nonempty finite list $\vec t=(t_0,\ldots,t_{d-1})$ in $T$,
+For every $d<\omega$ and each $\vec t=(t_i)_{i<d}\in T^d$,
 define in the $S$-extension
-\[
- \mathcal L_{\vec t}=\{b\in[\om^d]^{\leq\aleph_0}:
-  (\forall i<d)\ (\operatorname{pr}_i[b]\in\I_{t_i}
-  \ \land\ \operatorname{pr}_i\restr b\text{ is finite-to-one})\},
-\]
-where both requirements are imposed at each $i$ and
-$\operatorname{pr}_i(v)=v_i$. Repetitions of labels are allowed.
-For every $F\subseteq\om^d$,
 \begin{equation}\label{tuplecriterion}
- F\notin\mathcal L_{\vec t}^{\perp}
- \ \Longleftrightarrow\
- (\exists\vec\alpha\in\om^d)(\forall E\in[\om]^{<\omega})\
- F\cap\prod_{i<d}(a_{t_i,\alpha_i}\sm E)\ne\varnothing .
+ F\in\J_{\vec t}\ \Longleftrightarrow\
+ (\forall (b_i)_{i<d}\in\textstyle\prod_{i<d}\I_{t_i})\
+            |F\cap\textstyle\prod_{i<d}b_i|<\aleph_0
 \end{equation}
-Indeed, if $F\notin\mathcal L_{\vec t}^\perp$, choose an
-infinite $b\subseteq F$ in $\mathcal L_{\vec t}$. For each $i<d$,
-choose $\alpha_i<\om$ with $\operatorname{pr}_i[b]\subseteq^*a_{t_i,\alpha_i}$.
-For every finite $E$, only finitely many tuples of $b$ are
-outside the product by the finite fibers. Conversely, choose
-$v_n$ in the intersection with
+for every $F\subseteq\om^d$. Repetitions of labels are allowed. Let $F$ be small if $F\in\J_{\vec t}$.
+With $\om^1=\om$, $\J_{(t)}=\I_t^\perp$.
+Smallness is absolute for fixed $F$ and towers.
+Indeed, let $\alpha<\om$ bound the witnessing indices of the $b_i$
+and $E=\bigcup_{i<d}(b_i\sm a_{t_i,\alpha})\in[\om]^{<\omega}$.
+Thus, $\prod_{i<d}b_i\subseteq\prod_{i<d}(a_{t_i,\alpha}\cup E)$
+and it suffices to use the products on the right.
+For each $J\subseteq d$, let $\vec t_J=(t_i)_{i\in J}$ in increasing order,
+with tuples identified with functions on the indicated sets.
+For every $F\in\J_{\vec t}$ and each $y\in\om^J$, define
 \[
-                   E_n=\{v_m(i):m<n,\ i<d\}
+ F[y]=\{w\in\om^{d\sm J}:y\cup w\in F\}\in\J_{\vec t_{d\sm J}},
 \]
-in place of $E$ at each $n<\omega$. Each column is injective,
-so $\{v_n:n<\omega\}\in\mathcal L_{\vec t}$.
-For every fixed $F$ and list of towers, \eqref{tuplecriterion} is absolute
-between extensions with the same $\om$ since all finite
-tuples and sets of ordinals are old.
+using $b_i=\{y_i\}$ on $J$.
 
-Define $\J_{\vec t}=\mathcal L_{\vec t}^\perp$. A relation $F$
-on the columns of $\vec t$ is small if $F\in\J_{\vec t}$ and
-positive if $F\notin\J_{\vec t}$.
-In particular $\J_{(t)}=\I_t^\perp$.
-For every nonempty proper subset $J\subset d$, let
-$\vec t_J=(t_i)_{i\in J}$ in increasing order of $i$.
-For each $y\in\om^J$, define
-\[
- F[y]=\{w\in\om^{d\sm J}:y\cup w\in F\},\hspace{1em}
- D_J(F)=\{y\in\om^J:F[y]\notin\J_{\vec t_{d\sm J}}\}.
-\]
-We identify the tuples with functions on the indicated sets.
-In a split $\vec t=\vec v{}^\frown\vec u$ let
-$D_{\vec v}$ denote the operation on the initial coordinates.
-
-\begin{lemma}\label{producttests}
-Each $\mathcal L_{\vec t}$ is a $P$-ideal. For every
-$F\in\J_{\vec t}$ and every nonempty proper $J\subset d$,
-$D_J(F)\in\J_{\vec t_J}$.
-\end{lemma}
-\begin{proof}
-The two column conditions are preserved by subsets and finite
-unions, and all finite sets satisfy both.
-For each sequence $(b_n)_{n<\omega}$ in $\mathcal L_{\vec t}$ and
-every $i<d$, choose
-$A_i\in\I_{t_i}$ almost containing all $\operatorname{pr}_i[b_n]$.
-Choose increasing finite sets $E_{i,n}$ with union
-$\bigcup_n\operatorname{pr}_i[b_n]$. Define
-\[
- b=\bigcup_{n<\omega}\left(b_n\cap
-          \prod_{i<d}(A_i\sm E_{i,n})\right).
-\]
-The $n$-th term omits only finitely many tuples of $b_n$, by the
-finite fibers. Each value in column $i$ occurs in only finitely
-many terms and has finite fibers there. Hence, $b\in\mathcal L_{\vec t}$.
-
-By permutation of the columns we may assume $J$ is an initial segment.
-Let $\vec t=\vec v{}^\frown\vec u$ with both parts nonempty and
-let $F\in\mathcal L_{\vec t}^\perp$. Suppose
-$D_{\vec v}(F)\notin\mathcal L_{\vec v}^\perp$. Choose an infinite
-$A\subseteq D_{\vec v}(F)$ in $\mathcal L_{\vec v}$. For each
-$y\in A$, choose an infinite $B_y\subseteq F[y]$ in
-$\mathcal L_{\vec u}$. Choose $B\in\mathcal L_{\vec u}$ almost
-containing all $B_y$. Enumerate $A$ in order type $\omega$. At
-each step choose $w_y\in B_y\cap B$ avoiding all earlier values in
-each suffix column, possible by the finite fibers. Then,
-$\{y{}^\frown w_y:y\in A\}$ is an infinite subset of $F$ in
-$\mathcal L_{\vec t}$, a contradiction. Thus, the bad prefix
-projections are small.
-\end{proof}
-
-Let $Q$ be the order whose conditions $p$ consist of the following data.
+Let $Q$ be the order of conditions $p$ with the following data.
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
-\item A countable $T^p\subseteq T$ and a height $\ell^p<\om$.
-\item For each $t\in T^p$, a sequence of length $\ell^p$. Each entry is blank or a pair $(x_{t,\xi},F_{t,\xi})$ of a nice $S[A_t]$-name as above and a finite subset of $\om$ in $V$. The nonblank names at a fixed $t$ are forced by $1_S$ to be pairwise distinct. Define
-\[
- B_{t,\xi}=a_{t,\xi}\sm F_{t,\xi}.
-\]
-\item A countable collection $\mathcal F^p$ of pairs $(\vec t,F)$
-called tests, with $\vec t$ a nonempty finite list in $T^p$,
-where $F$ is a nice $S$-name and
-$1_S\f F\in\J_{\vec t}$. The list is closed under all $D_J$
-with the corresponding lists of labels. We identify test names
-forced equal by $1_S$. The names may use all of $S$.
+\item $T^p\in[T]^{\leq\aleph_0}$ and a height $\ell^p<\om$.
+\item For each $(t,\xi)\in T^p\times\ell^p$, the entry $p(t,\xi)$ is blank
+or a nice $S[A_t]$-name $x_{t,\xi}$ with $1_S\f\xi\leq x_{t,\xi}<\om$.
+\item A countable set $\mathcal F^p$ of tests $(\vec t,F)$,
+where $0<d<\omega$, $\vec t\in(T^p)^d$, $F$ is a nice $S$-name and
+$1_S\f F\in\J_{\vec t}$. Identify test names forced equal by $1_S$.
+The names may use all of $S$.
 \end{itemize}
-Define $q\leq p$ by the following requirements.
-Require $T^p\subseteq T^q$,
-$\mathcal F^p\subseteq\mathcal F^q$, $\ell^p\leq\ell^q$,
-and end-extension of all rows in $p$. In addition, for every
-$(\vec t,F)\in\mathcal F^p$ and every tuple of nonblank positions
-$(\xi_i,t_i)_{i<d}$ with $\ell^p\leq\xi_i<\ell^q$ for all $i<d$,
-require
+Define $q\leq p$ by $T^p\subseteq T^q$, $\ell^p\leq\ell^q$,
+$(\forall(t,\xi)\in T^p\times\ell^p)\ q(t,\xi)=p(t,\xi)$,
+$\mathcal F^p\subseteq\mathcal F^q$ and the following requirements.
+For each $(\vec t,F)\in\mathcal F^p$, let $d=|\vec t|$.
+For every $\varnothing\ne J\subseteq d$, use all
+$\vec\xi\in[\ell^p,\ell^q)^J$ with $q(t_i,\xi_i)$ nonblank
+for all $i\in J$. If $J=d$, require
 \begin{equation}\label{avoid}
   1_S\f (x_{t_i,\xi_i})_{i<d}\notin F.
 \end{equation}
-There is no order requirement on the indices. Repetitions of a
-position are allowed. For every nonempty proper $J\subset d$
-and every choice of nonblank positions in the same interval
-on just the columns in $J$, require
+If $J\ne d$, require
 \[
-  \bigl(\vec t_{d\sm J},F[(x_{t_i,\xi_i})_{i\in J}]\bigr)
-      \in\mathcal F^q .
+ \bigl(\vec t_{d\sm J},F[(x_{t_i,\xi_i})_{i\in J}]\bigr)\in\mathcal F^q.
 \]
-The tuple on $J$ avoids $D_J(F)$ by \eqref{avoid}, so the section
-is a test. We use nice names for the sections and the $D_J$.
-The closure of a countable list under the $D_J$ is countable
-since each application decreases the arity.
-Only positions in the new interval occur in the requirement on sections. Sections on two consecutive intervals
-are sections on the union of the two sets of columns. If all
-columns have been used, avoidance on the second interval is
-avoidance of the section after the first interval. Thus, the
-order is transitive. For each decreasing sequence $(p_n)_{n<\omega}$,
-let the union have labels $\bigcup_n T^{p_n}$, height
-$\sup_n\ell^{p_n}$, tests $\bigcup_n\mathcal F^{p_n}$ and at
-each label the union of its rows from its first occurrence.
-The union is a greatest lower bound. Every tuple in a new interval
-occurs by a finite step. Conversely every extension of all the
-terms extends the union, since each test is in some term.
+Use nice names. The indices are arbitrary, with repetitions allowed.
+If $r\leq q\leq p$, then for all partial tuples $y,w$ on
+$[\ell^p,\ell^q),[\ell^q,\ell^r)$ with disjoint sets of columns,
+$F[y][w]=F[y\cup w]$. For each full tuple, use \eqref{avoid}
+on the last nonempty part. Thus, $r\leq p$.
 
-At unchanged height add labels with blank rows or tests and close
-under the $D_J$. Heights may increase with blanks. To add one
-nonblank position at a listed label $t$, for each test on a
-constant list of $t$ of length $d$ use
+For every decreasing sequence $(p_n)_{n<\omega}$, define the union $p$
+by $T^p=\bigcup_n T^{p_n}$, $\ell^p=\sup_n\ell^{p_n}$,
+$\mathcal F^p=\bigcup_n\mathcal F^{p_n}$ and $p(t,\xi)=p_n(t,\xi)$
+for all $n$ and each $(t,\xi)\in T^{p_n}\times\ell^{p_n}$.
+Then, $p=\inf_n p_n$ since each test and finitely many entries occur
+together by a finite step and each test of $p$ is in some term.
+
+At unchanged height add labels with blanks or add tests.
+Heights may increase with blanks. At each increase add the required
+sections, countably many by countability of the tests and finite tuples of positions.
+
+Suppose $t\in T^p$, $1_S\f\om\notin\sigma(\I_t^\perp)$ and $A_t$
+satisfies the conclusion of Lemma~\ref{menu} with $\I_t$.
+For each $((t)_{i<d},F)\in\mathcal F^p$, by \eqref{tuplecriterion}
+with $b_i=b$ for each $b\in\I_t$,
 \[
-          \{x<\om:(x)_{i<d}\in F\}\in\I_t^\perp .
+          1_S\f\{x<\om:(x)_{i<d}\in F\}\in\I_t^\perp .
 \]
-Indeed, an infinite intersection with a member of $\I_t$ is an
-infinite set of diagonal tuples in $\mathcal L_{\vec t}$.
-Use the conclusion of Lemma~\ref{menu} on $A_t$ to choose a
-name outside the union of these sets and the singletons of
-all earlier values on the row. Use that name at the new index
-$\ell^p$ and blanks at every other label. Only constant lists
-of $t$ can occur in \eqref{avoid} on that interval.
-Choose any finite deletion.
-Adjoin the required sections and close under the $D_J$.
-For each $Q$-generic $H_Q$ and $t\in T$, let
+By Lemma~\ref{menu}, choose a nice $S[A_t]$-name with
+\[
+ 1_S\f x_{t,\ell^p}\in\om\sm
+ \Bigl(\ell^p\cup\bigcup_{((t)_{i<d},F)\in\mathcal F^p}
+                         \{x<\om:(x)_{i<d}\in F\}\Bigr).
+\]
+Indeed, $\ell^p$ is a countable union of singletons.
+With blanks at all other labels only constant lists of $t$ occur
+in \eqref{avoid} at $\ell^p$.
+For each $Q$-generic $H_Q$ and every $t\in T$, define
 \[
  E_t=\{\xi<\om:(\exists p\in H_Q)\
- t\in T^p,\ \xi<\ell^p,\ \text{the entry at }(\xi,t)
- \text{ in }p\text{ is nonblank}\}.
+ t\in T^p,\ \xi<\ell^p,\ p(t,\xi)\text{ is nonblank}\}.
 \]
-By the preceding extensions $E_t$ is unbounded. At each such
-position the pair $(x_{t,\xi},F_{t,\xi})$ is unique by directedness. By $\ch$, $Q$ is $\aleph_2$-cc.
-Thin $\aleph_2$ conditions to a $\Delta$-system of countable
-label sets with equal heights and identical rows on the root.
-The union of the tests and rows of any two remaining conditions
-is a common extension since the height is unchanged.
+Thus, $\sup E_t=\om$ under the preceding hypotheses at $t$.
+Each $x_{t,\xi}$ is unique by directedness.
 
 \section{The finite forcing}
-In the $Q*S$-extension define $K_t=[E_t]^{<\omega}$. For all $b,c\in K_t$, define
+In the $Q*S$-extension define
+\[
+ Z=\{(\zeta,F):\zeta<\om,\ F\in[\zeta]^{<\omega}\},
+ \hspace{1em} K_t=[E_t\sqcup Z]^{<\omega},
+ \hspace{1em} \K=\prod_{t\in T}^{\fs}K_t.
+\]
+For all $b,c\in K_t$, define
 \begin{equation}\label{order}
- b\leq c\ \Longleftrightarrow\
- c\subseteq b\ \land\
- (\forall\xi\in b\sm c)(\forall\zeta\in c)\
- (\xi<\zeta\ \Longrightarrow\ x_{t,\xi}\in B_{t,\zeta}).
+ b\leq c\ \Longleftrightarrow c\subseteq b\ \land (\forall \xi\in (b\sm c)\cap E_t)(\forall (\zeta,F)\in c\cap Z) (\xi<\zeta\ \Longrightarrow\ x_{t,\xi}\in a_{t,\zeta}\sm F).
 \end{equation}
-Let $\K=\prod_{t\in T}^{\fs} K_t$, ordered coordinatewise.
-Identify a condition $b$ with a finite set of pairs $(\xi,t)$ by
+Order $\K$ coordinatewise. Identify $b\in\K$ with a finite set of
+pairs $(\xi,t)$ and triples $(\zeta,F,t)$, $\xi\in E_t$, $(\zeta,F)\in Z$.
+Let $b(t)=\{\xi:(\xi,t)\in b\}$ and
+$\operatorname{supp}(b)=\{t\in T:b(t)\ne\varnothing\ \lor\ (\exists(\zeta,F)\in Z)\ (\zeta,F,t)\in b\}$. For every $T_0\subseteq T$ and each
+$\delta<\om$, define
 \[
- b(t)=\{\xi:(\xi,t)\in b\},\hspace{1em}
- \operatorname{supp}(b)=\{t:b(t)\ne\varnothing\}.
+ b\restr(\delta,T_0)=
+ \{(\xi,t)\in b:\xi<\delta,\ t\in T_0\}
+ \cup\{(\zeta,F,t)\in b:\zeta<\delta,\ t\in T_0\}.
 \]
-Order pairs lexicographically, first by $\xi$ and then by $t$.
-The order \eqref{order} is transitive because an old $\zeta$
-remains in every extension. There is no restriction on appending
-a larger index. If $b,c$ are compatible then $b\cup c$ extends both,
-since the comparisons with either condition hold in any common extension.
+The order is transitive since every old triple remains in each extension.
+If $b\parallel_\K c$, then $b\cup c\leq b,c$ by the comparisons in any common extension.
 
-For each $\K$-generic $G_\K$ and each $t\in T$, define
-$U_t=\bigcup_{b\in G_\K} b(t)$. By unboundedness of $E_t$ and
-the rule for appending indices, $U_t$ is unbounded in the old $\om$.
-Suppose $\om$ is preserved. For each $\zeta\in U_t$, choose a condition $c$ in the filter with $\zeta\in c(t)$. By directedness and \eqref{order},
+For each $\K$-generic $G_\K$ and every $t\in T$, define
+$U_t=\bigcup_{b\in G_\K}b(t)$. We can append any triple and
+any pair above the first coordinates of the triples.
+Thus, $\sup U_t=\om$ if $\sup E_t=\om$.
+For each $\zeta<\om$, choose $c\in G_\K$ with $(\zeta,\varnothing,t)\in c$.
+By directedness and \eqref{order},
 \[
-   (\forall\xi\in (U_t\cap\zeta)\sm c(t))\ x_{t,\xi}\in B_{t,\zeta}.
+   (\forall\xi\in (U_t\cap\zeta)\sm c(t))\ x_{t,\xi}\in a_{t,\zeta}.
 \]
-Thus, $\{x_{t,\xi}:\xi\in U_t\}$ has size $\aleph_1$ and every countable subset is in $\I_t$, since the corresponding indices are bounded by some $\zeta\in U_t$.
+If $\om$ is preserved, for every countable $B\subseteq U_t$,
+choose $\zeta<\om$ with $B\subseteq\zeta$. Then,
+$\{x_{t,\xi}:\xi\in B\}\subseteq^*a_{t,\zeta}$.
+Thus, $\{x_{t,\xi}:\xi\in U_t\}$ is homogeneous for $\I_t$,
+and unbounded if $E_t$ is unbounded since $x_{t,\xi}\geq\xi$.
 
-\subsection*{Two observations about the order of forcing}
-Since $Q$ is countably closed, $S$ remains ccc after $Q$. Otherwise, recursively deciding $\om$ members of a name for an antichain, taking lower bounds at countable limits, yields an antichain in $V$. Since $S$ is fixed, the pairs of ground conditions are dense in
-both $Q*\check S$ and $S*\check Q$, with the product order.
-The interpretation of each ground $S$-name in the rows and of each
-test on a fixed tuple agrees in both orders of forcing. We may work in $V[G]$, where $G$ is $S$-generic, with the ground order $Q^V$. We do not assume that $Q^V$ is countably closed there. We call a
-finite $b$ written in $c\in Q^V$ if for every $(\xi,t)\in b$,
-$t\in T^c$, $\xi<\ell^c$, and the entry there is nonblank.
-Below any condition forcing $b\in\K$, it is dense to have $b$
-written, by the density of listing labels and increasing heights.
+Since $Q$ is countably closed, $1_Q\f\check S\text{ is ccc}$.
+Otherwise, choose $p\in Q$ forcing $(\dot s_\alpha)_{\alpha<\om}$
+pairwise incompatible in $\check S$. For each $\alpha<\om$, by closure
+choose $p_\alpha\leq p$ below all $p_\xi$ with $\xi<\alpha$ and
+$s_\alpha\in S$ with $p_\alpha\f\dot s_\alpha=\check s_\alpha$.
+Then, $s_\alpha\perp_S s_\xi$ for every $\xi<\alpha$ by $p_\alpha$,
+a contradiction in $V$.
+The product $Q\times S$ is dense in both $Q*\check S$ and
+$S*\check Q$ by deciding the second coordinate.
+Each ground $S$-name in the rows and each test on a fixed tuple
+has the same value in both orders. Let $G$ be $S$-generic.
+We use $Q^V$ in $V[G]$ without assuming countable closure there.
 
-Fix $M\prec H(\chi)$ countable in $V$, containing the data and the relevant names and forcing relations, with $\chi$ sufficiently large. Let $\eta=M\cap\om$. In $V[G]$, $M[G]$ is elementary in the corresponding structure and $M[G]\cap V=M$ for its ground objects, by the ccc. Indeed, for each name $\tau\in M$ the set of possible ground
-values $x$ with $s\f\tau=\check x$ for some $s\in S$ is countable
-by the ccc and is in $M$ by elementarity. Hence, all those values
-are in $M$. Elementarity in the extension follows by choosing
-names for witnesses in $M$ by the maximum principle. In particular, for each $t\in M\cap T$ and each $b\in M[G]\cap\I_t$, some $\xi<\eta$ satisfies $b\subseteq^*a_{t,\xi}$. Hence, $b\subseteq^*a_{t,\eta}$.
-
-\begin{lemma}\label{positive}
-Suppose $\vec t\in M$ and $R\in M[G]$ is a subset of $\om^d$ outside $\J_{\vec t}$. For every finite family of finite sets $L_t\subseteq\om$, indexed by the labels in $\vec t$, there is $v\in R\cap M[G]$ with
+As in Abraham~\cite{Ab}, let $M\prec H(\chi)$ be countable,
+$\chi$ sufficiently large and regular, with the forcing relations
+and name translations in the structure.
+For each forcing $R\in M$ and every $R$-generic $H$, define
 \[
-  (\forall i<d)\ v_i\in a_{t_i,\eta}\sm L_{t_i}.
+ M[H]=\{\tau[H]:\tau\in M\text{ is an }R\text{-name}\}.
 \]
-\end{lemma}
-\begin{proof}
-By the proof of \eqref{tuplecriterion} in $M[G]$, choose
-$\alpha_i<\eta$ and $(v_n)_{n<\omega}$ in $R\cap\prod_{i<d}a_{t_i,\alpha_i}$
-injective in each column. All terms are in $M[G]$.
-Since $a_{t_i,\alpha_i}\subseteq^*a_{t_i,\eta}$, only
-finitely many terms fail a required membership.
-\end{proof}
+Then, $M[H]$ is elementary in the extension structure by the maximum
+principle and elementarity in $M$, using names for witnesses with
+defaults off the existential Boolean values.
+In an iteration identify the successive extensions of $M$ with
+the extension by the iteration. Indeed, both translations between iteration
+names and names for names in the remaining forcing are in $M$.
 
-We first choose one branch for the two applications in
-Sections~5 and~8. Let $X\in M$ be an ordinal and let $z,A$
-be $S$-names for a point and a subset of $X$, respectively.
-Suppose $1_S$ forces
-\[
-    (\forall Y\in M[G]\cap\{Y\subseteq X:z\in Y\})\
-                     Y\cap A\cap M\ne\varnothing.
-\]
-Let $(X,z,A)$ range over a countable list of triples in $V$
-with the displayed property. For each $p\in Q\cap M$, we
-claim that one $h\leq p$ in $V$ of height $\eta$ suffices
-simultaneously for all triples.
-For each dense open subset $D$ of $Q$ in $M$, we also require
-$h\leq c$ for some $c\in D\cap M$.
+If $R$ is ccc, then $M[H]\cap V=M$. Indeed, for each $R$-name
+$\tau\in M$, the set $\{x:(\exists r\in R)\ r\f\tau=\check x\}$
+is countable by the ccc and in $M$ by elementarity, hence a subset of $M$.
+Use canonical names for the converse.
 
-In $V[G]$, let $(D_x)_{x\in X}\in M[G]$ be a family of sets
-of pairs $(c',b)$ with $c'\in Q^V$ and $b$ written in $c'$.
-Suppose $(c^*,b^*)\in D_z$ and $c^*\leq h$.
-For every finite $T_0\subseteq T\cap M$ and each family
-of finite $L_t\subseteq\eta$ on $T_0$, define
-$a=b^*\cap(\eta\times T_0)$. There are $y\in A\cap M$
-and $(c',b)\in D_y\cap M$ with
-\[
- \begin{aligned}
- &h\leq c',\hspace{1em} h\f_{Q^V} b\leq_\K a,\\
- &(\forall t\in T_0)(\forall\xi\in b(t)\sm a(t))\
-              x_{t,\xi}\in a_{t,\eta}\sm L_t .
- \end{aligned}
-\]
-
-In $V$, for each $c\in Q\cap M$, fix a surjection $e_c$
-from $\omega$ onto the extensions of $c$ in $Q\cap M$.
-For each $r\in\omega^\omega$, define the branch by
+Fix $M$ containing the data of Section~3. Let $\eta=M\cap\om$,
+$R\in M$ countably closed and $p\in R\cap M$.
+For each $c\in R\cap M$, choose a surjection
+$e_c:\omega\to\{c'\in R\cap M:c'\leq c\}$ in $V$.
+For each $r\in\omega^\omega$, define
 \[
  c_0=p,\hspace{1em} c_{n+1}=e_{c_n}(r(n)).
 \]
-In $V[G]$, fix $c\in Q^V$, $\delta=\ell^c$ and finite
-$T_0\subseteq T^c$. For each $c'\leq c$ and each finite $b$
-written in $c'$, enumerate $b\cap([\delta,\om)\times T_0)$
-in lexicographic order as $((\xi_i,t_i))_{i<d}$. Define
+In $V[G]$, let $\mathcal Z$ be any countable family of sets.
+For each dense $D\subseteq R$ in $M$, $D\cap M$ is dense
+in $R\cap M$ by elementarity.
+For each ground set $X\in M$, every $R^V$-name $\dot D\in M[G]$
+for a subset of $X$ and each $c\in R\cap M$, define
 \[
-      \vec t(b)=(t_i)_{i<d},\hspace{1em}
-      \vec x(c',b)=(x_{t_i,\xi_i}[G])_{i<d}
+ Y_c=\{x\in X:(\exists c'\leq c)\ c'\f_{R^V}\check x\in\dot D\}\in M[G].
 \]
-using the entries of $c'$. For each finite
-$e\subseteq\delta\times T_0$ and every finite list $\vec t$
-in $T_0$, define
-\[
- \mathcal W(e,\vec t)=\{(c',b):c'\leq c,\ b\text{ written in }c',\
-       b\cap(\delta\times T_0)=e,\ \vec t(b)=\vec t\}.
-\]
-If $d=0$, both tuples are empty. No restriction is imposed
-on the labels outside $T_0$.
+For every $Z\in\mathcal Z$, the set
+$\{c\in R\cap M:Y_c\cap Z\cap M=\varnothing
+\ \lor\ c\f_{R^V}\dot D\cap Z\cap M\ne\varnothing\}$
+is dense in $R\cap M$. Indeed, for each $x\in Y_c\cap Z\cap M$,
+choose a witness $c'\in M[G]\cap R=M\cap R$ by elementarity.
+There are countably many dense sets by countability of $M[G]$ and $\mathcal Z$.
+For each such set $A$, $\{r\in\omega^\omega:(\exists n<\omega)\ c_n\in A\}$
+is dense open since every finite segment extends by a member of $A$.
+By Section~3 choose $r\in V$ in the intersection. Then, $(c_n)\in V$
+by the choice of the $e_c$.
 
-For each triple and each $S$-name in $M$ for $(D_x)_{x\in X}$
-with empty default, use the following requirements in $V[G]$.
-Fix $T_0,(L_t)$ as above, finite $a\subseteq\eta\times T_0$
-and a finite list $\vec t$ in $T_0$. Require some step
-$c=c_i$ with $T_0\subseteq T^c$ and
-$a\subseteq\ell^c\times T_0$. At $c$, for each $x\in X$, define
-\[
- R_x=\{\vec x(c',b):(c',b)\in\mathcal W(a,\vec t)\cap D_x\},
- \hspace{1em} Y=\{x\in X:R_x\notin\J_{\vec t}\}.
-\]
-Use $\J_\varnothing=\{\varnothing\}$ in arity zero.
-Since $a,\vec t,T_0,c,(D_x)_{x\in X}\in M[G]$, also
-$(R_x)_{x\in X},Y\in M[G]$.
-If $z\in Y$, require $c_{i+1},b$ witnessing $v\in R_y$
-for some $y\in Y\cap A\cap M$ and
-$v\in\prod_{j<d}(a_{t_j,\eta}\sm L_{t_j})$.
+In $V[G][H_R]$ through a lower bound of $(c_n)$ in $V$,
+let $D=\dot D[H_R]$. Then,
+\begin{equation}\label{reflect}
+ D\cap Z\cap M=\varnothing\ \Longrightarrow\
+ (\exists Y\in M[G])\ (D\subseteq Y\subseteq X\ \land\ Y\cap Z\cap M=\varnothing).
+\end{equation}
+Indeed, choose $c=c_n$ in the dense set for $Z$.
+Since $c\in H_R$, $D\subseteq Y_c$ by the forcing theorem and
+$Y_c\cap Z\cap M=\varnothing$ if $D\cap Z\cap M=\varnothing$.
 
-The requirement is open since the segment through $c_{i+1}$
-suffices. It is dense since any finite segment extends to a
-step $c$ as above. If $z\in Y$, choose $y$ by hypothesis.
-By Lemma~\ref{positive}, choose $v\in R_y\cap M[G]$ in the
-product, with the empty tuple in arity zero.
-By elementarity choose witnesses $c_{i+1},b$ in $M[G]$,
-hence in $M$ since both are ground objects.
-
-Also require some $c_i$ in each dense open subset of $Q$
-in $M$. In particular the heights are cofinal in $\eta$
-and every label in $T\cap M$ is listed by Section~3.
-All requirements have a countable list of names in $V$.
-By \eqref{cat} and the Baire category theorem, choose a branch code in $V$ in the
-intersection of the corresponding ground dense $G_\delta$ sets.
-Thus, the branch works in every $V[G]$. At height $\eta$
-adjoin to $\bigcup_i c_i$ all the tests
-\[
- F[G]=
- \begin{cases}
- R_{z[G]}&R_{z[G]}\in\J_{\vec t},\\
- \varnothing&\text{otherwise}
- \end{cases}
-\]
-of positive arity from all steps and choices above.
-Use nice $S$-names and close under bad projections.
-The resulting $h$ is in $V$ since all choices of parameters
-are indexed in $V$.
-
-For each $(c^*,b^*)$ as in the claim, use the list of
-labels of $b^*$ on $T_0$ at indices at least $\eta$.
-At the required step $c_i$, no index of $b^*$ on $T_0$ is in
-$[\ell^{c_i},\eta)$ by the choice of $a$. Thus,
-$(c^*,b^*)\in\mathcal W(a,\vec t)\cap D_z$.
-Its tuple is in $R_z$. In positive arity, $R_z\in\J_{\vec t}$
-would contradict \eqref{avoid} over $h$ since every index
-is at least $\eta$. In arity zero $R_z\ne\varnothing$.
-Hence, $z\in Y$. Take $c'=c_{i+1}$ and the witnesses of the
-requirement. On $T_0$ the indices outside $a$ are at least
-$\ell^{c_i}$, above all indices in $a$. Thus, $h\f b\leq_\K a$,
-as required.
-
-We use the following consequence of \eqref{order} twice.
-All entries of $h$ are in $M$ since each is in some $c_i\in M$
-with countably many entries. In $V[G]$, let $c^*\leq h$ in $Q^V$ with $b^*$ written
-in $c^*$. Using the entries of $c^*$, define
-\[
- \begin{aligned}
- T_0&=\operatorname{supp}(b^*)\cap M,
- &a&=b^*\cap(\eta\times T_0),\\
- L_t&=\eta\cap\bigcup_{\zeta\in b^*(t)\sm\eta}
-                      (a_{t,\eta}\sm B_{t,\zeta})
- &&\text{for each }t\in T_0.
- \end{aligned}
-\]
-Each $L_t$ is finite by $a_{t,\eta}\subseteq^*a_{t,\zeta}$ for
-all $\zeta\geq\eta$. Suppose $b\in M$ is written in $h$ and
-\[
- b\leq_\K a,\hspace{1em}
- (\forall t\in T_0)(\forall \xi\in b(t)\sm a(t))\
-           x_{t,\xi}\in a_{t,\eta}\sm L_t .
-\]
-Then, $c^*\f_{Q^V} b\cup b^*\leq_\K b,b^*$. Indeed, every common label
-is in $T_0$. Every entry of $b$ has index and value below
-$\eta$ by $M[G]\cap\om=\eta$. On each common label $t$,
-\[
- (\forall \zeta\in b^*(t)\sm\eta)\
-      \eta\cap(a_{t,\eta}\sm L_t)\subseteq B_{t,\zeta}.
-\]
-Thus, the new entries over $b^*$ satisfy \eqref{order},
-and those over $b$ have larger indices.
+In $V[G]$ forcing with $R^V$ preserves the failure of a
+countable orthogonal cover of any $P$-ideal $\I$ on an ordinal $X$.
+Indeed, let $(p,s)\in R\times S$ with
+$s\f_S\I\text{ is a }P\text{-ideal on }X\ \land\ X\notin\sigma(\I^\perp)$.
+Choose $M$ containing $p,s,X$, the $S$-name for $\I$
+and an $S$-name for a sequence $(\dot U_n)_{n<\omega}$ of
+$R^V$-names for members of $\I^\perp$, with empty defaults.
+In $V[G]$ with $s\in G$, by countability and the $P$-ideal property choose
+$b\in\I$ with $(\forall a\in M[G]\cap\I)\ a\subseteq^*b$.
+Let $h\in V$ be a lower bound of $(c_k)$ above with
+$\mathcal Z=\{b\sm e:e\in[b]^{<\omega}\}$.
+In an extension through $h$, for each $n<\omega$, let
+$Z=b\sm U_n\in\mathcal Z$ since $|b\cap U_n|<\aleph_0$.
+By \eqref{reflect} choose $Y\in M[G]$ with $U_n\subseteq Y\subseteq X$
+and $Y\cap Z\cap M=\varnothing$. If $Y\notin\I^\perp$, choose
+$a\in M[G]\cap\I$ with $|Y\cap a|=\aleph_0$ by elementarity.
+Then, $a\subseteq M$ by countability and the ccc, so
+$Y\cap a\subseteq^*Y\cap Z\cap M=\varnothing$ since $a\subseteq^*b$.
+Thus, $\bigcup_n U_n\subseteq\bigcup(M[G]\cap\I^\perp)\subsetneq X$
+by countability of $M[G]$ in $V[G]$. Apply density.
 
 \section{The countable chain condition and category}
-\begin{lemma}\label{ccc}
-$Q$ forces that $S$ forces that $\K$ is ccc.
+\begin{lemma}\label{ccc}\label{category}
+$Q$ forces that $S$ forces that $\K$ is ccc and satisfies \eqref{cat}.
+Hence, $Q$ forces that $S*\K$ satisfies \eqref{cat}.
 \end{lemma}
+\begin{proof}
+Let $(p,s)\in Q\times S$ with $(p,s)$ and the names under consideration in $M$.
+In $V[G]$ with $s\in G$, use $(c_n)$ above at $R=Q$ with all sets
+$Z'$ below, countably many since $T_0,\vec t,(L_t)_{t\in T_0}\in M$.
+Let $h=\bigcup_n c_n$. By density in Section~3 and elementarity,
+$\ell^h=\sup_n\ell^{c_n}=\eta$, $T^h=\bigcup_n T^{c_n}=T\cap M$
+and $\mathcal F^h=\{(\vec t,F)\in M:(\vec t,F)\text{ is a test}\}$.
+At each nonblank $(\xi,t)$ of $h$, $x_{t,\xi}<\eta$ since the entry
+is in a countable row in $M$ and $M[G]\cap\om=\eta$.
 
-\begin{lemma}\label{category}
-$Q$ forces that $S*\K$ satisfies \eqref{cat}.
-\end{lemma}
-\begin{proof}[Proof of Lemmas~\ref{ccc} and~\ref{category}]
-We meet a dense open subset of $\K$ and decide an open
-neighborhood with the same condition.
-For each finite string $u\in\omega^{<\omega}$, let
-$[u]=\{r\in\omega^\omega:u\subseteq r\}$ in the model under
-consideration. Code an open set by a set of strings $W$ with
-open set $\bigcup_{u\in W}[u]$. A countably closed forcing
-preserves \eqref{cat} for the fixed ccc order $S$.
-Indeed, an $S$-name for $W$ is coded by countably many countable
-deciding antichains with their answers. There are no new such
-codes. Density of the open set and membership of each old real
-are absolute for a fixed $W$. Thus, a name forced to code a
-dense open set after the countably closed forcing was already
-forced to do so before it, and the same ground $E$ works.
-
-In $V[H_Q]$ it suffices to prove that $1_S$ forces
-the ccc and \eqref{cat} for $\K$. Indeed, for each $S*\K$-name for a dense open set,
-choose an $S$-name for the corresponding dense $G_\delta$
-before $\K$. Apply \eqref{cat} in $V[H_Q]$ to the $S$-names
-of its countably many dense open sets and intersect the resulting
-sets in $V[H_Q]$.
-
-By the product in Section~4 we may work in $V[G]$, where $G$
-is $S$-generic. Fix $(p,s)\in Q\times S$ and names
-$\dot W,D$ such that
+In $V[G][H_Q]$ with $h\in H_Q$, let $D_0\in M[G][H_Q]$ be a
+maximal antichain of $\K$.
+For each $b^*\in\K$, let $T_0=\operatorname{supp}(b^*)\cap M$,
+$a=b^*\restr(\eta,T_0)$ and for every $t\in T_0$, define
 \[
- (p,s)\f \dot W\text{ is dense open in }\K
-     \ \land\ (1_\K\f_\K D\text{ is dense open in }\omega^\omega).
+ L_t=\eta\cap\bigcup_{(\zeta,F,t)\in b^*,\ \zeta\geq\eta}
+       (a_{t,\eta}\sm(a_{t,\zeta}\sm F)).
 \]
-Choose $M$ containing
-these data as in Section~4 and work with $s\in G$.
-We construct $h\leq p$ in $Q^V$ and a dense $G_\delta$ set
-$E$ in $V[G]$ with
-\[
- h\f_{Q^V}
-  \dot W\cap M\text{ is predense in }\K\
-     \land\ (1_\K\f_\K\check E\subseteq D).
-\]
-The set $E$ remains a dense $G_\delta$ before $\K$. Indeed,
-$Q^V$ adds no reals over $V[G]$, since each real in
-$V[H_Q][G]$ has an $S$-code in $V[H_Q]$, hence in $V$.
-
-Let $h$ be as in Section~4 with $X=A=\{0\}$ and $z=0$.
-For every finite $T_0\subseteq T\cap M$, finite
-$a\subseteq\eta\times T_0$ written in $h$, finite
-$L_t\subseteq\eta$ on $T_0$ and string $u$, we obtain
-$v\supseteq u$ and $(c',b)\in M$ with $h\leq c'$,
-$b$ written in $c'$ and
-\begin{equation}\label{task}
-\begin{split}
- c'&\f_{Q^V}\bigl(b\in\dot W\ \land\ b\leq_\K a\ \land\
-                         (b\f_\K[v]\subseteq D)\bigr),\\
- &(\forall t\in T_0)(\forall\xi\in b(t)\sm a(t))\
-                       x_{t,\xi}\in a_{t,\eta}\sm L_t .
-\end{split}
+Let $b_0=a\cup\{(\eta,L_t,t):t\in T_0\}$.
+Since $a_{t,\eta}\subseteq^*a_{t,\zeta}$ for all $\zeta\geq\eta$,
+$L_t\in[\eta]^{<\omega}$. Thus, $T_0,a,(L_t)_{t\in T_0}\in M$ by finiteness.
+For each $b\in\K\cap M$,
+\begin{equation}\label{lower}
+ b\parallel_\K b_0\ \Longrightarrow\ b\parallel_\K b^*.
 \end{equation}
+Indeed, $b=b\restr(\eta,T\cap M)$ and $b\cup b_0\leq b,b_0$.
+For each $(\zeta,F,t)\in b^*$ with $t\in T_0$, $\zeta\geq\eta$
+and every $\xi\in b(t)\sm a(t)$,
+$x_{t,\xi}\in\eta\cap(a_{t,\eta}\sm L_t)\subseteq a_{t,\zeta}\sm F$.
+Thus, $b\cup b^*\leq b,b^*$ since all pairs on $T_0$ in $b^*\sm a$
+have indices at least $\eta$.
 
-To control all lower insertions, choose $d\leq h$ of height
-$\eta+1$ with a nonblank entry at $(\eta,t)$ and
-$F_{t,\eta}=L_t$ for every $t\in T_0$.
-Indeed, by Section~3 choose $q\leq h$ with one new nonblank
-entry $(j_t,t)$ on each $t\in T_0$, successively, with blanks
-elsewhere. Let $T^d=T^h$ and $\mathcal F^d=\mathcal F^q$.
-Preserve the rows of $h$ below $\eta$.
-For each $t\in T^d$, define the entry of $d$ at $(\eta,t)$ by
+Fix $b^*\in D_0$. For each finite set $b$ of pairs and triples, define
+$P(b)=(b\sm a)\cap(\om\times T_0)$. Let
+$((\xi_i^*,t_i))_{i<d}$ be the lexicographic list of $P(b^*)$,
+$\vec t=(t_i)_{i<d}$ and $v^*=(x_{t_i,\xi_i^*})_{i<d}$.
+Let $X=[(\om\sqcup Z)\times T]^{<\omega}\times\om^d\in M$
+with triples identified with $((\zeta,F),t)$. Define
 \[
- \begin{cases}
- (x_{t,j_t},L_t)&t\in T_0,\\
- \text{blank}&t\notin T_0 .
- \end{cases}
+\begin{aligned}
+ D&=\{(b,v)\in X:b\in D_0,\ b\leq_\K a,\ (\exists\vec\xi\in\om^d)\\
+  &\hspace{2em}[P(b)=\{(\xi_i,t_i):i<d\}\ \land\
+       v=(x_{t_i,\xi_i})_{i<d}]\}\in M[G][H_Q],\\
+ Z'&=\{(b,v)\in X:(\forall i<d)\ v_i\in a_{t_i,\eta}\sm L_{t_i}\}.
+\end{aligned}
 \]
-Each row has at most one new entry. The tuples
-of new names and the required sections over $h$ are unchanged
-since \eqref{avoid} imposes no order on the indices.
-All $L_t$ are in $V$ by finiteness.
+Here $T_0,a,\vec t\in M$. Since $\xi_i^*\geq\eta$ for all $i<d$,
+$b^*\leq_\K a$ and $(b^*,v^*)\in D$.
+Suppose $D\cap Z'\cap M=\varnothing$.
+By \eqref{reflect} choose $Y\in M[G]$ with
+$D\subseteq Y\subseteq X$, $Y\cap Z'\cap M=\varnothing$.
+Let $F=\{v:(\exists b)\ (b,v)\in Y\}\in M[G]$.
+Then, $v^*\in F$ in $V[G]$ since $v^*$ is a finite tuple of ordinals.
+For each $J\subseteq d$, define in $M[G]$
+\[
+\begin{aligned}
+ F_J=\{y\in\om^J:{}&(\exists\alpha<\om)(\forall E\in[\om]^{<\omega})(\exists v\in F)\\
+ &[v\restr J=y\ \land\ (\forall i\in d\sm J)\ v_i\in a_{t_i,\alpha}\sm E]\}.
+\end{aligned}
+\]
+Then, $F_d=F$ and $F_\varnothing=\varnothing$.
+Indeed, otherwise choose a witness $\alpha<\eta$ in $M[G]$.
+With $E=\bigcup_{i<d}((a_{t_i,\alpha}\sm a_{t_i,\eta})\cup L_{t_i})$,
+choose $v\in F\cap\prod_{i<d}(a_{t_i,\alpha}\sm E)$.
+Then, $v\in M[G]$ by countability of $\prod_{i<d}a_{t_i,\alpha}$.
+By elementarity choose $b\in M[G]$ with $(b,v)\in Y$.
+Thus, $(b,v)\in Y\cap Z'\cap M$ by the ccc, a contradiction.
 
-Let $b_0=a\cup(\{\eta\}\times T_0)$. Then, $d\f b_0\leq_\K a$.
-By density and openness choose $(d',b')\leq(d,b_0)$ and
-$v\supseteq u$ with $b'$ written in $d'$ and
+Choose $J$ of least size with $v^*\restr J\in F_J$. Then, $J\ne\varnothing$ and
 \[
- d'\f b'\in\dot W\ \land\ (b'\f_\K [v]\subseteq D).
+ v^*\restr J\in F'=\{y\in F_J:(\forall K\subsetneq J)\
+                  y\restr K\notin F_K\}\in M[G].
 \]
-Let $e=b'\cap(\eta\times T_0)$. By \eqref{order} at $\eta$,
-\[
-    (\forall(\xi,t)\in e\sm a)\ x_{t,\xi}\in B_{t,\eta}
-                                =a_{t,\eta}\sm L_t .
-\]
-Let $D_0$ be the set of pairs $(c',b)$ with $b$ written in $c'$
-satisfying the first line of \eqref{task}. Then,
-$D_0\in M[G]$ since $a,v,\dot W,D\in M[G]$.
-Apply Section~4 to $(d',b')\in D_0$ with lower part $e$.
-The resulting pair satisfies the second line on $b(t)\sm e(t)$.
-On $e(t)\sm a(t)$ the entries are fixed by $h$, so the
-displayed membership proves the rest of \eqref{task}.
+Suppose $F'\notin\J_{\vec t_J}$. By \eqref{tuplecriterion}
+choose distinct $y_n\in F'$ with $\{y_n(i):n<\omega\}\in\I_{t_i}$
+for all $i\in J$. Choose $K\subseteq J$ maximal with an infinite
+subsequence constant on $K$. Use that subsequence. Then, $K\ne J$, $y_n\restr K=y_0\restr K$
+for all $n$ and $|\{n:y_n(i)=\xi\}|<\aleph_0$
+for all $i\in J\sm K$ and $\xi<\om$ by maximality.
+Let $\beta<\om$ bound the witnessing indices of the columns
+and the witnesses $\alpha_n$ at $y_n\in F_J$.
+For each finite $E\subseteq\om$, choose $n$ with
+$y_n\restr(J\sm K)\in\prod_{i\in J\sm K}(a_{t_i,\beta}\sm E)$
+by the finite fibers and the tower.
+At $y_n\in F_J$ use
+$E\cup\bigcup_{i\in d\sm J}(a_{t_i,\alpha_n}\sm a_{t_i,\beta})$
+to choose $v\in F$ with $v\restr J=y_n$.
+Then, $v\restr K=y_0\restr K$ and
+$v\restr(d\sm K)\in\prod_{i\in d\sm K}(a_{t_i,\beta}\sm E)$.
+Thus, $\beta$ witnesses $y_0\restr K\in F_K$, so $y_0\notin F'$, a contradiction.
 
-For each choice above, choose $v=v(T_0,a,(L_t),u)$
-as in \eqref{task}.
-In $V[G]$ define
-\[
- E=\bigcap_{T_0,a,(L_t)}\ \bigcup_{u\in\omega^{<\omega}}
-                      [v(T_0,a,(L_t),u)] .
-\]
-Each union is dense open since $v$ extends $u$.
+In $V[G][H_Q]$, a nice name in $M$ for $F'$ with empty default off
+the value of smallness is a test of $h$ on $\vec t_J$.
+Choose $q\in H_Q$ with $q\leq h$ and $\ell^q>\max_{i\in J}\xi_i^*$.
+By \eqref{avoid}, $v^*\restr J\notin F'$, a contradiction.
+Thus, choose $(b,v)\in D\cap Z'\cap M$. Then, $b\cup b_0\leq b,b_0$
+since $b\leq_\K a$ and the pairs in $P(b)$ satisfy the triples
+$(\eta,L_t,t)$ by $Z'$. By \eqref{lower}, $b\parallel_\K b^*$.
+Thus, $b=b^*$ and $D_0\subseteq M$ since $D_0$ is an antichain. By density
+$Q\times S$ forces that $\K$ is ccc.
 
-Fix $r\in E$ and any $(c^*,b^*)\leq(h,1_\K)$ with $b^*$
-written in $c^*$. Use $T_0,a,(L_t)$ from the end of Section~4.
-Choose the witness $c',b,v$ in \eqref{task} with $r\in[v]$.
-Since $c^*\leq h\leq c'$, by Section~4,
+Let $D\in M[G][H_Q]$ be a $\K$-name for a dense open set in
+$\omega^\omega$. For every $u\in\omega^{<\omega}$, let
+$[u]=\{r\in\omega^\omega:u\subseteq r\}$.
+By elementarity choose a maximal antichain $A_u\in M[G][H_Q]$ in
+$\{b\in\K:(\exists v\in\omega^{<\omega})\
+[u\subseteq v\ \land\ b\f_\K[v]\subseteq D]\}$,
+dense since $D$ is forced dense open.
+For each $b_0$ as in \eqref{lower} and every $u$, choose
+$b\in A_u$ compatible with $b_0$ and a witness $v_{b_0,u}$.
+Since $A_u\subseteq M$, by \eqref{lower} the same $b$ is compatible
+with every $b^*$ with the same $b_0$.
+Since $T_0,a,(L_t)_{t\in T_0}\in M$, $|\{b_0:b^*\in\K\}|\leq\aleph_0$. Thus,
 \[
- c^*\f b\in\dot W\cap M\ \land\ b\cup b^*\leq_\K b,b^*,
- \hspace{1em}
- (c^*,b\cup b^*)\f r\in D .
+ E=\bigcap_{b_0}\ \bigcup_{u\in\omega^{<\omega}}[v_{b_0,u}]
 \]
-By density both assertions about $h$ follow.
+is a dense $G_\delta$. For every $r\in E$ and each $b^*\in\K$,
+choose $u$ with $r\in[v_{b_0,u}]$ at the corresponding $b_0$.
+Then, $b\cup b^*\f_\K r\in D$ for the chosen $b\in A_u$.
+Thus, $1_\K\f\check E\subseteq D$. Apply density.
 
-For every name $\dot{\mathcal A}$ for a maximal antichain
-in $\K$, use $D=[\varnothing]$ and
-$\dot W=\{b:(\exists a\in\dot{\mathcal A})\ b\leq_\K a\}$.
-Every $b\in\dot W\cap M$ extends some $a\in\dot{\mathcal A}\cap M$
-since $a\subseteq b$ and $b$ is finite. Thus, $h$ forces
-$\dot{\mathcal A}\cap M$ predense, hence
-$\dot{\mathcal A}\subseteq M$. For every dense open name $D$,
-use $\dot W=\K$. Since the starting condition was arbitrary,
-both lemmas follow.
+In $V[H_Q]$, $S$ still satisfies \eqref{cat}.
+Indeed, a name for a dense open set $\bigcup_{u\in W}[u]$
+has a code for $W$ by countably many countable deciding antichains of $S$
+by the ccc. The code is in $V$ by countable closure.
+Density and membership of old points are absolute for fixed $W$.
+For each $S*\K$-name $D$ for a dense open set, choose $S$-names
+$D_n$ for dense open sets with $1_\K\f\bigcap_n\check D_n\subseteq D$
+in the $S$-extension. By \eqref{cat} choose dense $G_\delta$ sets
+$E_n\in V[H_Q]$ with $1_S\f\check E_n\subseteq D_n$.
+Then, $1_{S*\K}\f\bigcap_n\check E_n\subseteq D$.
 \end{proof}
 
 \section{The iteration}
 \begin{proof}[Proof of Theorem~\ref{main}]
-Use a countable support iteration $\C_\alpha$ of preparations and, in the corresponding preparation extensions, a finite support iteration $S_\alpha$, for $\alpha\leq\omega_2$. Start with trivial preparation and $S_0=\operatorname{Add}(\omega,\lambda)$. Use finite partial functions from $\lambda\times\omega$ to $2$
-ordered by reverse inclusion. The Cohen order is ccc by the
-$\Delta$-system lemma on finite domains and agreement on the root.
-It satisfies \eqref{cat}. A name for a dense open set has a code
-supported on countably many coordinates by the ccc. In the countable Cohen order on those coordinates, for each condition $p$ the union of all $[v]$ forced into the open set by some $q\leq p$ is dense open. Intersect these unions over $p$. For each $r$ in the intersection,
-the conditions forcing $r$ into the open set are dense on those
-coordinates, hence predense in the full order.
-
-In $V^{\C_\alpha}$ use as labels all nice $S_\alpha$-names for sequences $a_t$ as in Section~3, indexed by ordinals below $\lambda$, with one choice of $A_t$ per name. Let the next preparation be $Q$ of Section~3. In $V^{\C_{\alpha+1}}$ define $S_{\alpha+1}=S_\alpha*\K$. Use $(\alpha,t)$ as the coordinate at label $t$, ordered first
-by stage and then by label. Each order \eqref{order} uses only
-$A_t$ since all row names and the tower name are on $A_t$. All finite sets of the nonblank indices at a label are legal. Hence, the finite word presentation of Section~2 applies. A name for a finite assignment can be decided by strengthening its prefix, which proves density of the words. The ccc and \eqref{cat} at successors follow from Lemmas~\ref{ccc} and~\ref{category}.
-
-At limits take the finite support union of the word orders.
-The preparation is countably closed at every cut.
-Indeed, for each decreasing sequence of conditions, use the
-countable union of the supports. Recursively at each coordinate,
-the prefix already extends the corresponding prefixes of all terms.
-Thus, it forces a decreasing sequence of entries there, using
-trivial entries off the supports. Choose a name for its union
-by Section~3. The same argument applies to any remaining preparation. Later preparation is countably closed over each earlier preparation extension, so no new countable sequences of old symbols occur. The earlier word orders are unchanged. Indeed, generic filters over the larger model are generic over the smaller, and all the tests in \eqref{order} concern the same ordinals and names. A contrary decision in the smaller model remains a contrary decision. Countable closure also preserves the ccc and \eqref{cat} at every earlier stage, as above. To prove the ccc at the limit, thin the finite stage supports to a $\Delta$-system. Two restrictions to a prefix containing the root are compatible by induction. Above that prefix the supports are disjoint.
-
-At a limit of uncountable cofinality the countable antichains
-coding a dense open set occur in a single prefix. Density of the
-code and membership of old points are absolute, so the dense
-$G_\delta$ from that prefix works. At a limit of countable cofinality choose cofinal prefixes $S_{\alpha_n}$. For each open dense name $D$, in each prefix extension define
+Use countable support in $\C_\alpha$ and finite support in $S_\alpha$ over $V^{\C_\alpha}$.
+Let $\C_0=S_0=\{1\}$. For each $\alpha<\omega_2$, define
 \[
- D_n=\bigcup\{[v]:\text{some quotient condition forces }[v]\subseteq D\}.
+ \C_{\alpha+1}=\C_\alpha*Q,\hspace{1em}
+ S_{\alpha+1}=S_\alpha*\K,\hspace{1em}
+ \operatorname{pred}(\alpha,t)=A_t.
 \]
-Each $D_n$ is open dense since below every string $u$ some
-quotient condition decides a string $v\supseteq u$ with $[v]\subseteq D$. By \eqref{cat} choose ground dense $G_\delta$ sets $E_n$ forced into $D_n$ on old points. If $r\in\bigcap_n E_n$ and $p$ is a word, choose $n$ with $p\in S_{\alpha_n}$. Below $p$ a prefix extension and a quotient condition force $r\in D$, by the definition of $D_n$. Thus, \eqref{cat} holds.
+In $V^{\C_\alpha}$ use $Q$ of Section~3 with $T=\lambda$.
+If $\alpha>0$, let $(A_t,a_t)_{t<\lambda}$ be an enumeration of all
+pairs of menus and nice tower names with repetitions. Let
+$(A_t,a_t)=(\varnothing,\langle\xi:\xi<\om\rangle)$ for every $t$ at stage zero.
+In $V^{\C_{\alpha+1}}$ use $\K$ of Section~4. Order $(\alpha,t)$ by stage and then by label.
+At $(\alpha,t)$ each member of $[E_t\sqcup Z]^{<\omega}$ is legal. The names in \eqref{order} are on $A_t$.
+A stronger prefix decides each finite assignment, so the words
+of Section~2 are dense. At successors Lemma~\ref{ccc} applies.
 
-We include the size argument. At each stage use ordinals below $\lambda$ as labels, allowing unused labels. As long as the preparation has a dense subset of size at most $\lambda$ and is $\aleph_2$-cc, the equality $\lambda^{\aleph_1}=\lambda$ is preserved. Indeed a name for an $\om$-sequence in $\lambda$ uses $\aleph_1$ antichains of size at most $\aleph_1$. The word order has size at most $\lambda$. Each tower and each test uses at most $\aleph_1$ countable antichains of words. Thus, the next $Q$ has size at most $\lambda$.
+For each limit $0<\delta\leq\omega_2$, let
+\[
+ \C_\delta=\{p:\operatorname{supp}(p)\in[\delta]^{\leq\aleph_0}, (\forall\alpha<\delta)\ p\restr\alpha\in\C_\alpha\},\hspace{1em}
+ S_\delta=\bigcup_{\alpha<\delta}S_\alpha.
+\]
+In each preparation and each remaining preparation, for every
+decreasing sequence $(p_n)$, define
+\[
+ \operatorname{supp}(p)=\bigcup_n\operatorname{supp}(p_n),\hspace{1em}
+ p\restr\gamma\f p(\gamma)=\bigcup_n p_n(\gamma)
+\]
+recursively at each $\gamma$ in the union. Indeed, $p\restr\gamma\leq p_n\restr\gamma$
+for all $n$, so $p\restr\gamma\f p_{n+1}(\gamma)\leq p_n(\gamma)$ with trivial entries off the supports. Thus, $p\leq p_n$ for every $n$ by Section~3.
+By countable closure there are no new countable sequences of old symbols. The ccc is preserved by Section~4 and \eqref{cat} by Section~5.
+In \eqref{order} the names and ordinals are unchanged. Every generic
+over the larger model is generic over the smaller, so each decision is preserved, as is each contrary decision.
 
-At each label fix in its preparation prefix an enumeration by $\om$ of the possible nonblank entries, with repetitions allowed. In a dense set of preparation conditions all heights, countable label sets and rows of entry indices are decided, and the countable collections of tests are represented by indices in a fixed enumeration of tests by $\lambda$ at the corresponding prefix. Use the least index at each choice. Starting with $p_0$ at the
-cut under consideration, choose $p_{n+1}\leq p_n$ deciding all
-these data of $p_n$ on its countable support. Countable closure
-suffices since the data are coded by countably many ordinals.
-For each $\gamma\in\operatorname{supp}(p_n)$, the prefix
-$p_{n+1}\restr\gamma$ forces the decision about $p_n(\gamma)$,
-since a contrary decision could be extended with the tail of
-$p_{n+1}$. Use the coordinatewise unions as in the closure
-proof. At $\gamma$ the prefix forces every recorded list of
-indices to represent the corresponding entry. Thus, the union
-at $\gamma$ is represented by the union of the rows and the
-union of the test lists. The lists are closed under the $D_J$
-since each operation uses only one test. Choose a fixed name
-from each description, with the trivial entry off its domain
-of validity. Each description uses countably many ordinals
-below $\lambda$, so there are at most $\lambda$ descriptions.
+For each $s\in S_\delta$ and every $\alpha<\delta$, let
+$s\restr\alpha=s\restr(\alpha\times\lambda)$ and
+$u_s=\{\gamma:(\exists t<\lambda)\ (\gamma,t)\in\operatorname{supp}(s)\}$.
+By Jech~\cite[Theorem~9.18]{Jech} thin $\aleph_1$ words to an
+uncountable $\Delta$-system of the $u_s$, using a constant
+subsequence if some set occurs $\aleph_1$ times.
+Choose $\alpha<\delta$ above the root. By induction choose
+$s\ne t$ with $v\leq s\restr\alpha,t\restr\alpha$
+in $S_\alpha$. The supports above the cut are disjoint, so
+$v\cup(s\sm(s\restr\alpha))\cup(t\sm(t\restr\alpha))\leq s,t$.
 
-To prove the chain condition thin $\aleph_2$ such descriptions to a $\Delta$-system of countable stage supports. On the common stages fix the heights, and thin the countable sets of pairs (stage, label) to a $\Delta$-system as well. By $\ch$ the rows of indices on the common pairs may be made identical. Amalgamate two conditions recursively. At a common stage the stronger prefix interprets the same indices identically. Unite the rows and close the combined tests, with no height increase there. At all other stages copy the single entry. Thus, the preparation is $\aleph_2$-cc.
+At uncountable cofinality the countable antichains coding a dense
+open set occur in one prefix. Use \eqref{cat} there since density
+and membership of old points are absolute.
+If $\delta=\sup_{n<\omega}\alpha_n$ with $\alpha_n<\delta$,
+for each dense open name $D$, define in $V^{S_{\alpha_n}}$
+\[
+ R_n=S_\delta/G_{S_{\alpha_n}},\hspace{1em}
+ D_n=\bigcup\{[v]:(\exists q\in R_n)\ q\f_{R_n}[v]\subseteq D\}.
+\]
+Each $D_n$ is dense open since below each string $u$ some $q$
+decides $v\supseteq u$ with $[v]\subseteq D$. By \eqref{cat}
+choose ground dense $G_\delta$ sets $E_n$ with
+$1_{S_{\alpha_n}}\f\check E_n\subseteq D_n$.
+For all $r\in\bigcap_n E_n$ and $p\in S_\delta$,
+choose $n$ with $p\in S_{\alpha_n}$. By the definition of $D_n$, some $(s,q)\leq(p,1)$ in $S_{\alpha_n}*R_n$ forces $r\in D$.
+Thus, \eqref{cat} holds.
 
-Let $\C=\C_{\omega_2}$ and $S=S_{\omega_2}$. The preparation preserves $\om$ by closure and all higher cardinals by the chain condition. The $\lambda$ Cohen reals remain distinct. By the ccc and the bound on the number of countable codes, $2^{\aleph_0}=\lambda$. A meager set is disjoint from a countable intersection of dense open sets. By \eqref{cat} its old points are contained in an old meager set. The preparation adds no real codes, so every old Luzin set remains Luzin.
+If $\C_\alpha$ is $\aleph_2$-cc with a dense set of size at most $\lambda$,
+then $\lambda^{\aleph_1}=\lambda$ is preserved. A name for an $\om$-sequence in $\lambda$
+uses $\aleph_1$ antichains of size at most $\aleph_1$, so there
+are at most $(\lambda^{\aleph_1})^{\aleph_1}=\lambda$ codes.
+In $V^{\C_\alpha}$,
+$|S_\alpha|\leq|\omega_2\times\lambda\times\om|^{<\omega}=\lambda$.
+There are at most $\lambda^{\aleph_1}$ menus and at most
+$(\lambda^{\aleph_0})^{\aleph_1}$ tower and test names by the ccc.
+Thus, $|Q|\leq\lambda^{\aleph_0}=\lambda$.
+
+In each prefix choose an enumeration $(x_{t,i}^*)_{i<\om}$ of the
+nonblank entries at $t$ and $(F_i^*)_{i<\lambda}$ of the tests, with repetitions. For each $q\in Q$, define
+$d(q)=(\ell^q,T^q,r^q,B^q)$ with $B^q=\{\min\{i<\lambda:F_i^*=(\vec t,F)\}:(\vec t,F)\in\mathcal F^q\}$.
+Let $x_{t,\om}^*=\text{blank}$. For every $(t,\xi)\in T^q\times\ell^q$, define
+$r^q(t,\xi)=\min\{i\leq\om:x_{t,i}^*=q(t,\xi)\}$.
+At each cut start with $p_0$ and choose $p_{n+1}\leq p_n$ deciding
+$d(p_n(\gamma))$ on $\operatorname{supp}(p_n)$ by countable closure
+and countable support.
+For each $\gamma\in\operatorname{supp}(p_n)$,
+$p_{n+1}\restr\gamma\f d(p_n(\gamma))=
+  (\ell_{n,\gamma},T_{n,\gamma},r_{n,\gamma},B_{n,\gamma})$
+since a contrary decision extends with the tail of $p_{n+1}$.
+For every $\gamma\in\bigcup_n\operatorname{supp}(p_n)$, by Section~3
+\[
+ p\restr\gamma\f d(p(\gamma))=
+ (\sup_n\ell_{n,\gamma},\bigcup_n T_{n,\gamma},
+   \bigcup_n r_{n,\gamma},\bigcup_n B_{n,\gamma}),
+\]
+with trivial entries off the supports. Indeed, $p\restr\gamma\leq p_{n+1}\restr\gamma$ for each $n$.
+Choose one name for each description with trivial default off its
+domain of validity. There are at most $\lambda^{\aleph_0}=\lambda$
+descriptions since each uses countably many ordinals below $\lambda$.
+
+For each description $p$, define
+$u_p=\operatorname{supp}(p)\sqcup
+\{(\gamma,t):\gamma\in\operatorname{supp}(p),\ t\in T^{p(\gamma)}\}$.
+By Jech~\cite[Theorem~9.19]{Jech} thin $\aleph_2$ descriptions
+to a $\Delta$-system of the $u_p$, using a constant subsequence
+if some set occurs $\aleph_2$ times. By $\ch$ the number of heights and rows of indices on the countable root
+is at most $\aleph_1^{\aleph_0}=\aleph_1$. Choose $p,q$ with the same heights and rows there. At each common stage $\gamma$ use
+$(\ell^b,T^b\cup T^c,r^b\cup r^c,B^b\cup B^c)$ with $b=p(\gamma)$,
+$c=q(\gamma)$. Indeed, the stronger prefix interprets common indices
+identically and $\ell^b=\ell^c$. At every other stage copy the single entry. Thus, $\C_\alpha$ is $\aleph_2$-cc
+at every cut by induction.
+
+Let $\C=\C_{\omega_2}$ and $S=S_{\omega_2}$. The preparation
+preserves $\om$ by closure and all higher cardinals by the chain
+condition. By the ccc, $2^{\aleph_0}\leq\lambda^{\aleph_0}=\lambda$.
+
+At stage zero each $E_t$ is unbounded by Section~3 since the
+ideal is $\pwr$ and the words are trivial. For each $t,\alpha<\lambda$, define
+\[
+ \xi_t=\min E_t,\hspace{1em} x_t=x_{t,\xi_t},\hspace{1em}
+ r_\alpha=\{n<\omega:\xi_{\omega\alpha+n}\in U_{\omega\alpha+n}\}.
+\]
+Since $\xi_t\leq x_t$, by \eqref{order}
+\[
+ \{\xi_t\}\f\xi_t\in U_t,\hspace{1em}
+ \{(x_t+1,\{x_t\})\}\f\xi_t\notin U_t.
+\]
+For all $\alpha<\beta<\lambda$ and $n<\omega$,
+$\omega\alpha+n<\omega\beta+n<\lambda$. For each $b\in\K$,
+choose $n$ with $\{\omega\alpha+n,\omega\beta+n\}\cap\operatorname{supp}(b)=\varnothing$.
+Use the two entries there to force $n\in r_\alpha\sm r_\beta$.
+Thus, $2^{\aleph_0}=\lambda$.
+
+A meager set is disjoint from a countable intersection of dense
+open sets. By \eqref{cat} its old points are contained in an old
+meager set. The preparation adds no real codes, so every old Luzin set remains Luzin.
 
 For each $\aleph_1$-generated $P$-ideal on $\om$ without a
 countable orthogonal cover, choose a tower by Section~1.
-In the full preparation extension choose a nice name for the
-tower with a countable deciding antichain at each membership. The name uses at
-most $\aleph_1$ words and hence is supported in a bounded prefix of $S$. The sequence of codes itself must be available at a bounded preparation stage. Use the $\aleph_2$-cc of $\C$ to decide each of the $\aleph_1$ symbols on an antichain of size at most $\aleph_1$. The union of the countable supports of these conditions is bounded in $\omega_2$. Words are coded by ordinals, finite sets and finite strings. Thus, some stage $\alpha$ has the name in $V^{\C_\alpha}$.
+In $V^{\C}$ choose a nice name with countable deciding antichains
+$W_{\xi,\zeta}$ for $\zeta\in a_\xi$. Let
+$W=\bigcup_{\xi,\zeta<\om}W_{\xi,\zeta}$.
+The code uses $\aleph_1$ symbols since words are coded by
+ordinals, finite sets and finite strings.
+In $V$, for each $i<\om$, choose a maximal antichain $B_i$ of $\C$
+deciding the entry at $i$ of the code. By the $\aleph_2$-cc,
+$B=\bigcup_{i<\om}B_i$ has size at most $|\om\times\om|=\aleph_1$.
+Since $|W|\leq\aleph_1$, choose $0<\alpha<\omega_2$
+with $\bigcup_{p\in B}\operatorname{supp}(p)\cup\bigcup_{w\in W}u_w
+\subseteq\alpha$.
+Thus, the name is in $V^{\C_\alpha}$. Each $W_{\xi,\zeta}$ is maximal
+in $S_\alpha$ by completeness.
+Countability reflects by preservation of $\om$. Increasing
+modulo finite sets and orthogonality to each generator are
+absolute, so any earlier orthogonal cover remains one.
 
-At that cut the deciding antichains are maximal in $S_\alpha$,
-since a word incompatible with every member would remain
-incompatible with every member in $S$.
-Countability of each set reflects to the prefix by
-preservation of $\om$. Increasing modulo finite sets is
-absolute. Any earlier orthogonal cover remains one since
-orthogonality to each generator is absolute.
-
-At every cut $\alpha<\omega_2$, each tower $a$ in the
-$S_\alpha$-extension with no countable orthogonal cover is
-$a_t$ at some label $t$. Indeed, choose a nice name for $a$
-with default $\langle\xi:\xi<\om\rangle$ off the Boolean
-value of the hypotheses. The default ideal is $\pwr$, so
-the name is among the labels. By Section~4 the resulting
-set remains homogeneous in the full extension. Each countable
-subset has indices bounded by some $\zeta\in U_t$, hence
-is almost contained in $a_{t,\zeta}$ by \eqref{order}.
+At that cut choose a nice name for the tower with default
+$\langle\xi:\xi<\om\rangle$ off the Boolean value of the hypotheses.
+The default ideal is $\pwr$. Let $A$ be as in Lemma~\ref{menu}
+and $W'$ the words of the name with default. Define
+$A_t=\operatorname{cl}(A\cup\bigcup_{w\in W'}\operatorname{supp}(w))$.
+The conclusion persists by completeness. Thus, the name is
+$a_t$ at a label with $E_t$ unbounded by Section~3.
+By Section~4, $\{x_{t,\xi}:\xi\in U_t\}$ remains homogeneous since
+$\sup B<\om$ still holds for every $B\in[U_t]^{\leq\aleph_0}$.
 \end{proof}
 
 In particular, starting with $\mathsf{GCH}$ we may take $\lambda=\aleph_3$. Under $\ch$ enumerate the meager Borel sets in $\omega^\omega$ as $\langle N_\xi:\xi<\om\rangle$. At $\xi<\om$ choose
@@ -832,800 +789,128 @@ set is meager, in the extension
  =\aleph_1 .
 \]
 
-\section{Countably closed orders and Cohen forcing}
-\begin{lemma}\label{closedpres}
-Let $V\subseteq W$ be transitive models of set theory with the same ordinals. Suppose $W$ is a ccc forcing extension of $V$ and every dense $G_\delta$ subset of $\omega^\omega$ in $W$ contains a point in $V$. Let $R\in V$ be countably closed in $V$. Let $\I$ be a $P$-ideal on $X$ in $W$. In further extensions $\I^\perp$ consists of all subsets of $X$ in the extension orthogonal to every member of the fixed family $\I$. Suppose $R^V$ forces over $W$ that $\dot U\subseteq X$ is orthogonal to $\I$. Then, densely many $r\in R^V$ satisfy
-\[
-   U(r)=\{x\in X:(\exists q\leq r)\ q\f\check x\in\dot U\}\in\I^\perp
-\]
-in $W$. Also, $R^V$ adds no countable sequences of ordinals over $W$.
-Consequently, if $X\notin\sigma(\I^\perp)$ in $W$, then
-$1_{R^V}\f X\notin\sigma(\check\I^\perp)$ over $W$.
-\end{lemma}
-\begin{proof}
-Let $W=V[G_S]$. Suppose $U(r)\notin\I^\perp$ for all
-$r\leq r_0$ in $R^V$. Choose in $V$ a countable elementary
-$M$ containing $S,R,r_0$ and names for the data. As in
-Section~4, $M[G_S]\cap R=M\cap R$ by the ccc. In $W$
-choose $b\in\I$ almost containing every member of
-$M[G_S]\cap\I$. For each $r\leq r_0$ in $R\cap M$,
-elementarity supplies an infinite
-$a\in M[G_S]\cap\I$ with $a\subseteq U(r)$. Since
-$a\subseteq M[G_S]$, for each $x\in a\cap b$ some
-$q\in R\cap M$ below $r$ forces $x\in\dot U$.
-
-Use the branch codes of Section~4 with $R,r_0$ in place of
-$Q,p$. For every $m<\omega$, the requirement
-\[
-       (\exists n<\omega)\ r_n\f_{R^V}|\check b\cap\dot U|\geq m
-\]
-is open dense. Indeed, extend $m$ times using a different
-$x$ at each step, possible since $a\cap b$ is infinite
-at each current condition. Choose a branch coded in $V$
-meeting all these requirements. A lower bound in $V$
-forces $b\cap\dot U$ infinite, a contradiction.
-
-Let $H$ be $R^V$-generic over $W$. By the product,
-$W[H]=V[H][G_S]$. In $V[H]$ the order $S$ remains ccc by
-countable closure, as in Section~4. Each countable sequence of
-ordinals in $W[H]$ has an $S$-name coded in $V[H]$ by countably
-many countable deciding antichains with their ordinal answers.
-The code is in $V$ by countable closure of $R$, so the sequence
-is in $W$. By a well-ordering in $W$ the same holds for countable
-sequences of members of $(\I^\perp)^W$.
-
-Suppose $(U_n)_{n<\omega}$ is an orthogonal cover in $W[H]$.
-Choose names $\dot U_n$ in $W$ forced orthogonal to $\I$, with
-value $\varnothing$ where orthogonality or inclusion in $X$ fails.
-For each $n<\omega$, by genericity and the first assertion choose $r_n\in H$ with
-$U_n(r_n)\in(\I^\perp)^W$, using $\dot U_n$ in the definition
-of $U(r)$. Then, $U_n\subseteq U_n(r_n)$ by directedness of $H$.
-The sequence $(U_n(r_n))_{n<\omega}$ is in $W$ and covers $X$.
-\end{proof}
-
-\begin{lemma}\label{Cohen}
-Let $Z=\operatorname{Add}(\omega,D)$ and let $\I$ be an
-ideal on $X$. Suppose $1_Z\f\dot U\in\I^\perp$.
-For every $k<\omega$, define
-\[
- U_k=\{x\in X:(\exists b\in Z)\
-      (|\operatorname{dom}(b)|=k\ \land\ b\f_Z\check x\in\dot U)\}.
-\]
-Then, $U_k\in\I^\perp$ for all $k$, and
-$1_Z\f\dot U\subseteq\bigcup_k\check U_k$. In particular,
-$Z$ preserves $X\notin\sigma(\I^\perp)$.
-\end{lemma}
-\begin{proof}
-The inclusion follows from the forcing theorem. Suppose
-$a\in\I$ and $x_n$ are distinct points of $a\cap U_k$.
-Choose witnesses $b_n$. Thin to an infinite $\Delta$-system of
-domains with common values on the root. Indeed, if a coordinate
-occurs infinitely often, fix its value on an infinite subsequence,
-delete it and induct on $k$. Otherwise, choose disjoint domains
-successively. Every extension of the common function is compatible
-with all but finitely many remaining $b_n$. Hence, the common
-function forces $|a\cap\dot U|\geq\aleph_0$, a contradiction.
-Apply the inclusion to the names of the members of a countable
-cover, with the empty default. The resulting ground sets
-cover $X$ already in the ground model.
-\end{proof}
-
-\section{Preservation at a successor stage}\label{sec:successor}
-
-For every ideal $\I$ on $X$, define
-\[
-  \langle\I\rangle=\{b\in[X]^{\leq\aleph_0}:
-       (\exists a\in\I)\ b\subseteq^* a\}.
-\]
-In an extension $\langle\I\rangle^\perp=\I^\perp$ since
-$\I\subseteq\langle\I\rangle$ and $|b\cap Y|\leq |a\cap Y|+|b\sm a|$
-whenever $b\subseteq^*a$. Let $V\subseteq W\subseteq V[H]$, where $V[H]$ is obtained
-by countably closed forcing followed by ccc forcing. Suppose
-$\I$ is a $P$-ideal in $W$. In $W$ choose a surjection
-$f:\rho\to\I$ from an ordinal. For every sequence $(b_n)$
-in $\langle\I\rangle$ in $V[H]$, choose $\xi_n<\rho$ with
-$b_n\subseteq^*f(\xi_n)$. Choose a countable $u\subseteq\rho$
-in $V$ containing every $\xi_n$. Indeed, countable deciding
-antichains in the ccc order yield a countable set of possible
-values, and the countably closed forcing adds no countable sets of ordinals.
-In $W$ choose $a\in\I$ almost containing every member of
-$f\,''u$. Then, $b_n\subseteq^*a$ for all $n<\omega$.
-Thus, $\langle\I\rangle$ is a $P$-ideal in $V[H]$.
-
-\begin{lemma}\label{successor}
-Assume the hypotheses of Section~3. Let $G$ be $S$-generic over $V$
-and let $\I$ be any $P$-ideal on an ordinal $X$ in $V[G]$. If
-$X\notin\sigma(\I^\perp)$ in $V[G]$, then
-\[
-  1_{Q^V*\K}\f X\notin\sigma(\check\I^\perp)
-\]
-over $V[G]$.
-\end{lemma}
-\begin{proof}
-Apply Theorem~\ref{mixedmaster} below with $\theta=1$,
-$S_0=S$ and $\C_1=Q$. Indeed,
-\[
-        (Q\times S)*\K\simeq S*(Q^V*\K).
-\]
-Choose an $S$-name for $\I$ and a condition in $G$ forcing
-the hypotheses. Off that condition use $[X]^{\leq\aleph_0}$.
-Its orthogonal consists of finite sets and $X$ remains
-uncountable by the ccc, since a countable $X$ would be
-covered by singletons. The successor step of
-Theorem~\ref{mixedmaster} uses Lemma~\ref{onestepmaster}.
-\end{proof}
-
-We use the elementary submodels of the proper forcing
-argument in Abraham~\cite{Ab}. Let $M\prec H(\chi)$ be countable, with $\chi$ sufficiently
-large and regular, and let $R\in M$ be a forcing. We include
-the relevant forcing relations and name translations in the
-structure. For every $R$-generic $H$, define
-\[
- M[H]=\{\tau[H]:\tau\in M\text{ is an }R\text{-name}\}.
-\]
-Names for witnesses can be chosen in $M$ by the maximum principle
-and elementarity, with a default value where the existential
-formula fails. Hence, $M[H]$ is elementary in the corresponding
-extension structure. In an iteration we identify the successive
-extensions of $M$ with the extension by the iteration. Indeed,
-the translations between iteration names and names for names in
-the remaining forcing are available in $M$ in both directions.
-
-A condition is $(M,R)$-generic if it forces $H\cap D\cap M\ne
-\varnothing$ for every dense open subset $D$ of $R$ in $M$.
-If $H$ contains such a condition, then $M[H]\cap V=M$.
-Indeed, for each $R$-name $\tau\in M$, define
-\[
- A_\tau=\{x:(\exists r\in R)\ r\f_R \tau=\check x\}.
-\]
-The set is in $M$ by elementarity, since it has size at most
-$|R|$ and all possible values have hereditary size below $\chi$.
-The set of conditions deciding $\tau$ as some $\check x$ with
-$x\in A_\tau$ or forcing $\tau\notin\check A_\tau$ is dense open
-and in $M$. If $\tau[H]\in V$, then $\tau[H]\in A_\tau$
-by the forcing theorem. A condition in $H\cap M$ in the dense
-set decides $\tau[H]$, and the unique answer is in $M$.
-Conversely, $M\subseteq M[H]$ by the canonical names.
-
-\begin{lemma}\label{uniformclosed}
-Let $S$ be ccc and satisfy \eqref{cat}, and let $R$ be countably
-closed. Let $\I$ be an $S$-name for a $P$-ideal on an ordinal $X$.
-In $V$ define
-\[
- \mathcal A=\{\tau:\tau\text{ is a nice }S\text{-name for a subset of }X,\
-                         1_S\f\tau\in\I^\perp\}.
-\]
-In $V[H_R]$, for each $S$-name $U$ with
-$1_S\f U\in\I^\perp$, there is $\tau\in\mathcal A$ with
-$1_S\f U\subseteq\tau$.
-\end{lemma}
-\begin{proof}
-By the product,
-$V[H_R][G_S]=V[G_S][H_R]$.
-By \eqref{cat} and Lemma~\ref{closedpres} in $V[G_S]$,
-$U[G_S]\subseteq B$ for some $B\in V[G_S]\cap\I^\perp$.
-Indeed, choose an $R$-name with empty default and a condition
-in $H_R$ in the dense set of that lemma. A nice $S$-name
-for $B$ with empty default is in $\mathcal A$.
-
-In $V[H_R]$ choose a countable maximal antichain $A$ in $S$
-and $\tau_s\in\mathcal A$ with $s\f_S U\subseteq\tau_s$
-for every $s\in A$. By countable closure,
-$(s,\tau_s)_{s\in A}\in V$. In $V$ choose a nice name $\tau$
-with $s\f_S\tau=\tau_s$ for each $s\in A$.
-Then, $\tau\in\mathcal A$ and $1_S\f U\subseteq\tau$ in $V[H_R]$.
-\end{proof}
-
-Under the hypotheses of Section~3, let $\I$ be an $S$-name
-for a $P$-ideal on an ordinal $X$. In $V$ choose a countable
-$M\prec H(\chi)$ containing the data, for sufficiently large regular
-$\chi$, and the relevant forcing relations. Let $z$ be an $S$-name
-for an element of $X$, with no requirement that $z\in M$. Suppose
-\begin{equation}\label{outsideM}
- 1_S\f z\notin\bigcup(M[G]\cap\I^\perp).
-\end{equation}
-Here and below $\I\in M$ denotes a name when the forcing has not
-yet been performed.
-
-\begin{lemma}\label{onestepmaster}
-For each $p\in Q\cap M$, there is an $(M,Q)$-generic $h'\leq p$
-in the ground model such that
-\[
- (h',1_S,1_{\K})\f
- z\notin\bigcup(M[H_Q][G][G_{\K}]\cap\I^\perp).
-\]
-For every countable list $(X_i,\I_i,z_i)_{i\in I}$ in $V$
-satisfying the same hypotheses with the same $M,S,Q$,
-one $h'$ suffices simultaneously. Each $X_i,\I_i$ must
-be in $M$, but the list need not be in $M$.
-\end{lemma}
-\begin{proof}
-Choose an $S$-name $A$ with
-\[
-          1_S\f A\in\I\ \land\
-              (\forall B\in M[G]\cap\I)\ B\subseteq^*A
-\]
-by countability and the $P$-ideal property.
-For every finite $D\subseteq X\cap M$, use the triple
-$(X,z,A\sm D)$ of Section~4. Indeed, if
-$z\in Y\in M[G]\cap\mathcal P(X)$, then
-$Y\notin\I^\perp$ by \eqref{outsideM}. By elementarity
-choose $B\in M[G]\cap\I$ with $B\cap Y$ infinite.
-Since $B\subseteq M[G]\cap X=M\cap X$ and $B\subseteq^*A$,
-\[
-              \varnothing\ne(B\cap Y\cap A)\sm D
-                         \subseteq Y\cap(A\sm D)\cap M .
-\]
-Choose $h'$ as in Section~4 simultaneously for all these
-triples and all indices in the countable list. Then, $h'$
-is $(M,Q)$-generic by the requirement on dense open sets.
-
-For every $(Q\times S)*\K$-name $\dot U\in M$, use the
-empty default off the value of $\dot U\in\I^\perp$.
-In $V[G]$ use the corresponding $Q^V*\K$-name in $M[G]$.
-Suppose some pair below $(h',1_\K)$ forces $z\in\dot U$.
-Since $A\in\I$, choose a stronger pair $(p^*,b^*)$ with
-$b^*$ written in $p^*$ deciding $A\cap\dot U=D^*$ finite.
-For each $x\in X$, define
-\[
- D_x=\{(c',b):b\text{ written in }c',\
-              c'\f_{Q^V}(b\f_\K\check x\in\dot U)\}.
-\]
-Then, $(D_x)_{x\in X}\in M[G]$ and $(p^*,b^*)\in D_z$.
-Use $D=D^*\cap M$ and $T_0,a,(L_t)$ from the end of
-Section~4. We obtain $y\in(A\sm D)\cap M$ and
-$(c',b)\in D_y\cap M$ with $p^*\leq h'\leq c'$ and
-$p^*\f b\cup b^*\leq_\K b,b^*$. Thus,
-\[
-       (p^*,b\cup b^*)\f y\in A\cap\dot U=D^*,
-\]
-contrary to $y\notin D^*$.
-\end{proof}
-
-\section{Preservation through the mixed iteration}\label{sec:mixedlimit}
-
-Assume $\ch$ in $V$. Let $\theta$ be an ordinal. Use a countable
-support iteration $\C_\alpha$ of preparations and the finite
-support word orders $S_\alpha$ of Sections~3--6 for $\alpha\leq\theta$.
-Here $S_0$ can be any fixed ccc word order as in Section~2 with
-\eqref{cat}. At each stage choose any set of labels satisfying
-the hypotheses of Section~3 in the preparation extension at that stage.
-The order uses all the indicated tests. Neither the choice
-of all towers nor the cardinal bound in Theorem~\ref{main}
-is needed. Lemmas~\ref{ccc} and~\ref{category} apply at
-successors, and the limit proofs in Section~6 apply without
-change. In particular the preparation is countably closed
-and the words are ccc with \eqref{cat} at each cut.
-For all $\beta\leq\alpha\leq\theta$, use the following notation.
-Write $P_\alpha=\C_\alpha*S_\alpha$ and let $H_\alpha,G_\alpha$
-denote the corresponding filters. The order $\C_{\beta,\alpha}$ is
-the preparation from $\beta$ up to $\alpha$ in $V[H_\beta]$.
-In $V[H_\beta]$ it is countably closed. Its product with $S_\beta$
-is an initial part of the remaining forcing, since the words and
-comparisons of $S_\beta$ are unchanged by the preparation.
-In the factorization of the countable support iteration,
-the remaining iteration is taken in $V[H_\beta]$.
-A name for a condition in the remaining iteration can be
-represented, after strengthening the prefix, by names at
-a fixed countable set of coordinates. Indeed, the support
-is countable and the prefix adds no countable sequences
-of ordinals. Decide that support and translate the names
-at each coordinate, using the maximum principle. In the
-induction below, when the support is already forced to be
-contained in $M\cap\alpha$, use that fixed countable set
-with trivial entries where needed. No strengthening of
-the prescribed prefix is then required.
-
-For each $d\in\C_\alpha$ with $d\restr\beta\in H_\beta$,
-let $d/H_\beta$ be its tail in $\C_{\beta,\alpha}$ after
-evaluation of the prefix names. For every dense open
-$D\subseteq\C_\alpha$ in $V$, define
-\[
- D/H_\beta=\{d/H_\beta:d\in D,\ d\restr\beta\in H_\beta\}.
-\]
-The set is dense in $\C_{\beta,\alpha}$. Indeed, below any
-prefix forcing that $\dot r$ is a tail condition, strengthen
-the prefix to represent $\dot r$ as above, and extend the
-combined condition to $d\in D$. Then, $d\restr\beta$ forces
-$d/H_\beta\leq\dot r$. The resulting prefixes are dense below
-the original prefix. In particular, for $\beta,\alpha,D\in M$
-the set $D/H_\beta$ is in $M[H_\beta]$.
-
-\subsection*{The word names at a limit}\label{wordlimit}
-Work in the preparation extension at a nonzero limit $\alpha$.
-In the $S_0$-extension let $\I_k$ for $k<d$ be $P$-ideals on
-an ordinal $X$, where $0<d<\omega$. In each word extension
-define $\J$ by the same old families $\I_k$. For every
-$F\subseteq X^d$, let
-\[
- F\in\J\ \Longleftrightarrow\
- (\forall (a_k)_{k<d}\in\textstyle\prod_{k<d}\I_k)\
- (\exists E\in[X]^{<\omega})\
- F\cap\prod_{k<d}(a_k\sm E)=\varnothing .
-\]
-In arity one $\J=\I_0^\perp$. For every list of towers over
-$S_0$, with $X=\om$ and $\I_k=\I_{t_k}$ in the $S_0$-extension,
-$\J=\J_{\vec t}$ by \eqref{tuplecriterion}. Indeed, the tower
-members are old, and each old $a_k$ is almost contained in
-a tower member. A finite enlargement of $E$ suffices.
-Membership of a fixed $F$ in $\J$ is absolute since all
-products in the definition use finitely many old sets and
-all finite subsets of $X$ are old.
-
-Let $1_{S_\alpha}\f\dot U\in\J$. For every $\gamma<\alpha$,
-let $\B_\gamma$ be the completion of $S_\gamma$ in the completion
-$\B_\alpha$ of $S_\alpha$, and define
-\[
-  \pi_\gamma(b)=\bigwedge\{a\in\B_\gamma:b\leq a\}
-\]
-for each $b\in\B_\alpha$. Identify $G_\gamma$ with its
-induced filter on $\B_\gamma$. In the $S_\gamma$-extension define
-\[
- \begin{split}
- Y_\gamma&=\{x\in X^d:
-           \pi_\gamma(\bv{\check x\in\dot U})\in G_\gamma\},\\
- U_\gamma&=
- \begin{cases}
- Y_\gamma&\text{if }Y_\gamma\in\J,\\
- \varnothing&\text{otherwise}.
- \end{cases}
- \end{split}
-\]
-For all $\gamma\leq\xi<\alpha$ and $b\in\B_\alpha$,
-$b\leq\pi_\xi(b)\leq\pi_\gamma(b)$. Hence, in the full extension
-$\dot U\subseteq Y_\xi\subseteq Y_\gamma$. We claim that for each countable $N\prec H(\chi)$ containing
-the system, $\alpha,X,\dot U$ and the names for the ideals,
-\[
-  1_{S_\alpha}\f
-     (\exists\gamma_0\in N\cap\alpha)
-     (\forall\gamma\in N\cap[\gamma_0,\alpha))\
-        \dot U\subseteq U_\gamma .
-\]
-In particular, countably many tests at proper cuts cover $\dot U$.
-
-Let $\rho=\sup(N\cap\alpha)\leq\alpha$. For each $x\in N\cap X^d$,
-\[
-                    u_x=\bv{\check x\in\dot U}\in\B_\rho .
-\]
-Indeed, a maximal antichain deciding membership can be chosen
-in $N$. It is countable by the ccc, so every word in it is in
-$N$ and has finite stage support below $\rho$.
-
-For each $k<d$, choose in $N$ an $S_0$-name $e_k$ for an
-enumeration of $\I_k$ by ordinals, with empty default at
-invalid indices. Choose an $S_0$-name $b_k$ with
-\[
- 1_{S_0}\f b_k\in\I_k\ \land\
-       (\forall\zeta\in N\cap\operatorname{dom}(e_k))\
-                       e_k(\zeta)\subseteq^*b_k .
-\]
-Here $N$ is countable and $\I_k$ is a $P$-ideal.
-For every $\gamma\in N\cap\alpha$ and $a\in N[G_\gamma]\cap\I_k$,
-\[
-                         a\subseteq N,\hspace{1em} a\subseteq^*b_k .
-\]
-Indeed, $a$ is countable and its enumeration index can be
-chosen in $N[G_\gamma]$. By the ccc both the points and
-the index are in $N$.
-
-In a full generic filter choose $r\in G_\alpha$ and a finite
-$E\subseteq X$ with
-\[
-          r\f \dot U\cap\prod_{k<d}(b_k\sm E)=\varnothing .
-\]
-For all sufficiently large $\gamma\in N\cap\alpha$,
-$p=r\restr\rho\in G_\gamma$ by finite support and restriction.
-For each $x\in N\cap X^d$, let
-$v_x=\bv{x\in\prod_{k<d}(b_k\sm E)}\in\B_0$.
-Since $u_x,v_x\in\B_\rho$ and $p$ is a reduction of $r$,
-\[
-   p\wedge v_x\wedge u_x=0,\hspace{1em}
-   p\wedge v_x\wedge\pi_\gamma(u_x)=0.
-\]
-Indeed, $u_x\leq\neg(p\wedge v_x)\in\B_\gamma$, so
-$\pi_\gamma(u_x)\leq\neg(p\wedge v_x)$.
-Thus, in $V[H_\alpha][G_\gamma]$,
-\[
-              Y_\gamma\cap N\cap\prod_{k<d}(b_k\sm E)=\varnothing .
-\]
-If $Y_\gamma\notin\J$, choose witnesses $a_k\in N[G_\gamma]\cap\I_k$
-by elementarity, since $Y_\gamma\in N[G_\gamma]$ by definition.
-Apply failure of the bound with the finite set
-$E\cup\bigcup_{k<d}(a_k\sm b_k)$. A resulting tuple is in $N$
-since all its coordinates are in $N$, a contradiction. Hence,
-$\dot U\subseteq Y_\gamma=U_\gamma$, as required.
-
-\begin{theorem}\label{mixedmaster}
-Let $M\prec H(\chi)$ be countable as in Section~\ref{sec:successor}, containing
-$\theta$ and the iteration, and let $p\in M\cap\C_\theta$.
-Let $(X_i,\I_i,z_i)_{i\in I}$ be a countable family in $V$.
-For each $i\in I$, assume $X_i$ is an ordinal in $M$,
-$\I_i\in M$ is an $S_0$-name for a $P$-ideal on $X_i$, and
-$z_i$ is an $S_0$-name for a point of $X_i$ with
-\[
-  1_{S_0}\f z_i\notin\bigcup(M[G_0]\cap\I_i^\perp).
-\]
-Neither the family nor the $z_i$ need be in $M$.
-There is an $(M,\C_\theta)$-generic $h\leq p$ with
-\[
-  h\f_{\C_\theta} 1_{S_\theta}\f
-  (\forall i\in I)\ z_i\notin
-            \bigcup(M[H_\theta][G_\theta]\cap\I_i^\perp).
-\]
-The domains can also be finite products of ordinals. For each
-bijection $e:X_i\to\mu$ in $M$ onto an ordinal, use
-$\{e\,''a:a\in\I_i\}$ and $e(z_i)$, since intersections and
-finiteness are preserved in both directions. In particular, if
-$\I$ is an $S_0$-name
-for a $P$-ideal on $X$ with $1_{S_0}\f X\notin\sigma(\I^\perp)$,
-then $1_{P_\theta}\f X\notin\sigma(\I^\perp)$.
-\end{theorem}
-\begin{proof}
-At a successor use Lemma~\ref{onestepmaster} simultaneously
-for all $i\in I$. At a limit we first obtain genericity
-over $M$, then apply the assertion on the word names.
-By Section~8 with $W=V[G_0]$, at every cut $\gamma\leq\theta$,
-\[
- V[H_\gamma][G_\gamma]\models
- (\forall i\in I)\ \bigl(\langle\I_i\rangle\text{ is a }P\text{-ideal}
-                \ \land\ \langle\I_i\rangle^\perp=\I_i^\perp\bigr) .
-\]
-
-For every $\beta\in M\cap(\theta+1)$, call $h_\beta\in\C_\beta$ suitable
-if it is $(M,\C_\beta)$-generic and
-\[
- h_\beta\f_{\C_\beta}
-  1_{S_\beta}\f (\forall i\in I)\
-  z_i\notin\bigcup(M[H_\beta][G_\beta]\cap\I_i^\perp).
-\]
-We prove the following assertion by induction on
-$\alpha\in M\cap(\theta+1)$. For each $\beta\in M\cap(\alpha+1)$,
-each suitable $h_\beta$, and every $\C_\beta$-name $p$ with
-\[
- h_\beta\f p\in M[H_\beta]\cap\C_{\beta,\alpha},
-\]
-there is a suitable $h_\alpha$ with restriction $h_\beta$ and
-$h_\beta\f h_\alpha/H_\beta\leq p$.
-The case $\alpha=\beta$ is immediate. At $\alpha=\gamma+1>\beta$
-apply the induction hypothesis to the restriction of $p$ up to
-$\gamma$. In $V[H_\gamma]$ below $h_\gamma$ the last entry of $p$
-is in $M[H_\gamma]$ by evaluation of the tail name in
-$M[H_\beta]$. Apply Lemma~\ref{onestepmaster} there with
-$M[H_\gamma]$, $S_\gamma$, the generated ideals $\langle\I_i\rangle$
-and that entry. The generated ideals have $S_\gamma$-names in
-$M[H_\gamma]$ by their definitions. The $z_i$ satisfy the
-hypothesis by suitability and the equality of the orthogonals.
-Choose a name for the resulting preparation entry.
-
-The two preparation conditions together are $(M,\C_{\gamma+1})$-generic.
-Indeed, for each dense open $D\subseteq\C_{\gamma+1}$ in $M$,
-the downward closure of $D/H_\gamma$ is dense open and in
-$M[H_\gamma]$. The last filter meets that closure in $M[H_\gamma]$.
-By elementarity choose $d\in D\cap M[H_\gamma]$ with
-$d\restr\gamma\in H_\gamma$ and $d/H_\gamma$ above the meeting
-condition. Then, $d\in M$ by genericity of $h_\gamma$, and
-$d\in H_{\gamma+1}$. The conclusion about the $z_i$ follows
-from Lemma~\ref{onestepmaster} and the identification of the
-successive extensions of $M$.
-
-Suppose $\alpha$ is a limit and $\beta<\alpha$. The countable
-set $M\cap\alpha$ has no largest element by elementarity. Choose
-$\beta_0=\beta<\beta_1<\cdots$ in $M\cap\alpha$ cofinal in
-$M\cap\alpha$. Enumerate the dense open subsets of $\C_\alpha$
-in $M$ as $(D_n)_{n<\omega}$.
-Construct suitable $h_{\beta_n}$ with coherent restrictions and
-names $p_n$ for the remaining preparation, starting with
-$h_{\beta_0}=h_\beta$ and $p_0=p$. At step $n$, work in
-$V[H_{\beta_n}]$ below $h_{\beta_n}$. By density of the quotient and elementarity choose
-\[
- d_n\in D_n\cap M[H_{\beta_n}],\hspace{1em}
- d_n\restr\beta_n\in H_{\beta_n},\hspace{1em}
- d_n/H_{\beta_n}\leq p_n .
-\] Then, $d_n\in M$, since it is a ground condition
-and $h_{\beta_n}$ is $(M,\C_{\beta_n})$-generic.
-
-Define
-\[
-  r_n=d_n/H_{\beta_n},\hspace{1em}
-  p_{n+1}=d_n/H_{\beta_{n+1}} .
-\]
-Apply induction from $\beta_n$ to $\beta_{n+1}$ to
-$r_n\restr[\beta_n,\beta_{n+1})$, using a $\C_{\beta_n}$-name
-for $d_n$ below $h_{\beta_n}$. Thus, $h_{\beta_{n+1}}$ forces
-$d_n\restr\beta_{n+1}\in H_{\beta_{n+1}}$, and
-$p_{n+1}\in M[H_{\beta_{n+1}}]$ since $d_n\in M$.
-
-Let $h_\alpha$ be the union of the coherent prefixes,
-trivial on the interval from $\sup_n\beta_n$ up to $\alpha$ if
-that interval is nonempty. All the tail conditions chosen in the
-respective models have countable supports contained in
-$M\cap\alpha$, since the models have the same ordinals as $M$.
-Hence, the union extends every prescribed tail. Indeed,
-$h_{\beta_{n+1}}$ extends $r_n$ on $[\beta_n,\beta_{n+1})$,
-and $r_{n+1}\leq p_{n+1}$ extends its remaining tail.
-Induction on $m>n$ shows that $h_{\beta_m}$ extends $r_n$
-up to $\beta_m$ over $h_{\beta_n}$. Each coordinate of $r_n$
-occurs below some $\beta_m$, and the prefix through that
-coordinate never changes again. The union has countable support
-and forces $r_n$ into the tail filter. Since $r_n=d_n/H_{\beta_n}$
-and $d_n\restr\beta_n\in H_{\beta_n}$, it forces
-$d_n\in H_\alpha$ for every $n$. Thus, it is $(M,\C_\alpha)$-generic.
-
-Work in $V[H_\alpha]$ below $h_\alpha$. Let $N=M[H_\alpha]$.
-For each $i\in I$, let $\dot U\in N$ be an $S_\alpha$-name
-forced to be in $\I_i^\perp$, with empty default. The family
-$\I_i$ is still a $P$-ideal after $\C_\alpha$ and $S_0$ by
-Lemma~\ref{closedpres} applied over $V[G_0]$. Apply the claim
-above with $d=1$ and ideal $\I_i$. Since
-$N\cap\alpha=M\cap\alpha$,
-\[
-     1_{S_\alpha}\f
-       (\exists m<\omega)(\forall n\geq m)\
-               \dot U\subseteq U_{\beta_n}.
-\]
-
-For each $n<\omega$, let $\gamma=\beta_n$.
-Apply Lemma~\ref{uniformclosed} over $V[H_\gamma]$ to
-$S_\gamma,\C_{\gamma,\alpha},\langle\I_i\rangle$ and
-$U_\gamma$. The set $\mathcal A$ of that lemma and a
-surjection $e:\rho\to\mathcal A$ from an ordinal are in
-$M[H_\gamma]\subseteq N$ by elementarity. Since $U_\gamma\in N$
-by its definition, choose $\xi\in N\cap\rho$ with
-$1_{S_\gamma}\f U_\gamma\subseteq e(\xi)$ by elementarity.
-Then, $\xi\in M$ since $N\cap V=M$. Thus, $e(\xi)\in M[H_\gamma]$.
-By suitability of $h_\gamma$,
-\[
-        1_{S_\gamma}\f U_\gamma\subseteq e(\xi)
-                    \ \land\ z_i\notin e(\xi).
-\]
-Hence, $1_{S_\alpha}\f z_i\notin\dot U$ by completeness of
-$S_\gamma$ at each cut and the displayed inclusion at the limit.
-Thus, $h_\alpha$ is suitable.
-
-The trivial preparation at zero is suitable by hypothesis.
-Take $\beta=0$ and $\alpha=\theta$. To prove the last assertion,
-suppose a condition forces a countable cover. Choose $M$
-containing the construction, $X,\I$, the condition and a name
-for the cover. In the $S_0$-extension, $M[G_0]\cap\I^\perp$
-is countable. Choose an $S_0$-name $z$ outside the union by the
-hypothesis on $X$. Apply the assertion below the preparation
-of the condition with just that triple. Each set of the cover
-is in $M[H_\theta][G_\theta]$ and omits $z$, a contradiction.
-\end{proof}
-
-In particular, start in any $V[H_\beta]$ and use $S_\beta$ as the
-initial word order. For every $P$-ideal $\I$ in $V[H_\beta][G_\beta]$,
-failure of a countable orthogonal cover persists in the final model.
-Indeed, by a bijection use an ordinal $X$ as the domain. Choose an
-$S_\beta$-name for $\I$ and a condition in $G_\beta$ forcing the
-hypotheses on $X,\I$. Off that condition use $[X]^{\leq\aleph_0}$,
-whose orthogonal consists of finite sets. Theorem~\ref{mixedmaster} applies to
-the remaining preparation and word orders.
-
 \section{The two orders of preparation}\label{sec:swap}
 
-Assume the hypotheses of Section~3. Let $T=A\sqcup B$ be a
-partition of the labels of one stage. For each $t\in T$,
-let the menu at $t$ be the fixed closed set $A_t$ of
-Section~3. The allowed ordinal names are the nice
-$S[A_t]$-names. A test on $\vec t$ is small if its
-interpretation is in $\J_{\vec t}$ in every word extension.
-Let $Q_T^S$ be the preparation with tests in
-$\J_{\vec t}=\mathcal L_{\vec t}^{\perp}$ and word order $S$.
-Use all tuples of positions, including repetitions, in
-\eqref{avoid}. Let $Q_A^S,Q_B^S$ be the restrictions to the
-indicated labels, with the same $S$.
-Write $Q_T,Q_A,Q_B$ when the word order is $S$.
-In $Q_B^{S*\K_A}$ use the same towers, menus and entries as in
-$Q_B^S$, and all $S*\K_A$-names for tests.
-The names of tests are identified up to forced equality.
-Let $S'=S*\K_A$ whenever the rows on $A$ are specified.
+Assume $\ch$. Use the iterations of Section~6 with any ccc
+initial words $S$ as in Section~2 satisfying \eqref{cat}.
+Use any sets of labels as in Section~3. We also allow labels
+$t$ with no towers, tests or words. At each such label fix
+an ordinal $\beta_t>0$ and use entries in $\beta_t$, with
+$0$ as blank. The preparation is still countably closed by
+unions. In Sections~4--6 use only labels with words in $\K$ and
+in the assertions about $x_{t,\xi}$. Thus, the proofs of
+the ccc and \eqref{cat} are unchanged.
 
-\begin{lemma}\label{power}
-In $V[H_T]$, $S'*\K_B$ is ccc.
-\end{lemma}
-\begin{proof}
-By \eqref{order}, the comparisons on $B$ use only $S$
-and the rows on $B$. Thus,
-\[
-        S'*\K_B\simeq S*(\K_A\times\K_B)=S*\K_T,
-\]
-which is ccc by Section~4 and Lemma~\ref{ccc}.
-\end{proof}
-
-\begin{lemma}\label{boundedhit}
-In $V[H_T]$, for every nonempty list $\vec t=(t_i)_{i<d}$
-in $B$ and every $S'$-name $F$ with
-$1_{S'}\f F\in\J_{\vec t}$, there is a $\tau<\om$ with
-\begin{equation}\label{swapbound}
- 1_{S'}\f
- (\forall (\xi_i)_{i<d}\in\textstyle\prod_{i<d}(E_{t_i}\sm\tau))\
-                (x_{t_i,\xi_i})_{i<d}\notin F .
-\end{equation}
-\end{lemma}
-\begin{proof}
-By Lemma~\ref{power}, $S'*\K_B$ is ccc.
-In its extension let $U_t$ be the generic union at $t$.
-By \eqref{tuplecriterion} the test $F$ remains small.
-First use $U_t$ in place of $E_t$.
-If there is no bound, choose successively tuples with all
-indices above all previous indices and with values in $F$.
-In each column the values are distinct, and by \eqref{order}
-almost all are in one tower member. After finitely many
-deletions we contradict \eqref{tuplecriterion}.
-
-In $V[H_T]$ let $\tau$ be the supremum of the
-answers on a countable maximal antichain of $S'*\K_B$
-deciding a bound. If an $S'$-word forces a violation of
-\eqref{swapbound}, strengthen it to decide the indices.
-For each $t\in B$, define
-\[
-                     b(t)=\{\xi_i:i<d,\ t_i=t\}.
-\]
-The set $b(t)$ is a finite subset of $E_t$, even when
-some of the positions coincide. Thus, $b\in\K_B$. The word together
-with $b$ forces the violation on the $U_t$ above the same
-bound, a contradiction.
-\end{proof}
-
-\subsection*{The cylinders of rows}
-Let $r$ be a total family of rows. Thus, for each $t\in T$,
-$r(t)$ is a row of length $\om$ with entries as in Section~3
-and with the same distinctness requirement. Write $r(t,\xi)$
-for the entry at $\xi$, including the deletion set when the
-entry is nonblank. The requirement of unboundedly many
-nonblank positions applies only to generic rows.
-For each $t\in T$, let $E_t(r)=\{\xi<\om:r(t,\xi)\text{ is nonblank}\}$.
-For each condition $p$, let $p(t,\xi)$ denote its specified
-entry. Define the cylinder $N(p)$ by
+For each family $r$ of rows of length $\om$ as in Section~3,
+let $E_t(r)=\{\xi<\om:r(t,\xi)\text{ is nonblank}\}$.
+For every $p\in Q$, let $D_p=T^p\times\ell^p$ and define
+the cylinder $N(p)$ in each extension by
 \[
  \begin{aligned}
  r\in N(p)\ \Longleftrightarrow\
- &(\forall t\in T^p)(\forall\xi<\ell^p)\ r(t,\xi)=p(t,\xi)\\
+ &r\restr D_p=p\restr D_p\\
  {}\land{}&(\forall(\vec t,F)\in\mathcal F^p)
      (\forall\vec\xi\in\textstyle\prod_{i<|\vec t|}(E_{t_i}(r)\sm\ell^p))\
-     1_S\f (x_{t_i,\xi_i})_{i<|\vec t|}\notin F ,
+     1_S\f (r(t_i,\xi_i))_{i<|\vec t|}\notin F ,
  \end{aligned}
 \]
-using the names in $r$ and the word order of $p$ in place
-of $S$. For each $t\in T$ and every $\xi<\om$, define
-\[
- r_p(t,\xi)=
- \begin{cases}
-  p(t,\xi)&t\in T^p,\ \xi<\ell^p,\\
-  \text{blank}&\text{otherwise},
- \end{cases}
-\]
-so $r_p\in N(p)$.
+using the word order of $p$. With blanks off $D_p$,
+let $r_p\restr D_p=p\restr D_p$. Then, $r_p\in N(p)$.
+For every $q\leq p$, $N(q)\subseteq N(p)$ since the section at each
+partial tuple in $[\ell^p,\ell^q)$ is a test of $q$.
 
-If $q\leq p$, then $N(q)\subseteq N(p)$. For each tuple
-split at $\ell^q$, the lower subtuple avoids the bad
-projection. Hence, the section in $q$ is the actual section,
-and the upper subtuple avoids it. Conversely, any bounded
-initial segment of countably many rows in $N(p)$ can be
-specified in an extension of $p$. Include the specified rows
-of $p$, increase the height to include the segment, and use
-the rows of the family. Add to the tests of $p$ all their
-sections at partial tuples from the new interval and close
-under bad projections. All those sections are small by
-\eqref{avoid} for the bad projections.
-
-Two conditions are compatible exactly when their cylinders
-intersect. Indeed, from a family in the intersection take the
-rows on the union of the label sets up to the greater height
-and include the tests and required sections of both conditions.
-Thus,
-\[
-  q\leq^* p\ \Longleftrightarrow\ N(q)\subseteq N(p),
-\]
-where $q\leq^*p$ means that every extension of $q$ is
-compatible with $p$. A failure of inclusion is witnessed
-by a disagreement of entries or a violation on one finite
-tuple. An extension of $q$ specifying those positions is
-incompatible with $p$.
-
-For each generic filter $H$, let $r_H$ be its total family
-of rows. Then,
+For all $p,q\in Q$, $p\parallel_Q q$ if and only if
+$N(p)\cap N(q)\ne\varnothing$. Indeed, for every $b\leq p,q$,
+$r_b\in N(p)\cap N(q)$. Conversely, for each $r\in N(p)\cap N(q)$,
+let $T^b=T^p\cup T^q$, $\ell^b=\max\{\ell^p,\ell^q\}$,
+$b\restr(D_p\cup D_q)=r\restr(D_p\cup D_q)$ with blanks elsewhere.
+Use $\mathcal F^p\cup\mathcal F^q$ with the required sections
+since each nonblank tuple occurs in $r$.
+For each generic filter $H$, let $r_H=\bigcup_{q\in H}(q\restr D_q)$. Then,
 \begin{equation}\label{swapcyl}
                   p\in H\ \Longleftrightarrow\ r_H\in N(p).
 \end{equation}
-Indeed, each finite tuple is decided at a bounded height,
-so every test of a condition in $H$ holds on the required
-tuples of $r_H$. Conversely, if $r_H\in N(p)$, then $p$ is
-compatible with every condition of $H$ by the preceding
-construction. The countable restrictions used in the
-construction are old by countable closure. The dense set of
-conditions extending $p$ or incompatible with $p$ proves
-\eqref{swapcyl}. The notation $r_H\in N(p)$ uses the formula
-for $N(p)$ in the extension.
+Indeed, every finite tuple is decided at a bounded height.
+Conversely, if $r_H\in N(p)$, then $r_H\in N(p)\cap N(q)$
+for every $q\in H$. Use the dense set $\{q:q\leq p\text{ or }q\perp p\}$.
 
-For each $h\in Q_T$, let $\pi_A h$ consist of its height,
-its rows on $A$ and the tests with labels in $A$ alone.
-The order and the requirements on sections restrict to $A$,
-so $\pi_A$ preserves extensions. Moreover,
+For each $D\in[T]^{\leq\aleph_0}$, all $\eta\leq\tau<\om$
+and every $a$ on $D\times\eta$ as in Section~3, define
 \[
-              N(\pi_A h)=\{r\restr A:r\in N(h)\}.
+ r^{a,\tau}(t,\xi)=
+ \begin{cases}
+ a(t,\xi)&\text{if }t\in D,\ \xi<\eta,\\
+ \text{blank}&\text{if }t\in D,\ \eta\leq\xi<\tau,\\
+ r(t,\xi)&\text{otherwise}.
+ \end{cases}
 \]
-Indeed, append the prescribed $B$ rows followed by blanks.
-Every test using a $B$ column is then vacuous. By the cylinder
-criterion each extension of $\pi_A h$ in $Q_A$ is compatible
-with $h$, and incompatibility in $Q_A$ is preserved. Thus,
-$Q_A$ is complete in $Q_T$. Write $H_A=H_T\cap Q_A$.
+Then, $r_H^{a,\tau}$ is generic. Indeed, let
+$T^u=T^v=D$, $\ell^u=\ell^v=\tau$,
+$\mathcal F^u=\mathcal F^v=\varnothing$,
+$u\restr D_u=r_H\restr D_u$ and $v\restr D_v=r_H^{a,\tau}\restr D_v$.
+By closure $u\in V$ and by \eqref{swapcyl} $u\in H$.
+For every $p\leq u$, define $\pi(p)$ with the same labels, height
+and tests by $\pi(p)\restr D_p=r_p^{a,\tau}\restr D_p$.
+For each $q\leq v$, $\pi^{-1}(q)\restr D_q=r_q^{u\restr D_u,\tau}\restr D_q$
+with the same labels, height and tests. Thus, $\pi$ is an isomorphism
+below $u,v$ since \eqref{avoid} and the sections use only indices
+at least $\tau$.
 
-\begin{lemma}\label{erase}
-Let $p\in Q_A$ force that $\dot q$ is a condition of
-$Q_B^{S'}$ with specified labels $T_0$, height $\eta$ and
-rows. There is $h\in Q_T$ with $\pi_Ah\leq p$, $T^h\cap B=T_0$
-and those rows extended only by blanks, such that
-\[
-    h\f_{Q_T} r_{H_T}\restr B\in N(\dot q[H_A]).
-\]
-In fact the assertion holds for every total family $r\in N(h)$
-in any countably closed extension with $r\restr A=r_{H_A}$
-for a $Q_A$-generic $H_A$.
-\end{lemma}
-\begin{proof}
-Extend $p$ by the specified $B$ rows and blanks on both sides
-up to $\max(\ell^p,\eta)$, without additional tests.
-After $Q_T$ the tests of $\dot q[H_A]$ remain small by
-\eqref{tuplecriterion} since $S'$ and its comparisons use
-only $S$ and the $A$ rows. By Lemma~\ref{boundedhit} and
-countability choose an extension $d$ forcing one bound for
-all the tests, with $\ell=\ell^d$ at least that bound.
+For each $F\in\J_{\vec t}$ and every $(H_i)_{i<d}$ with
+$[H_i]^{\leq\aleph_0}\subseteq\I_{t_i}$ for all $i<d$,
+\begin{equation}\label{finite}
+          |F\cap\textstyle\prod_{i<d}H_i|<\aleph_0 .
+\end{equation}
+Otherwise, choose distinct $v^n\in F\cap\prod_{i<d}H_i$
+for all $n<\omega$. Use $b_i=\{v_i^n:n<\omega\}\in\I_{t_i}$
+in \eqref{tuplecriterion}.
 
-Delete all additional $B$ labels and the tests using those labels.
-On $T_0$ replace the entries in $[\eta,\ell)$ by blanks.
-For each deleted nonblank entry on $T_0$, add the unary
-test $\{x_{t,\xi}\}$ on its label. All remaining tests have their projections and the added
-tests are unary. Thus, $h\in Q_T$ and $\pi_A h=\pi_A d\leq p$.
+Let $C$ be a countably closed preparation with words $S'$.
+In the $C$-extension let $Q_B^{S'}$ have labels $B$ as above.
+Let $P$ be countably closed with a complete embedding of $C$
+and names for rows $r$ on $B$. Let $H$ be the induced $C$ filter.
+Suppose $P$ forces that $S'*\K_B$ is ccc, and we can change
+the rows as above preserving $H$.
+For each $(c,q)\in C*Q_B^{S'}$, define
+\begin{equation}\label{epos}
+ e(c,q)=\bv{c\in H\ \land\ r\in N(q[H])}_{\B(P)}.
+\end{equation}
+By cylinder inclusion, $e$ preserves order.
+Suppose $e(c_0,q_0)\wedge e(c_1,q_1)>0$. In a generic filter
+through the meet, $c_0,c_1\in H$ and $r\in N(q_0[H])\cap N(q_1[H])$.
+The common extension above is in $V[H]$ since the entries are
+specified on $D_{q_0[H]}\cup D_{q_1[H]}$ and the comparisons
+in $S'$ agree by Section~2. Thus, $(c_0,q_0)\parallel(c_1,q_1)$.
 
-Suppose $r\in N(h)$, $r\restr A=r_{H_A}$ and a test of
-$\dot q[H_A]$ fails on $r\restr B$. All indices of the tuple
-are at least $\ell$ by the blanks. Let $z$ be the names and $\vec t$
-the labels of the tuple. The codes are old by countable closure.
-Since $\pi_A d=\pi_A h\in H_A$, choose $u\in H_A$ below
-$\pi_A d$ of height above the indices, a name $\dot F$ and a
-word $s$ with
+We have $e(c,q)>0$. Choose a $P$-generic filter with $c\in H$.
+Let $q[H]$ have labels $D$ and height $\eta$.
+For each test $(\vec t,F)$ of $q[H]$, in the $S'*\K_B$-extension
+use $H_i=\{x_{t_i,\xi}:\xi\in U_{t_i}\}$ in \eqref{finite}
+by Section~4. Let
+$\delta_{\vec t,F}=\sup\{v_i+1:v\in F\cap\prod_{j<|\vec t|}H_j,\ i<|\vec t|\}<\om$.
+Since $\xi\leq x_{t,\xi}$,
 \[
- u\f_{Q_A}(\vec t,\dot F)\in\mathcal F^{\dot q}
-     \ \land\ s\in S'\ \land\ (s\f_{S'}z\in\dot F).
+ (\forall\vec\xi\in\textstyle\prod_{i<|\vec t|}(U_{t_i}\sm\delta_{\vec t,F}))\
+                  (x_{t_i,\xi_i})_{i<|\vec t|}\notin F.
 \]
-Use $r_u$ on $A$. On $B$ use $r_d$, replacing the blanks
-at the indicated positions by the entries of the tuple.
-The singleton tests ensure distinctness. At indices at least
-$\ell$ all nonblank entries are from $r$ since $u\in H_A$.
-Tests using deleted labels are vacuous. Thus, the family is in $N(u)\cap N(d)$.
-Choose a common extension specifying the tuple.
-The comparisons and deciding antichains on $S'$ are unchanged.
-Thus, $s$ still forces membership, contrary to the bound at $d$.
-\end{proof}
+By the ccc and countability of $\mathcal F^{q[H]}$, let
+\[
+ \tau=\sup\bigl(\{\eta\}\cup
+ \{\gamma<\om:(\exists(\vec t,F)\in\mathcal F^{q[H]})\
+ \bv{\delta_{\vec t,F}=\gamma}_{S'*\K_B}>0\}\bigr)<\om .
+\]
+Then, $1_{S'*\K_B}\f\delta_{\vec t,F}\leq\tau$ for every test. For each $\vec\xi\in\prod_{i<|\vec t|}(E_{t_i}(r)\sm\tau)$,
+$1_{S'}\f (r(t_i,\xi_i))_{i<|\vec t|}\notin F$.
+Otherwise, combine a contrary decision with
+$\{(\xi_i,t_i):i<|\vec t|\}\in\K_B$ forcing $(\forall i<|\vec t|)\ \xi_i\in U_{t_i}$.
+Let $a=q[H]\restr D_{q[H]}$. Then, $r^{a,\tau}\in N(q[H])$
+with $c\in H$.
 
-\begin{lemma}\label{swapmenu}
-After any iteration as in Theorem~\ref{mixedmaster}, a tower
-with a menu $A_t$ over the initial words $S$ has the same
-menu over the final words $S_\alpha$. In particular, after
-$Q_A$ the original menus on $B$ work over $S'$.
-\end{lemma}
-\begin{proof}
-Fix a preparation condition $c$ and names for a sequence
-$(F_n)$ forced by the final words to consist of members of
-$\I_t^\perp$, with empty defaults. Choose a countable
-$M\prec H(\chi)$ containing the data. By Lemma~\ref{menu}
-choose an $S[A_t]$-name $z$ with
-\[
-          1_S\f z\notin\bigcup(M[G_S]\cap\I_t^\perp).
-\]
-Every old $a\in\I_t$ still satisfies $a\subseteq^*a_{t,\xi}$
-for some $\xi<\om$. Hence, in the final extension,
-\[
-  \{F_n:n<\omega\}\subseteq
-  M[H_\alpha][G_\alpha]\cap(\I_t^{V[G_S]})^\perp .
-\]
-By Theorem~\ref{mixedmaster} some $c'\leq c$ forces
-$1_{S_\alpha}\f z\notin\bigcup_n F_n$. Thus, the menu works
-by density. Countable closure adds no countable antichain
-codes on $A_t$.
-\end{proof}
+Let $T=A\sqcup B$. Write $Q_T=Q_T^S$, $Q_A=Q_A^S$, $Q_B=Q_B^S$
+for the preparations on the indicated labels.
+Let $S'=S*\K_A$ whenever the rows on $A$ are specified.
+In $Q_B^{S'}$ use the same towers, menus and entries as in
+$Q_B^S$, and all $S'$-names for tests.
 
 \begin{proposition}\label{swap}
 With the same menus and entries in both orders,
@@ -1634,707 +919,282 @@ With the same menus and entries in both orders,
        \ \simeq\ Q_A^S*Q_B^{S*\K_A}
        \ \simeq\ Q_B^S*Q_A^{S*\K_B}.
 \]
-The equivalences preserve the generic rows and the cylinders
-determining membership in the generic filters.
-For every $h\in Q_T^S$, its Boolean value in the first
-iteration is represented by $(\pi_A h,\dot q_h)$.
-The second condition has exactly the rows of $h$ on $B$,
-with the same height. Conversely, for each $(p,\dot q)\in Q_A^S*Q_B^{S*\K_A}$
-there is an $h\in Q_T^S$ whose Boolean value is below the
-value of $(p,\dot q)$. We can require $\pi_A h\leq p$ to
-decide the labels, height and rows of $\dot q$, with
-$T^h\cap B=T^{\dot q}$ and each decided row extended in
-$h$ only by blanks.
-The same assertions hold with $A,B$ interchanged.
+The equivalences preserve the generic rows.
 \end{proposition}
 \begin{proof}
-Let $P_*=Q_A*Q_B^{S'}$ by Lemma~\ref{swapmenu}, with rows
-$r_A,r_B$. Define $e:Q_T\to\B(P_*)$ by
-\begin{equation}\label{coupledcyl}
-                e(h)=\bv{r_A\cup r_B\in N(h)} .
-\end{equation}
-We obtain the tests on $B$ by taking sections on $A$.
+Use \eqref{epos} at $P=Q_T$, $C=Q_A$ with the rows on $B$.
+Indeed, $Q_A$ is complete in $Q_T$. For every $p\in Q_T$, let
+$\eta=\ell^p$. Define
+\[
+ T^{p_A}=T^p\cap A,\hspace{1em}
+ \ell^{p_A}=\eta,\hspace{1em}
+ \mathcal F^{p_A}=\{(\vec t,F)\in\mathcal F^p:\vec t\in A^{<\omega}\},
+\]
+with $p_A\restr D_{p_A}=p\restr D_{p_A}$. Interchange $A,B$ to define $p_B$.
+Restriction preserves order since each section of a test on $A$ is on $A$.
+For each $b\leq_{Q_A}p_A$, $(r_b\restr(A\times\om))\cup(r_p\restr(B\times\om))\in N(b)\cap N(p)$, with $b$ in $Q_T$.
+Indeed, no test with a label in $B$ has a new tuple.
+Thus, $p_A$ is a reduction.
+The isomorphism above on $B$ preserves the $Q_A$ filter by \eqref{swapcyl}.
+The ccc of $S'*\K_B$ follows from Lemma~\ref{ccc} since
+$\K=\K_A\times\K_B$.
 
-Work below $\pi_A h$ in $V[H_A]$. Let $\eta=\ell^h$.
-For each $(\vec t,F)\in\mathcal F^h$, let $P,R$ be the
-columns on $A,B$, respectively. Suppose $R\ne\varnothing$.
-In the $S'$-extension, for each $i\in P$, let
-$X_i=\{x_{t_i,\xi}:\xi\in U_{t_i}\sm\eta\}$, where $U_{t_i}$
-is the generic union in $\K_A$. Define
+To prove density of $e$, work in $V[H_A]$ with $p_A\in H_A$,
+$H_A$ the $Q_A$ filter.
+For each $(\vec t,F)\in\mathcal F^p$, let
+$I=\{i<|\vec t|:t_i\in A\}$ and $J=|\vec t|\sm I$.
+If $J\ne\varnothing$, in the $S'$-extension let
+$H_i=\{x_{t_i,\xi}:\xi\in U_{t_i}\}$ for each $i\in I$. Define
 \[
- F'=\{v\in\om^R:(\exists y\in\textstyle\prod_{i\in P}X_i)\
-                               y\cup v\in F\}.
+ F'=\{v\restr J:v\in F,\ (\forall i\in I)\ v_i\in H_i\}.
 \]
-If $P=\varnothing$, then $F'=F$.
+Then, $F'\in\J_{\vec t_J}$. Indeed, for all $H_i\in\I_{t_i}$
+on $J$, by Section~4 and \eqref{finite},
+\[
+ F'\cap\textstyle\prod_{i\in J} H_i
+ =\{v\restr J:v\in F\cap\textstyle\prod_{i<|\vec t|}H_i\}
+\]
+is finite.
 
-Let $F[\varnothing]=F$ and $F'[\varnothing]=F'$.
-For each $J\subsetneq R$ and $z\in\om^J$ with
-$F'[z]\notin\J_{\vec t_{R\sm J}}$, there is $L\subseteq P$
-with $L\cup J\ne\varnothing$ and
+Let $q$ be a $Q_A$-name below $p_A$ for the rows of $p_B$ at height $\eta$ with tests
+$\{(\vec t_J,F'):(\vec t,F)\in\mathcal F^p,\ J\ne\varnothing\}$
+using nice names in $S'$. Then, $e(p_A,q)\leq p$.
+Indeed, let $s\f_S(x_{t_i,\xi_i})_{i<|\vec t|}\in F$ with
+$\xi_i\in E_{t_i}\sm\eta$ for all $i<|\vec t|$.
+If $J=\varnothing$, use \eqref{swapcyl} at $p_A\in H_A$. Otherwise,
 \[
- (\exists y\in\textstyle\prod_{i\in L}X_i)\
-                    y\cup z\in D_{L\cup J}(F).
+ (s,\{(\xi_i,t_i):i\in I\})\f_{S'}(x_{t_i,\xi_i})_{i\in J}\in F',
 \]
-Choose an infinite $b\subseteq F'[z]$ in $\mathcal L_{\vec t_{R\sm J}}$.
-For every $v\in b$, choose $y_v\in\prod_{i\in P}X_i$ with
-$y_v\cup z\cup v\in F$. Choose $L\subseteq P$ maximal with
-$b'=\{v\in b:y_v\restr L=y\}$ infinite for some $y$.
-For each $i\in P\sm L$, $v\mapsto y_v(i)$ on $b'$ has
-finite fibers by maximality. Its range is a countable subset
-of $X_i$, hence is in $\I_{t_i}$ by Section~4. Thus,
-\[
- \{(y_v\restr(P\sm L))\cup v:v\in b'\}
-       \subseteq F[y\cup z]
-\]
-is infinite and in $\mathcal L_{\vec t_{(P\sm L)\cup(R\sm J)}}$.
-Since $F$ remains small by \eqref{tuplecriterion},
-$L\cup J\ne\varnothing$. Hence, $y\cup z\in D_{L\cup J}(F)$.
-
-If $J=\varnothing$, then $y$ violates the test $D_L(F)$ of
-$\pi_A h$ since $U_t\subseteq E_t$, contrary to $r_A\in N(\pi_A h)$.
-Thus, $F'$ is small. Let $q_h$ have height $\eta$, the $B$
-rows of $h$ and all $F'$ closed under bad projections.
-For every total $B$ family $r_B$, also after $Q_B^{S'}$,
-\[
-        r_A\cup r_B\in N(h)\ \Longleftrightarrow\ r_B\in N(q_h).
-\]
-Indeed, on the left, every tuple from the $B$ rows at indices
-at least $\eta$ avoids $F'$ by $U_t\subseteq E_t$. On columns
-$\varnothing\ne J\subsetneq R$ it avoids $D_J(F')$, since
-otherwise $y\cup z$ above violates the test $D_{L\cup J}(F)$ of $h$.
-For all $\varnothing\ne I\subsetneq J\subsetneq R$ and $z\in\om^I$,
-\[
- D_J(F')[z]=D_{J\sm I}(F'[z]),\hspace{1em}
- D_I(D_J(F'))\subseteq D_I(F')
-\]
-since Lemma~\ref{producttests} applies whenever $F'[z]$ is small.
-Hence, all iterated projections are avoided.
-
-Conversely, the tests on $A$ hold by $\pi_Ah\in H_A$.
-If an $S$-word forces a violation of any remaining test at
-indices $\xi_i\geq\eta$, combine the word with $b\in\K_A$
-defined by $b(t)=\{\xi_i:i\in P,\ t_i=t\}$ for every $t\in A$.
-The pair forces a violation of $F'$.
-
-Let $\dot q_h$ be a name for $q_h$ with trivial default off $\pi_A h$.
-Since $r_A\cup r_B\in N(h)$ implies $\pi_Ah\in H_A$,
-by \eqref{swapcyl} we obtain
-\[
-               e(h)=\bv{(\pi_A h,\dot q_h)\in\dot G_{P_*}}>0 .
-\]
-The cylinder criterion implies preservation of order and
-incompatibility, since countable restrictions of rows are old
-by countable closure. For each $(p,\dot q)\in P_*$, strengthen
-$p$ to decide the labels, height and rows of $\dot q$.
-By Lemma~\ref{erase} choose $h$ with the required blanks
-and $e(h)\leq(p,\dot q)$. Thus, the image is dense.
-If $e(h)\not\leq e(k)$, choose $u$ with
-$0<e(u)\leq e(h)\wedge\neg e(k)$. Then, $u$ is compatible
-with $h$ and incompatible with $k$. Hence, $h\not\leq^* k$.
-The converse is by preservation of incompatibility. Thus, $e$
-induces an isomorphism of completions. Every entry is decided
-on a dense set, so \eqref{coupledcyl} identifies the rows.
+contrary to $r\in N(q)$ on $B$. Apply \eqref{swapcyl} on $T$.
+Thus, $Q_T\simeq Q_A*Q_B^{S'}$ by density of the range of $e$.
+The rows agree since decisions of each entry are dense.
 Interchange $A,B$.
 \end{proof}
 
-\section{One preparation and an iteration}
-
-Adjoin a largest condition to each order if necessary.
-For every order $P$, each $p\in P$
-and each $u\in\B(P)$,
-\[
-       p\wedge u=\bigvee\{q\in P:q\leq_P p,\ q\leq_{\B(P)}u\}.
-\]
-Indeed, below every positive part of the meet choose a condition,
-then a common extension with $p$. The equality
-holds in every complete Boolean algebra containing $\B(P)$
-as a complete subalgebra.
+\section{Two iterations}\label{twochains}
 
 \begin{lemma}\label{threads}
-Let $B_\epsilon=\B(P_\epsilon)$ with $P_\epsilon$ countably
-closed for each $\epsilon<2$. Let $(D_i)_{i\in I}$ be a
-directed family of common complete subalgebras with the same
-inclusions in both orders. For each $\epsilon<2$, let
-$\B(P_{\epsilon,i})=D_i$ and assume the inclusions are induced
+Let $P_0,P_1$ be countably closed. Let $(D_i)_{i\in I}$ be a
+directed family of common complete subalgebras of $\B(P_0),\B(P_1)$
+with the same inclusions. For each $\epsilon<2$, let
+$\B(P_{\epsilon,i})=D_i$. Suppose the inclusions are induced
 by order preserving maps on conditions
 \[
   e_{ij}:P_{\epsilon,i}\to P_{\epsilon,j},\hspace{1em}
   e_i:P_{\epsilon,i}\to P_\epsilon
 \]
-for all $i\leq j$. Require $e_j(e_{ij}(p))$ and $e_i(p)$
-to extend each other. Suppose the countable meets from
-$D=\bigcup_{i\in I}D_i$ are dense in both completions.
-Then, there is a unique isomorphism $B_0\to B_1$ fixing $D$.
+with $e_i(p)\leq e_j(e_{ij}(p))\leq e_i(p)$ for all $i\leq j$
+and $p\in P_{\epsilon,i}$. If the countable meets from $D=\bigcup_i D_i$
+are dense in both completions, then $P_0\simeq P_1$ by
+identification on $D$.
 \end{lemma}
 \begin{proof}
-Suppose $b=\bigwedge_n^{B_0}u_n>0$ with $u_n\in D$.
-By directedness choose increasing $i_n$ with $u_n\in D_{i_n}$.
-Let $p_0=1_{P_{1,i_0}}$. For each $n<\omega$, choose
-$q_n\in P_{1,i_n}$ and define $p_{n+1}=e_{i_n i_{n+1}}(q_n)$ with
+Suppose $(u_n)_{n<\omega}\in D^\omega$ with
+$\bigwedge_n^{\B(P_0)}u_n>0$. Choose a $\B(P_0)$-generic $H$ containing the meet.
+Choose increasing $i_n$ with $u_n\in D_{i_n}$.
+In each $P_{1,i_n}$-generic filter $H_n$ induced by $H\cap D_{i_n}$, choose
 \[
- q_n\leq_{P_{1,i_n}}p_n,\hspace{1em} q_n\leq u_n,\hspace{1em}
-                 b\wedge q_n>0\text{ in }B_0 .
+ q_n\in H_n,\hspace{1em} q_n\leq_{D_{i_n}}u_n,\hspace{1em}
+ q_{n+1}\leq_{P_{1,i_{n+1}}}e_{i_n i_{n+1}}(q_n).
 \]
-Indeed, $b\wedge p_n\wedge u_n=b\wedge p_n>0$ by induction.
-Apply the preceding equality in $D_{i_n}\subseteq B_0$.
-The $e_{i_n}(q_n)$ decrease in $P_1$. A lower bound witnesses
-$\bigwedge_n^{B_1}u_n>0$. Interchange the orders.
-
-For each sequence $(v_k)$ in $D$ and every $k<\omega$,
-apply the equivalence to
-$\neg v_k\wedge\bigwedge_n u_n$. Thus, inequalities
-$\bigwedge_n u_n\leq\bigwedge_n v_n$ agree in both orders.
-Define
+Indeed, $e_{i_n i_{n+1}}(q_n)\in H_{n+1}$ by the common inclusions.
+By countable closure of $P_0$, $(q_n)_{n<\omega}\in V$.
+Since $e_{i_{n+1}}(q_{n+1})\leq_{P_1}e_{i_n}(q_n)$,
+a lower bound in $P_1$ witnesses $\bigwedge_n^{\B(P_1)}u_n>0$.
+Interchange the orders. For each $(v_k)_{k<\omega}\in D^\omega$,
 \[
- f\Bigl(\bigwedge\nolimits_n^{B_0}u_n\Bigr)=\bigwedge\nolimits_n^{B_1}u_n,
+ \bigwedge_n u_n\leq\bigwedge_k v_k
+ \ \Longleftrightarrow\
+ (\forall k<\omega)\ \neg v_k\wedge\bigwedge_n u_n=0.
+\]
+Since $\neg v_k\in D$, the comparisons agree. By uniqueness of Boolean
+completions~\cite[Chapter~14]{Jech}, $\bar f:\B(P_0)\cong\B(P_1)$ by the order isomorphism $f$ on dense sets,
+\[
+ f\Bigl(\bigwedge\nolimits_n^{\B(P_0)}u_n\Bigr)=\bigwedge\nolimits_n^{\B(P_1)}u_n,
  \hspace{1em}
- \bar f(b)=\bigvee\{f(d):d\in\operatorname{dom}(f),\ d\leq b\}.
+ \bar f(b)=\bigvee\{f(d):d\in\operatorname{dom}(f),\ d\leq b\},
 \]
-Then, $f$ is an order isomorphism of the dense sets.
-If $d\not\leq b$ in the domain, choose a nonzero domain
-member below $d\wedge\neg b$. Its image is disjoint from
-$\bar f(b)$ by density. Thus, $f(d)\leq\bar f(b)$ exactly
-when $d\leq b$. The same formula with $f^{-1}$ defines the
-inverse. Uniqueness follows from preservation of meets and joins.
+with inverse by the same formula with $f^{-1}$.
 \end{proof}
 
-Also, in a countably closed iteration with countable support,
-a condition at a limit is the meet of its restrictions to
-countably many proper cuts. For each condition $p$ at a nonzero limit $\delta$,
-\[
-       \bv{p\in H_\delta}
-         =\bigwedge_{\xi\in\operatorname{supp}(p)}
-          \bv{p\restr(\xi+1)\in H_{\xi+1}},
-\]
-where the Boolean values on the right are taken in the full
-completion and the empty meet is one. In a generic filter containing all those
-restrictions there is a common extension of the restrictions.
-Indeed, the conditions incompatible with one term or extending
-all terms are dense, by successive common extensions and
-countable closure. A common extension extends the original
-condition coordinatewise.
-
-Let $S_0=S$ be a fixed ccc word order satisfying \eqref{cat}.
-Let $\C_\alpha$, $S_\alpha$ for $\alpha\leq\theta$ be a
-countable support iteration of preparations and the corresponding
-finite support iteration of words as in Theorem~\ref{mixedmaster}.
-Let $X$ be a fixed set of labels satisfying the hypotheses
-of Section~3 with towers and menus over $S$.
-The labels are distinct from the labels of the iteration.
-For each $\alpha\leq\theta$, in the $\C_\alpha$-extension
-let $Q_X^\alpha$ be the preparation on $X$ with all tests
-over $S_\alpha$. The row entries at $t\in X$ use the original
-menu $A_t$ in $S$. Define
-\[
-                     D_\alpha=\C_\alpha*Q_X^\alpha .
-\]
-
-\begin{proposition}\label{single}
-The order $D_\theta$ is equivalent to the following countable
-support iteration. First use $Q_X^0$. At each subsequent
-stage $\alpha<\theta$, use the labels, towers and menus of
-the original stage $\alpha$, with all tests over the preceding
-words including the words on $X$. The equivalence preserves
-the generic rows. The word orders are equivalent by the same
-identification of the coordinates.
-\end{proposition}
-\begin{proof}
-We first obtain reductions $d_i$ at earlier cuts. At a limit
-we use the $d_i$ in a countable meet.
-
-By Lemma~\ref{swapmenu} the menus work in each $Q_X^j$.
-For all $i<j\leq\theta$, define
-\[
- \iota_{ij}:D_i\longrightarrow D_j,\hspace{1em}
- \iota_{ij}(c,q)=(c,\dot q^{\,j}).
-\]
-Use trivial entries on $[i,j)$. In $V[H_j]$ let $q^j$ have
-the labels, height and rows of $q[H_i]$ and the same test
-antichains in $S_j$. Since $S_i$ is complete in $S_j$, the
-old names have the same values on each tuple. Smallness of
-each section is absolute by \eqref{tuplecriterion}. Thus,
-the bad projections agree, the maps preserve the order
-including the sections, and the maps commute.
-
-Fix $(c,q)\in D_j$. Strengthen $c$ to decide the label set $T$,
-height $\eta$ and rows $a$ of $q$ by countable closure.
-Choose a countable $M\prec H(\chi)$ containing the system,
-$j,c,q,T,\eta,a$.
-For each $i\in M\cap j$, let $M_i=M[H_i]$ in $V[H_i]$.
-Let $p_i$ have labels $T$, height $\eta$, rows $a$ and tests
-\[
- \mathcal F^{p_i}=\{(\vec t,F)\in M_i:
-  \vec t\in T^{<\omega}\sm\{\varnothing\},\
-  1_{S_i}\f F\in\J_{\vec t}\}.
-\]
-Use nice names only. The list is countable and closed under
-bad projections by elementarity. The entries use only $S$.
-Define $d_i=(c\restr i,\dot p_i)\in D_i$.
-
-We prove that $d_i$ is a reduction of $(c,q)$. Work in
-$V[H_i]$ below $c\restr i$. Let $C=\C_{i,j}$. The tail $c/H_i$
-and the tail name for $q$ are in $M_i$ by Section~\ref{sec:mixedlimit}.
-Fix $p'\leq p_i$. For each nonempty finite list $\vec t$ in $T$,
-let $z=(x_{t_k,\xi_k})_{k<|\vec t|}$ range over all tuples
-from nonblank positions of $p'$ in $[\eta,\ell^{p'})$.
-Since $T\in M_i$ is countable, $\vec t\in M_i$. By \eqref{avoid},
-\[
-       1_{S_i}\f z\notin\bigcup(M_i[G_i]\cap\mathcal L_{\vec t}^\perp).
-\]
-Indeed, each set in $M_i[G_i]\cap\mathcal L_{\vec t}^\perp$
-has a nice name in $M_i$ with empty default off the value
-of orthogonality.
-There are countably many tuples. Apply Theorem~\ref{mixedmaster}
-over $S_i$ to all the $z$ with the $P$-ideals
-$\mathcal L_{\vec t}$ of Lemma~\ref{producttests}.
-Let $H_{i,j}$ be the tail filter. Since $\mathcal F^q$ is
-countable and in $M_i[H_{i,j}]$, each test is in $M_i[H_{i,j}]$.
-Each test is orthogonal to the old $\mathcal L_{\vec t}$
-since every old member still satisfies the column conditions.
-Thus, there is one $c'\leq_C c/H_i$ with
-\[
-  c'\f_C 1_{S_j}\f
-        z\notin\bigcup\{F:(\vec t,F)\in\mathcal F^q\}
-\]
-for all the indicated $\vec t,z$. Since $r_{p'}$ is blank
-at indices at least $\ell^{p'}$,
-\[
-          c'\f_C r_{p'}\in N((p')^j)\cap N(q).
-\]
-For every $(b,p')\leq d_i$, choose $H_i$ with $b\in H_i$
-and apply the cylinder criterion above to $p'[H_i]$.
-Thus, $\iota_{ij}(b,p')$ is compatible with $(c,q)$.
-
-For each $i<j$, choose $M$ containing $i$. Every maximal
-antichain in $D_i$ has a member compatible with $d_i$.
-Its image is compatible with $(c,q)$ by the reduction.
-Thus, the image of the antichain is predense.
-Incompatibility is preserved as well.
-Indeed, after $H_i$, if $u$ extends two old letters in $Q_X^j$,
-then $r_u$ is in both old cylinders by completeness of $S_i$
-in $S_j$. Its countable code is old by countable closure of
-$C$. Hence, the letters are compatible in $Q_X^i$.
-Thus, $\iota_{ij}$ is complete.
-
-Suppose $j$ is a nonzero limit. Choose an $(M,\C_j)$-generic
-$h\leq c$ by countable closure. We claim that in $\B(D_j)$,
-\[
- 0<h\wedge\bigwedge_{i\in M\cap j}\iota_{ij}(d_i)\leq(c,q).
-\]
-Indeed, after $h$ use $T,\eta,a$ and the union of the
-countably many lists of tests. The resulting letter extends
-all $p_i^j$, so the meet is positive.
-To prove the inequality, work in $V[H_j]$ below $h$.
-Let $N=M[H_j]$. For every $(\vec t,F)\in\mathcal F^q$,
-$F\in N$ by countability. Apply Section~\ref{wordlimit}
-to $\dot U=F$ and the towers on $\vec t$. Since
-$N\cap j=M\cap j$,
-\[
-              1_{S_j}\f F\subseteq\bigcup_{i\in M\cap j}U_i .
-\]
-For each $i\in M\cap j$, $U_i\in N$ by definition.
-Apply Lemma~\ref{uniformclosed} in $V[H_i]$ to
-$S_i,\C_{i,j},\mathcal L_{\vec t}$ and $U_i$, using a
-bijection $\om^{|\vec t|}\to\om$ in $M_i$. Indeed, $U_i$
-is orthogonal to all old members by the column conditions.
-As in the proof of Theorem~\ref{mixedmaster},
-choose in $M_i$ a surjection $e:\rho\to\mathcal A$ of an
-ordinal onto the set of names in Lemma~\ref{uniformclosed}.
-Since $e\in M_i\subseteq N$, by elementarity choose
-$\xi\in N\cap\rho$ with $1_{S_i}\f U_i\subseteq e(\xi)$.
-By $N\cap V=M$, $\xi\in M$, so $e(\xi)\in M_i$ and
-$(\vec t,e(\xi))\in\mathcal F^{p_i}$.
-In a generic filter containing the meet, the rows extend $a$
-since $0\in M\cap j$. By \eqref{swapcyl} the tuples at indices
-at least $\eta$ avoid every covering test, hence $F$.
-Thus, $q$ is in the last filter by \eqref{swapcyl}. Since $h$
-is a countable meet of its proper restrictions, countable
-meets from earlier cuts are dense.
-
-Let $R_j$ be the iteration with $X$ first and then the
-original stages below $j$. We prove $D_j\simeq R_j$ by induction,
-identifying $\iota_{ij}$ with the prefix inclusions and
-preserving the rows. At zero the orders agree. At $j=i+1$,
-let $Q_i$ denote the original stage $i$, with tests over
-all preceding words in each order. By Proposition~\ref{swap}
-over $S_i$ and induction,
-\[
- D_{i+1}=\C_i*Q_i*Q_X^{i+1}
-       \simeq\C_i*Q_X^i*Q_i\simeq R_i*Q_i=R_{i+1}.
-\]
-On the $X$ labels alone the projection to $Q_i$ has only a
-height, of Boolean value one, and $F'=F$ in the proof of
-Proposition~\ref{swap}. Thus, $\iota_{i,i+1}$ is the prefix
-inclusion. At a nonzero limit the countable meets from proper
-cuts are dense also in $R_j$ by restriction. Both iterations
-are countably closed and the maps commute in the actual orders.
-Apply Lemma~\ref{threads}. The rows on $X$ occur at cut zero,
-and each original row occurs at a proper cut. The filter on
-$\C_j$ is determined by the rows, by \eqref{swapcyl} at
-successors and the countable meets of restrictions at limits.
-By \eqref{order} neither set of words uses the other in its
-comparisons. Thus, over $S$ the words form the same product.
-\end{proof}
-
-\section{Two iterations}\label{twochains}
-The preparations have countable support and the words have
-finite support. At each change of order use the original
-names for the labels, towers, menus $A_t$ and row entries.
-Only the tests use all the preceding words in the new order.
-
-In a countable support iteration $C$ of preparations with filter
-$H$, let $H_\gamma$ be the filter before stage $\gamma$ and
-$r_\gamma$ the rows at that stage. For each condition $p$,
+Identify filters with the induced filters on the completions.
+In a countable support iteration $C$ of preparations with
+filter $H$, let $H_\gamma$ be the filter before $\gamma$
+and $r_\gamma$ the rows at $\gamma$.
+For every $p\in C$, with trivial defaults,
 \begin{equation}\label{memall}
  p\in H\ \Longleftrightarrow\
  (\forall\gamma\in\operatorname{supp}(p))\
  r_\gamma\in N(p(\gamma)[H_\gamma]).
 \end{equation}
-Use total names with the trivial condition as default.
-At a successor apply \eqref{swapcyl} to the last letter
-after the prefix is in the filter. At a limit use the countable
-meet of restrictions after Lemma~\ref{threads}.
+At successors use \eqref{swapcyl}. At limits
+$p=\bigwedge_{\gamma\in\operatorname{supp}(p)}p\restr(\gamma+1)$
+in $\B(C)$. Indeed, conditions extending all restrictions or
+incompatible with one are dense by successive common extensions
+and countable closure. A common extension extends $p$ coordinatewise.
 
-A complete embedding preserving the rows is unique.
-Indeed, the code of an entry consists of a labelled antichain
-and a finite deletion set, or a blank. Include the stage in
-each word coordinate. Use a different symbol off the label set.
-The codes are old by countable closure. Preservation of the rows
-means preservation of the Boolean values of $r_\gamma(t,\xi)=a$
-for all indices and codes $a$.
-For every complete embedding $e:\B(C)\to B$ and every
-$B$-generic filter $G$, define
+By \eqref{memall} the rows determine the filter recursively, so
+complete embeddings preserving the rows are unique. Let $C'$ be on a subset of the
+stages in the induced order, with the same data apart from
+the tests and the smaller words closed under predecessors.
+Suppose $e_\gamma:\B(C'_{<\gamma})\to\B(C_{<\gamma})$ are
+those embeddings before each common stage. For each $p\in C'$,
+define $\widehat p\in C$ with the same support and test antichains by
 \[
- H_e=\{p\in C:e(\bv{p\in\dot H})\in G\}.
+ \widehat p(\gamma)[H_\gamma]=p(\gamma)[H'_\gamma],\hspace{1em}
+ H'_\gamma=\{u\in C'_{<\gamma}:e_\gamma(u)\in H_\gamma\}.
 \]
-If two embeddings agree on the rows, the two filters agree
-at every cut by induction. Indeed, each letter in \eqref{memall}
-is evaluated with the same earlier filter. Hence, the embeddings
-agree by the forcing theorem and density of $C$.
+Comparisons and sections agree by Section~2 and \eqref{tuplecriterion}
+since the tower codes are unchanged. By \eqref{memall},
+$\widehat p$ represents the image at every cut with the embedding.
+For all $u\leq p$, if $\widehat u\restr\gamma\in H_\gamma$, then
+$u\restr\gamma\in H'_\gamma$ and
+$\widehat u(\gamma)[H_\gamma]\leq\widehat p(\gamma)[H_\gamma]$.
+Thus, $\widehat u\leq\widehat p$ in the actual order.
+Successive translations have the same inverse image filters
+and antichains as direct translation.
 
-We need maps on conditions in Lemma~\ref{threads}.
-Let $C'$ be the iteration on a subset of the stages of $C$
-in the induced order, with the same data at each common stage
-apart from the tests. Assume the smaller words are closed
-under predecessors. Suppose there are complete embeddings
-preserving the rows
-\[
- e:\B(C')\to\B(C),\hspace{1em}
- e_\gamma:\B(C'_{<\gamma})\to\B(C_{<\gamma})
-\]
-at the full order and before each common stage $\gamma$.
-The maps agree on the smaller cuts by uniqueness.
-
-For each $p\in C'$, define $\widehat p\in C$ with the same
-support. For each $\gamma$ in the support, in $V[H_\gamma]$
-let
-\[
- H'_\gamma=\{u\in C'_{<\gamma}:e_\gamma(u)\in H_\gamma\},
- \hspace{1em} q=p(\gamma)[H'_\gamma].
-\]
-Identify filters with the induced filters on the completions.
-Let $\widehat p(\gamma)[H_\gamma]$ have the labels, height,
-rows and test antichains of $q$ in the larger word order.
-Choose the names by the maximum principle.
-By Section~2 the smaller word order is complete, and by
-\eqref{tuplecriterion} smallness of every old section is absolute.
-Thus, the bad projections and requirements on sections agree.
-Each tuple avoids an old test exactly when it avoids the
-translated test. For each $C$-generic filter $H$, let $H_e$
-be the inverse image under $e$. The rows of $H_e$ are the
-common rows of $H$. Thus, by \eqref{memall} at each common
-cut and at the full order,
-\[
- \widehat p\restr\gamma\in H_\gamma
-      \ \Longleftrightarrow\ p\restr\gamma\in H'_\gamma,
- \hspace{1em}
- \widehat p\in H\ \Longleftrightarrow\ p\in H_e .
-\]
-Hence, $\widehat p$ represents $e(p)$. If $u\leq p$ and
-$\widehat u\restr\gamma\in H_\gamma$, then
-$u\restr\gamma\in H'_\gamma$, so the letter comparison holds
-at $\gamma$. Thus, $\widehat u\leq\widehat p$ in the actual order.
-Successive translations use the same inverse image filters
-as direct translation by uniqueness. The entry codes and test
-antichains agree, up to forced equality of tests. Hence, the
-two conditions extend each other.
-
-\begin{lemma}\label{rectmeet}
-Let $C$ be countably closed and $D\subseteq\B(C)$.
-Suppose each condition of $C$ is a countable meet of
-elements of complete subalgebras in which the countable
-meets from $D$ are dense. Then, the countable meets from
-$D$ are dense in $\B(C)$.
-\end{lemma}
-\begin{proof}
-Let $p=\bigwedge_n p_n\in C$ with $p_n\in A_n$ in the
-indicated subalgebras. Let $c_0=p$. For each $n<\omega$,
-choose a countable meet $d_n\in A_n$ from $D$ with
-$d_n\leq p_n$ and $c_n\wedge d_n>0$. Indeed, the join of
-all the choices below $p_n$ is $p_n$ by completeness, and
-$0<c_n\leq p_n$. Choose $c_{n+1}\leq_C c_n$ below $d_n$.
-A lower bound witnesses $0<\bigwedge_n d_n\leq p$.
-\end{proof}
-
-Let $S$ be ccc with \eqref{cat} and $L,R$ two well-orders
-of the same stages. For each intersection $W$ of prefixes
-of $L,R$, let $L_W,R_W$ be the iterations on $W$ over $S$.
-For every stage $t$, let $Q_t$ be its preparation and define
+Assume $\ch$. Let $L,R$ be well-orders of the same stages over $S$
+as in Section~7. Adjoin a largest condition to each order if necessary.
+Use $(\gamma,t)$ as the word coordinate at label $t$ of stage $\gamma$.
+For each intersection $W$ of prefixes, let $L_W,R_W$ be
+the iterations on $W$ in the indicated orders. Define
 \[
                  P_t=\{s:s<_L t,\ s<_R t\}.
 \]
-Assume the labels, towers and menus of $Q_t$ are names over
-$L_{P_t}$ satisfying Section~3 once $L_{P_t}$ is defined.
+At each stage $t$, let the data of $Q_t$ be names over $L_{P_t}$ as in Section~7
+once $L_{P_t}$ is defined. Use all tests over the preceding words.
 
-We prove $L_W\simeq R_W$ preserving rows, with complete
-embeddings under inclusion. Induct on the lengths of the
-shortest two prefixes with intersection $W$, lexicographically.
-Each smaller intersection decreases at least one length
-and increases neither.
-
-The empty orders agree. For each $t\in W$, let
-$U=\{s\in W:s<_L t\}$. By induction,
+\begin{proposition}\label{diagonal}
+For every $W$, $L_W\simeq R_W$ by identification of the
+rows, with complete embeddings under
+inclusion. The word orders agree under the identification.
+\end{proposition}
+\begin{proof}
+Induct lexicographically on the lengths of the shortest
+prefixes with intersection $W$. Each smaller intersection
+decreases at least one length and increases neither.
+The empty orders agree.
+For each $t\in W$, let $U=\{s\in W:s<_L t\}$. By induction,
 \[
  L_{P_t}\simeq R_{P_t}\subseteq R_U\simeq L_U,
  \hspace{1em} P_t=\{s\in U:s<_R t\}.
 \]
-Thus, $R_{P_t}$ is a prefix, the names are defined and the
-menus work by Lemma~\ref{swapmenu}. Interchange $L,R$
-to form $R_W$. The words agree by Section~2 since comparisons
-at $t$ use only $S$ and $P_t$.
+Thus, the data at $t$ are defined over $L_U$ by prefix inclusion.
+Interchange $L,R$ to obtain $R_W$. The words agree by Section~2
+since the comparisons at $t$ use only $S$ and $P_t$.
 
-If either order has a last stage, say $t$ in $L_W$, let
-$B=W\sm\{t\}$ and $F$ be the tail in $R_B=R_{P_t}F$.
-By induction and Proposition~\ref{single} over $R_{P_t}$,
+For all proper prefixes $I,J$ of $L_W,R_W$, respectively,
+let $U=I\cap J$. By induction and prefix inclusion,
 \[
- L_W=L_B Q_t\simeq R_B Q_t=R_{P_t}F Q_t
-                \simeq R_{P_t}Q_t F=R_W .
+ L_U\simeq R_U\subseteq R_I\simeq L_I\subseteq L_W,\hspace{1em}
+ R_U\simeq L_U\subseteq L_J\simeq R_J\subseteq R_W .
 \]
-Indeed, for each $s\in B$, $s<_L t$, so $t\notin P_s$.
-The embeddings on $P_s$ agree by \eqref{memall}.
+Once $L_W\simeq R_W$, use $I=W$ or $J=W$ as well to obtain all the embeddings. The maps commute by uniqueness in \eqref{memall}.
 
-Otherwise, for each pair of proper prefixes $I,J$ of
-$L_W,R_W$, respectively, let $U=I\cap J$. By induction
-and prefix inclusions,
+If neither order has a last stage, use Lemma~\ref{threads}
+on the intersections above, directed by coordinatewise maximum.
+At each common stage $t$ the preceding cuts are nested intersections
+containing $P_t$, so $p\mapsto\widehat p$ applies.
+For all $\gamma,\delta\in W$, let $I_\gamma=\{s\in W:s\leq_L\gamma\}$ and
+$J_\delta=\{s\in W:s\leq_R\delta\}$. For each $p$ in an
+$L_W$-generic filter $H$ and each $\gamma\in\operatorname{supp}(p)$,
+choose $q_\gamma\in R_{I_\gamma}$ in the induced filter below
+$p\restr I_\gamma$ by $L_{I_\gamma}\simeq R_{I_\gamma}$. Then,
 \[
- \begin{aligned}
- L_U\simeq R_U&\subseteq R_I\simeq L_I\subseteq L_W,\\
- R_U\simeq L_U&\subseteq L_J\simeq R_J\subseteq R_W .
- \end{aligned}
+ b=\bigwedge_{\gamma\in\operatorname{supp}(p)}
+ \bigwedge_{\delta\in\operatorname{supp}(q_\gamma)}
+ q_\gamma\restr(I_\gamma\cap J_\delta)
+ =\bigwedge_\gamma q_\gamma\leq p,\hspace{1em} b\in H .
 \]
-The intersections are directed by coordinatewise maximum.
-The maps commute by \eqref{memall}. At each common stage $t$,
-the preceding cuts are nested intersections containing $P_t$,
-so the data agree and $p\mapsto\widehat p$ applies.
+Indeed, the countable list is in $V$ by closure. Use \eqref{memall}
+and the dense set of conditions below the meet or disjoint from
+one term. Interchange the orders. Each row occurs in some $I_\gamma\cap J_\delta$.
 
-In $L_W$ take countable meets of restrictions to $L_I\simeq R_I$.
-If $I$ is bounded in $R_W$, then $I=I\cap J$ for some $J$.
-Otherwise, $R_I$ has no last stage. Restrict again to its
-proper prefixes $R_{I\cap J}$, taking $J$ before the first
-omitted stage in $I$. By Lemma~\ref{rectmeet} countable meets
-from the intersections are dense in both orders by symmetry.
-Apply Lemma~\ref{threads}. Each row occurs in some $I\cap J$.
-
-Once $L_W\simeq R_W$, the displayed inclusions apply also
-with $I=W$ or $J=W$, hence to every smaller intersection
-by restriction to $W$.
-
-Let $A,B$ be disjoint sequences of stages of lengths $\alpha,\beta$,
-each an iteration as in Theorem~\ref{mixedmaster} over $S$ alone.
-Let $A_i,B_j$ be the prefixes of lengths $i,j$. In $A_iB_j$
-use the original data in each sequence and all tests over
-the preceding words in the concatenation.
-
-\begin{proposition}\label{blocks}
-The orders $A B$ and $B A$ are well defined and equivalent
-by identification of the rows. Every pair of prefixes
-$A_i,B_j$ determines the same complete subalgebra in both
-orders. The word orders agree under the identification.
-\end{proposition}
-\begin{proof}
-Let $L=AB$ and $R=BA$. For each $C\in\{A,B\}$ and $t\in C$,
-$P_t=\{s\in C:s<_C t\}$. Apply the assertion above.
-For all $i\leq\alpha$ and $j\leq\beta$, the stages of $A_iB_j$
-form the intersection of prefixes
+If the last stage is the same, append it by induction.
+If $t,s$ are different last stages in $L_W,R_W$, respectively,
+let $B=W\sm\{s,t\}$. By induction on $W\sm\{t\}$ and $W\sm\{s\}$,
 \[
-                 (A\cup B_j)\cap(B\cup A_i)=A_i\cup B_j .\qedhere
+ L_W\simeq R_B Q_s Q_t\simeq L_B Q_t Q_s\simeq R_W .
 \]
-\end{proof}
+Indeed, $P_s,P_t\subseteq B$. Use Proposition~\ref{swap} over the common prefix.
 
-\section{A partition of the labels at every stage}
-Let $C_\delta$ for $\delta\leq\theta$ be a countable support
-iteration of preparations as in Theorem~\ref{mixedmaster}
-over a fixed $S$. For each $\xi<\theta$, let the partition of the label set
-as $O_\xi\sqcup E_\xi$ be a $C_\xi$-name. Write $O_\xi,E_\xi$
-also for the preparations on the indicated labels. Let
-$O_{[\gamma,\delta)}$ denote the sequence of $O$ stages with
-$\gamma\leq\xi<\delta$ in increasing order, and let
-$O_{<\delta}=O_{[0,\delta)}$. Use the same notation for $E$.
-The empty sequence denotes the trivial forcing. Assume
-that the $O$ stages can be formed alone over $S$ and that
-their labels, towers and menus in the full order are obtained
-from the rows of the preceding $O$ stages by the same names.
-In particular their word coordinates use only $S$ and earlier
-$O$ words. More precisely, the identification of names
-at $\xi$ is required under the embedding of the $O$ prefix
-in $C_\xi$ obtained by induction. The hypothesis can be
-checked at each $\xi$ after the assertion for $C_\xi$
-has been proved.
-The data of $E_\xi$ can use all the preparations and words
-of $C_\xi$. We assume no other independence of the $E$ stages.
-
-\begin{proposition}\label{diagonal}
-For each $\delta\leq\theta$, $C_\delta$ is equivalent by
-preservation of the rows to
+If only one order has a last stage, by symmetry let $t$
+be last in $L_W$. Let $P=R_W$, $B=W\sm\{t\}$ and
+$\mathcal J=\{J\subsetneq W:J\text{ is a prefix of }P,\ t\in J\}$.
+For each $J\in\mathcal J\cup\{W\}$, let
 \[
-                       O_{<\delta}\ E_{<\delta},
+ C_J=R_{J\sm\{t\}},\hspace{1em} D_J=C_J*Q_t^J\simeq L_J,\hspace{1em} C=C_W
 \]
-with the tests at each preparation over all the preceding
-words. After the $O$ preparations the remaining preparations
-are a countable support iteration of the same form over the
-words on $S$ and $O$. The word order is the finite support
-iteration in that order.
-\end{proposition}
-\begin{proof}
-For all $\beta\leq\alpha\leq\theta$, we prove
-\begin{equation}\label{offset}
- C_\beta O_{[\beta,\alpha)}\simeq O_{<\alpha} E_{<\beta}.
-\end{equation}
-By Proposition~\ref{swap} split each stage $\xi<\beta$
-into $O_\xi E_\xi$ with the same word indices $(\xi,t)$.
-The $C_\xi$ filter determines the partition. Restrict the rows
-to each part, with default elsewhere. Their union recovers
-the rows. At limits apply Lemma~\ref{threads} to the common
-prefixes before each pair. The prefix maps commute and in
-both countably closed orders each condition is a countable
-meet of prefix restrictions.
+by induction on $J\sm\{t\}$, with tests over the words of $C_J$.
+Indeed, $t\notin P_s$ for every $s\in B$.
+For all $J\subseteq J'$, use $d\mapsto\widehat d$ from $D_J$
+to $D_{J'}$ with $C_J\subseteq C_{J'}$ and the same test
+antichains at $t$. Thus, the maps preserve order also at $J'=W$.
+For every $J\in\mathcal J$, $D_J\simeq R_J$ by induction.
+Between proper cuts the maps are prefix inclusions by \eqref{memall}.
 
-Let $L,R$ be the orders in \eqref{offset} after splitting.
-For every $\xi<\alpha$, the data of $O_\xi$ are over
-$P_{O_\xi}=O_{<\xi}$ by hypothesis. For each $\xi<\beta$,
+For each $P$-generic filter $G$, let $H_J$ be the induced
+$C_J$ filter at $J\in\mathcal J$ and $r$ the rows at $t$.
+For each $b\in C$, use $\widehat b\in P$ with trivial entry at $t$,
+by $C_J\subseteq D_J\simeq R_J$ and $u\mapsto u$ before $t$.
+By \eqref{memall},
 \[
- P_{E_\xi}=O_{<\xi+1}\cup E_{<\xi},\hspace{1em}
- L_{P_{E_\xi}}\simeq C_\xi O_\xi .
+ \widehat b\in G\ \Longleftrightarrow\
+ (\forall J\in\mathcal J)\ b\restr J\in H_J.
 \]
-The data of $E_\xi$ are over the prefix $C_\xi$.
-By Lemma~\ref{swapmenu} the menus of $E_\xi$ work after $O_\xi$.
-Thus, Section~\ref{twochains} proves \eqref{offset}.
-Take $\alpha=\beta=\delta$.
-\end{proof}
+We can change $r$ as in Section~7 preserving every $H_J$.
+Choose $a_0\in G\cap R_{P_t}$ with $a_0\f u,v\in Q_t$.
+In each $D_J$ below $(a_0,\check u),(a_0,\check v)$
+use $(c,q)\mapsto(c,\pi(q))$.
+Only the indicated entries change, so the maps agree under translation. In $P$ use
+$a_0\cup\{(t,\check u)\},a_0\cup\{(t,\check v)\}$ with trivial entries elsewhere.
+Apply Lemma~\ref{threads} below those conditions with
+$R_J\simeq D_J$ since each condition is the meet of the restrictions by \eqref{memall}.
 
-\section{Additional collapse and Cohen coordinates}
-\begin{lemma}\label{testcover}
-In a ground model $V_0$ let $S$ be a ccc word order satisfying
-\eqref{cat}, $R$ a countably closed order and $J'$ a set. Define
+For each $p\in P$, in a generic filter through $p$ choose
+$J_n\in\mathcal J$ and $d_n=(c_n,q_n)\in D_{J_n}$ in the induced filters with
 \[
- Z=\operatorname{Add}(\omega,J'),\hspace{1em} S^+=S\times Z .
+ J_n\subseteq J_{n+1},\hspace{1em}
+ \operatorname{supp}(p)\subseteq\bigcup_n J_n,\hspace{1em}
+ d_n\leq_{\B(R_{J_n})}p\restr J_n,\hspace{1em}
+ d_{n+1}\leq_{D_{J_{n+1}}}\widehat d_n .
 \]
-Fix towers and menus for $S$ as in Section~3. Let $H_R$ be
-$R$-generic over $V_0$. In $V_0[H_R]$ let $\vec t$ be a nonempty
-finite list of old labels and $F$ an $S^+$-name with
-$1_{S^+}\f F\in\mathcal L_{\vec t}^\perp$. Then, there is a
-sequence $(F_m)_{m<\omega}$ in $V_0$ of $S$-names with
-\[
- (\forall m<\omega)\ 1_S\f F_m\in\mathcal L_{\vec t}^\perp,
- \hspace{1em}
- 1_{S^+}\f F\subseteq\bigcup_{m<\omega}F_m .
-\]
-\end{lemma}
-\begin{proof}
-In $V_0[H_R][G_S]$ apply Lemma~\ref{Cohen} to the remaining
-$Z$-name $F[G_S]$ and the ideal $\mathcal L_{\vec t}$.
-Every old member satisfies the column conditions after $Z$,
-so orthogonality to the old ideal is forced. We obtain
-\[
-  (\forall k<\omega)\ U_k\in\mathcal L_{\vec t}^\perp,
-  \hspace{1em}1_Z\f F[G_S]\subseteq\bigcup_k\check U_k.
-\]
-In $V_0[H_R]$ choose $S$-names for the $U_k$.
-Every member of $\mathcal L_{\vec t}^{V_0[G_S]}$ still
-satisfies the column conditions. Hence, each $U_k$ is forced
-orthogonal to that $P$-ideal by Lemma~\ref{producttests}
-and the displayed membership. By Lemma~\ref{uniformclosed}
-over $V_0$, for every $k<\omega$, choose an $S$-name $F_k$
-in $V_0$ with
-\[
- V_0\models 1_S\f F_k\in\mathcal L_{\vec t}^\perp,\hspace{1em}
- V_0[H_R]\models 1_S\f U_k\subseteq F_k .
-\]
-Use a bijection from $\om^d$ to $\om$. The sequence
-$(F_k)_{k<\omega}$ is in $V_0$ by countable closure.
-\end{proof}
+Indeed, $\widehat d_n$ is in the induced filter on $D_{J_{n+1}}$ by \eqref{memall}.
+By closure the sequence is old. Choose $c\in C$ below all $c_n$.
+If $p\leq\widehat b_0,\widehat b_1$, include both supports as
+well and choose $c_n\leq b_0\restr J_n,b_1\restr J_n$ since both
+restrictions are in $H_{J_n}$. Thus, $c\leq b_0,b_1$ coordinatewise,
+so translation preserves incompatibility.
 
-\begin{proposition}\label{extra0}
-In $V_0$ let $\C_\theta$ be an iteration of preparations
-over $S$ as in Theorem~\ref{mixedmaster}, with words $S_\theta$.
-Use $R,S^+$ as in Lemma~\ref{testcover}. After $R$ use the
-original stage data over $S^+$, with all tests at each cut
-over the enlarged word order. Denote the resulting preparation
-by $\C_\theta^+$. Then, by identification of the rows and
-the $R$ filter,
+For all $b\leq c$, choose $G$ through $\widehat b$.
+Let $u_n=q_n[H_{J_n}]$. Then, $c_n\in H_{J_n}$, so
+$u_{n+1}\leq u_n$ under translation.
+By closure,
+$T=\bigcup_n T^{u_n}$, $\eta=\sup_n\ell^{u_n}$ and
+$a=\bigcup_n(u_n\restr D_{u_n})$ are old. In each $V[H_{J_n}]$ extend $u_n$ to $T,\eta,a$ with the required sections. Indeed, each finite tuple
+occurs by a later term and \eqref{avoid} agrees by completeness
+of the word orders. For each $n<\omega$, choose $v_n$ in the induced
+$Q_t^{J_n}$ filter with all the tests of that extension by density.
+By \eqref{swapcyl}, $r\in N(v_n)$. Let $\tau=\sup(\{\eta\}\cup\{\ell^{v_n}:n<\omega\})<\om$.
+For every $n$, $r^{a,\tau}\in N(u_n)$.
+Indeed, use \eqref{avoid} below $\eta$ and the corresponding
+sections in $\mathcal F^{v_n}$ on $[\tau,\om)$.
+By \eqref{swapcyl} all $d_n$ are in the induced filters. Hence,
+$p,\widehat b$ are in the resulting filter by \eqref{memall}.
+Thus, $c$ is a reduction of $p$ and $C$ is complete in $P$.
+
+By Section~2 the words of $P$ are the words of $C$ followed by $\K_t$
+since $t\notin P_s$ for all $s\in B$.
+Apply \eqref{epos} at $D_W,P$. For all $J\in\mathcal J$ and $d\in D_J$, $e(\widehat d)=d$ in $\B(P)$ by \eqref{swapcyl}
+and completeness of the words of $C_J$. For each $p$ as above,
+choose $d\in D_W$ below all $\widehat d_n$ by closure.
+By \eqref{memall},
 \[
-       R*\C_\theta^+\simeq \C_\theta\times R .
+ 0<e(d)\leq\bigwedge_n e(\widehat d_n)
+ =\bigwedge_n d_n\leq\bigwedge_n p\restr J_n=p .
 \]
-The word order after the preparations is
-$S_\theta\times\operatorname{Add}(\omega,J')$.
-\end{proposition}
-\begin{proof}
-We prove the assertion at each cut, with the same identification
-on every earlier cut. At zero the two preparations are $R$.
-At a successor $\alpha+1$ the induction hypothesis identifies
-$R*\C_\alpha^+$ with $\C_\alpha\times R$. Work in the
-$\C_\alpha$-extension, with stage data interpreted by its filter.
-Here $R$ is still countably closed since $\C_\alpha$ adds no
-countable sequences of ordinals. After $R$ the old words
-$S_\alpha$ are unchanged and still ccc with \eqref{cat} by
-Sections~4--6. The product $S_\alpha\times Z$ is ccc and
-satisfies \eqref{cat} by Section~6 for $Z$ in the $S_\alpha$-extension
-and the composition argument of Lemma~\ref{category}.
-
-For each old label $t$, let $U$ be an $S_\alpha\times Z$-name
-forced to be in $\sigma(\I_t^\perp)$. Choose a sequence of unary
-tests covering $U$ and apply Lemma~\ref{testcover} to each test.
-The resulting countable list of $S_\alpha$-names is in the old
-model by countable closure. Apply Lemma~\ref{menu} on the old
-$A_t$ to the union. The resulting name is forced outside $U$
-by $1_{S_\alpha\times Z}$. In particular no condition can force
-an orthogonal cover of $\om$, by using $\om$ where a cover exists
-and $\varnothing$ elsewhere. Every nice name for a countable
-ordinal on $A_t$ is old by countable closure, since its code
-is a countable list of words and ordinals.
-
-The old preparation at that stage is dense in the enlarged
-one in the separative order. Let $q$ be an enlarged condition. We
-use its labels, height and rows, all old by countable closure.
-Replace each test by a covering list from Lemma~\ref{testcover}
-and close under bad projections. The countable list of old
-tests is old. The resulting cylinder is contained in the
-original cylinder, since every new tuple avoids all members
-of the covering list. Inclusion of the old conditions
-preserves order and incompatibility. Indeed, the old
-comparisons and sections agree by \eqref{tuplecriterion}
-and completeness of the old words. For every common extension
-$q$ of old $p_0,p_1$, the family $r_q$ is old by countable
-closure and $r_q\in N(p_0)\cap N(p_1)$. Thus, the inclusion
-induces an isomorphism of the completions by the cylinder
-criterion of Section~\ref{sec:swap}. The generic rows agree
-since decisions of each entry are dense. Over the old prefix
-the enlarged step after $R$ is therefore equivalent to the
-product of the old step and $R$. The comparisons on the new
-stage use only the old coordinates, so the enlarged words are
-$S_{\alpha+1}\times Z$.
-
-At a nonzero limit $\delta$, apply Lemma~\ref{threads} to the
-common completions of $R*\C_\alpha^+$ and $\C_\alpha\times R$
-for $\alpha<\delta$. In either order each condition is the meet
-of its restrictions to a countable list of proper cuts, with
-cut zero included. Indeed, choose one cut above each stage of
-its support as in the argument after Lemma~\ref{threads}.
-On the product side keep the $R$ coordinate at every cut.
-The inclusions commute and preserve the actual orders. Both
-full orders are countably closed. The isomorphism fixes the
-$R$ filter and all rows by the identifications on the proper
-cuts. The finite words are the union at proper cuts.
+Thus, $D_W\simeq P$ with the same rows by density.
 \end{proof}
 
 \section{The supercompact cardinal}
@@ -2348,48 +1208,48 @@ and forcing
 \]
 \end{theorem}
 \begin{proof}
-The aim is to obtain a homogeneous set at stage $\kappa$ of
-the image iteration. We first identify the old coordinates
-and preserve the failure of a countable orthogonal cover up
-to that stage.
+We take the old preparations first in the image iteration.
+After the remaining collapse we take one label at stage $\kappa$
+before all additional labels at stages below $\kappa$.
 
 Let
 \[
- L=\operatorname{Coll}(\om,{<}\kappa),\hspace{1em}\lambda=\kappa^+.
+ L=\operatorname{Coll}(\om,{<}\kappa),\hspace{1em}\lambda>\kappa,\hspace{1em}\lambda^{<\kappa}=\lambda.
 \]
-Here $L$ consists of countable partial functions $l$ on
-$[\om,\kappa)\times\om$ with $l(\xi,\eta)<\xi$ on the domain,
-ordered by extension. Countable unions of decreasing sequences
-are lower bounds. For every $\om\leq\xi<\kappa$, the generic function on
-$\{\xi\}\times\om$ is onto $\xi$, by density of deciding each
-argument and including each value. By inaccessibility of
-$\kappa$, $|L|=\kappa$ and $\mu^{\aleph_0}<\kappa$ for all
-$\mu<\kappa$. From $\kappa$ domains choose a $\Delta$-system
-of size $\kappa$. The first coordinates of its root are bounded
-in $\kappa$, so there are fewer than $\kappa$ functions on
-the root. Two conditions agreeing on the root have a common
-extension by union. Thus, $L$ is $\kappa$-cc.
+In Theorem~\ref{full} choose $\lambda=\kappa^+=2^\kappa$.
+For every $\om\leq\xi<\kappa$, let
+$L_\xi=\{l:B\to\xi\mid B\in[\{\xi\}\times\om]^{\leq\aleph_0}\}$
+with $l'\leq l\ \Longleftrightarrow\ l'\supseteq l$.
+Use $L=\prod_{\om\leq\xi<\kappa}L_\xi$ with countable support
+by $l\mapsto(l\restr(\{\xi\}\times\om))_{\om\leq\xi<\kappa}$
+with inverse $(l_\xi)_\xi\mapsto\bigcup_\xi l_\xi$.
+For every decreasing sequence $(l_n)_{n<\omega}$, $\bigcup_n l_n\in L$ and $(\forall n<\omega)\ \bigcup_m l_m\leq l_n$.
+For each $L$-generic $G_L$, $\{(\bigcup G_L)(\xi,\eta):\eta<\om\}=\xi$
+by density of deciding each argument and including each value. By inaccessibility, $|L|=\kappa$ and
+$|L_\xi|\leq|\xi|^{\aleph_0}<\kappa$. Thus, $L$ is
+$\kappa$-cc by Jech~\cite[Theorem~15.17(iii)]{Jech}.
 
-In $V^L$ we have $\kappa=\aleph_2$, $\ch$ and
-$\lambda^{\aleph_1}=\lambda$. Indeed, $L$ adds no reals.
-A name for a function $\om\to\lambda$ has a code of $\aleph_1$
-antichains of size less than $\kappa$ with answers in $\lambda$.
-There are at most $\lambda^{<\kappa}=\lambda$ codes since
-$\lambda=2^\kappa$ in $V$. In $V^L$ take the iteration of
-Theorem~\ref{main} of length $\kappa$. Define
+By the collapse, the $\kappa$-cc and closure,
+$1_L\f\kappa=\aleph_2\land\ch$.
+For each name for $f:\om\to\lambda$, use deciding antichains
+$(B_\xi)_{\xi<\om}$ with $|B_\xi|<\kappa$ and answers in $\lambda$.
+Thus, $1_L\f\lambda^{\aleph_1}=\lambda$ since
+$(|L\times\lambda|^{<\kappa})^{\aleph_1}=\lambda$ in $V$.
+In $V^L$ use Theorem~\ref{main} with length $\kappa$. Thus,
 \[
- P=L*\C_\kappa*S_\kappa .
+ P=L*\C_\kappa*S_\kappa,\hspace{1em}
+ 1_P\f \kappa=\aleph_2\ \land\ 2^{\aleph_0}=\lambda.
 \]
-The order $P$ is $\kappa$-cc by the chain conditions of the
-three factors. By Theorem~\ref{main}, $P$ forces
-$\kappa=\aleph_2$ and $2^{\aleph_0}=\lambda=\aleph_3$.
+The three factors are $\kappa$-cc, so $P$ is $\kappa$-cc.
 The collapse adds no codes for meager Borel sets, so
 Theorem~\ref{main} also proves the assertion on Luzin sets.
 
-Suppose $p\in P$ forces that $\dot\I$ is a $P$-ideal on an
-ordinal $\chi$ with neither alternative of $\pid$. Indeed,
-by choice we can transport the ideal under a bijection with
-an ordinal and strengthen to decide that ordinal.
+Suppose $p\in P$ forces that $\dot\I$ is a $P$-ideal on $\chi$ and
+\[
+ \chi\notin\sigma(\dot\I^\perp),\hspace{1em}
+ (\forall H\in[\chi]^{\aleph_1})\ [H]^{\leq\aleph_0}\not\subseteq\dot\I .
+\]
+Indeed, use a bijection with an ordinal $\chi$ and strengthen to decide $\chi$.
 Choose a cardinal $\nu>\kappa$ greater than the size of the
 transitive closure of all the data, including $P,\dot\I,\chi$,
 the prefix orders and the names for the stage data.
@@ -2402,276 +1262,168 @@ Jech~\cite[Lemma~20.14]{Jech}
 Use an ultrapower by a normal fine measure on
 $[\nu]^{<\kappa}$, so each restriction of $j$ to a set is
 in $V$. Write $\bar\C_\alpha,\bar S_\alpha$ for the stages of
-the image construction. In $M$ let
-\[
- P_* =j(L)*\bar\C_\kappa*\bar S_\kappa .
-\]
-Thus, $P_*$ stops just before the preparation at stage $\kappa$.
-In $M$ it is a complete suborder of $j(P)$. Indeed, after
-$j(L)*\bar\C_\kappa$ the remaining preparation is countably
-closed and the order $\bar S_\kappa$ is fixed by Section~6.
-The product of these two orders is followed by the quotient
-of the full words over $\bar S_\kappa$.
+the image construction.
 
-Let $H$ be any $j(P)$-generic filter over $V$. Define
+By $M^\nu\subseteq M$, all the old data and
+$j\restr P,j\restr\lambda,j\restr\chi$ are in $M$.
+Indeed, code each transitive closure by a relation on $\nu$
+and each restriction by the list of images of an enumeration.
+For every old prefix $A$ and each $A$-generic $H_A$ over $V$,
+by nice names in $\mathcal P(\nu\times A)^V\subseteq M$
+and the same transitive closure argument,
 \[
- H_*=H\cap P_*,\hspace{1em}
- G=\{q\in P:j(q)\in H\}.
+ \mathcal P(\nu)^{M[H_A]}=\mathcal P(\nu)^{V[H_A]},\hspace{1em}
+ H(\nu^+)^{M[H_A]}=H(\nu^+)^{V[H_A]} .
 \]
-Then, $H_*$ is generic over $M$ for $P_*$.
+Thus, the words, menus, ordinal names, tower and test codes
+and, after the words, the countable sequences of subsets of
+$\om^d$ agree. The old construction satisfies Sections~2--6 in
+$M$ since a contrary decision could be included in $H_A$ over $V$.
+
+Let $H$ be $j(P)$-generic over $V$ and $G=\{q\in P:j(q)\in H\}$.
 For each maximal antichain $A$ of $P$ in $V$, $|A|<\kappa$,
-so $j(A)=j\,''A$ by applying $j$ to an enumeration.
-By elementarity $j(A)$ is maximal in $j(P)$ in $M$.
-Thus, $G$ meets $A$. It is upward closed and any two
-members are compatible since $j$ preserves order and
-incompatibility. For each $u,v\in G$, use a maximal
-antichain of conditions extending both or incompatible
-with one. Its member in $G$ extends both. Thus, $G$ is
-generic over $V$ for $P$.
-By the lifting criterion~\cite[Proposition~9.1]{Cum},
-$j\,''G\subseteq H$ yields
+so $j(A)=j\,''A$ by an enumeration. By elementarity,
+$H\cap j(A)\ne\varnothing$, so $G\cap A\ne\varnothing$.
+Since $j$ preserves order and incompatibility, $G$ is upward closed
+and $(\forall u,v\in G)\ u\parallel_P v$.
+For all $u,v\in G$, choose a maximal antichain
+$B\subseteq\{q\in P:q\leq u,v\ \lor\ q\perp u\ \lor\ q\perp v\}$.
+Choose $q\in G\cap B$. Thus, $q\leq u,v$. Hence, $G$ is
+$P$-generic over $V$. By the lifting criterion~\cite[Proposition~9.1]{Cum}
+with $j\,''G\subseteq H$ and the canonical name for the generic filter,
 \[
  j^*:V[G]\longrightarrow M[H],\hspace{1em}
-        j^*(\tau[G])=j(\tau)[H],\hspace{1em} j^*(G)=H .
+ j^*(\tau[G])=j(\tau)[H],\hspace{1em}j^*(G)=H .
 \]
-The last equality uses the canonical name for the generic filter.
 
-We verify that the old construction can be used inside $M$.
-Every set of hereditary size at most $\nu$ in $V$ is in $M$
-by coding its transitive closure by a relation on $\nu$
-and using $M^\nu\subseteq M$. Thus, all the old data are in $M$.
-For each set of ground objects in the data, its list of images
-under $j$ is in $M$ by the same closure. In particular,
-$j\restr P,j\restr\lambda,j\restr\chi\in M$.
+In $M$ use the same product $R$ on $[\kappa,j(\kappa))$. Thus, $j(L)=L\times R$ by
+restriction with inverse union, since $M^\nu\subseteq M$.
+After $L$ the conditions of $R$ are old by countable closure.
+Use Section~7 with $\beta_\xi=\xi$. Conditions on $B\times\eta$, $\varnothing\ne B\in[[\kappa,j(\kappa))]^{\leq\aleph_0}$,
+$0<\eta<\om$, are dense in both orders by extension with $0$.
 
-Let $A$ be any old prefix order and $H_A$ generic over $V$.
-Then, $H_A$ is also generic over $M$. For each ordinal sequence
-of length at most $\nu$ in $V[H_A]$, choose in $V$ a name
-with deciding antichains and ordinal answers, with default
-zero outside the condition forcing the indicated length.
-Each antichain has size at most $\nu$ since $|A|\leq\nu$.
-The entire list of conditions and answers is in $M$ by closure.
-Thus, the sequence is in $M[H_A]$. The same holds for sequences
-from any fixed enumerated set in $M[H_A]$ by using indices.
-
-In particular the models agree on all nice names for towers,
-tests and row entries over an old prefix word order. Each code
-uses at most $\aleph_1$ countable antichains of words coded by
-ordinals. The models also agree on the menus of size at most
-$\aleph_1$, and after the words on the subsets of $\om^d$ and
-countable sequences of those subsets for every finite $d>0$.
-Hence, the tests, the absence of a countable orthogonal cover
-of a tower, and the menu property agree. Indeed, the names for
-the union and the avoiding ordinal in Lemma~\ref{menu} have
-the indicated codes. All these agreements hold as forcing assertions
-in $M$, since a condition forcing a discrepancy in the
-description of the old construction in $M$ could be included
-in a generic filter over $V$.
-
-In $M$ factor $j(L)$ as $L\times R$, where $R$ is the
-collapse on $[\kappa,j(\kappa))$ with countable conditions.
-In fact restriction of a function in $j(L)$ to the pairs
-with first coordinate below $\kappa$ and to the remaining
-pairs is the product isomorphism, with inverse union.
-The first factor is exactly $L$ by closure of $M$.
-The order $R$ is countably closed after $L$, since $L$ adds
-no countable sequences. Relabel the old Cohen symbols by
-$\zeta\mapsto j(\zeta)$ and define
+For each $\xi<\kappa$, let $O_\xi,E_\xi$ be the preparations
+at $\xi$ on $j\,''\lambda,j(\lambda)\sm j\,''\lambda$, respectively.
+By Proposition~\ref{swap} split the image stage into $O_\xi E_\xi$
+with the same word indices and rows. At limits apply Lemma~\ref{threads}
+to the prefixes before each pair by \eqref{memall}.
+In $M$ after $L$ use Proposition~\ref{diagonal} with an additional stage $D$
+and orders
 \[
-      J'=j(\lambda)\sm j\,''\lambda,\hspace{1em}
-      Z=\operatorname{Add}(\omega,J').
+ (O_\xi)_{\xi<\kappa}\ R\ D\ (E_\xi)_{\xi<\kappa},\hspace{1em}
+ R\ (O_\xi E_\xi)_{\xi<\kappa}\ D .
 \]
-By Proposition~\ref{extra0} in the extension by $L$, the
-old sequence of stages alone can be formed after $R$ over
-all the Cohen coordinates, with all enlarged tests.
-It is equivalent, including $R$, to $\C_\kappa\times R$
-over the $L$-extension. Its words are $S_\kappa\times Z$.
-The same assertions hold at each earlier cut.
+For each $\delta\leq\kappa$, let $O_{<\delta}=\{O_\xi:\xi<\delta\}$ and
+$E_{<\delta}=\{E_\xi:\xi<\delta\}$. Thus,
+\[
+ P_{O_\xi}=O_{<\xi},\hspace{1em}
+ P_{E_\xi}=\{R\}\cup O_{<\xi+1}\cup E_{<\xi},\hspace{1em}
+ P_D=O_{<\kappa}\cup\{R\}.
+\]
+The data of $E_\xi$ are over the prefix before $O_\xi$ in the
+second order, hence over $P_{E_\xi}$ in both orders by induction.
 
-We identify the old coordinates inside $\bar\C_\kappa$.
-For each $\alpha\leq\kappa$, write
+In $V[G]$ let $d_{\xi,t}$ be the tower code, menu and set of allowed
+ordinal names at $(\xi,t)$, $r_\xi(t)$ the row and $G_S$ the word filter.
+Let $\bar d,\bar r,\bar G_S$ be the corresponding objects in $M[H]$. Since $j^*(G)=H$ and $j(\xi)=\xi$,
 \[
- P_\alpha^0=L*\C_\alpha,\hspace{1em}
- \bar P_\alpha^0=j(L)*\bar\C_\alpha .
+ \bar d_{\xi,j(t)}=j^*(d_{\xi,t}),\hspace{1em}
+ \bar r_\xi(j(t))=j^*(r_\xi(t)),\hspace{1em}
+ \bar G_S=j^*(G_S).
 \]
-Use the prefix inclusions with trivial remaining coordinates.
-For each $\xi<\kappa$, define
-\[
- H_\xi^0=G\cap P_\xi^0,\hspace{1em}
- \bar H_\xi=H\cap\bar P_\xi^0 .
-\]
-Since $j(\xi)=\xi$, $j(P_\xi^0)=\bar P_\xi^0$ and
-\[
- \begin{aligned}
- H_\xi^0&=\{q\in P_\xi^0:j(q)\in\bar H_\xi\},&
- j^*(H_\xi^0)&=H\cap j(P_\xi^0)=\bar H_\xi .
- \end{aligned}
-\]
-The first equality defines $H_\xi^0$ in $M[\bar H_\xi]$
-since $j\restr P\in M$. By the second and definability of
-name evaluation, for every $P_\xi^0$-name $\tau$ in $V$,
-\[
-                   j^*(\tau[H_\xi^0])=j(\tau)[\bar H_\xi].
-\]
-
-Let $T_\xi,\bar T_\xi$ denote the old and image names for the
-label set at stage $\xi<\kappa$. Each old label is an ordinal
-below $\lambda$. Define
-\[
-        O_\xi=\{j(t):t\in T_\xi[H_\xi^0]\},\hspace{1em}
-        E_\xi=\bar T_\xi[\bar H_\xi]\sm O_\xi .
-\]
-For every $t\in T_\xi[H_\xi^0]$,
-$j(t)\in j^*(T_\xi[H_\xi^0])=\bar T_\xi[\bar H_\xi]$.
-Apply the formula for name evaluation to the $P_\xi^0$-names
-for the tower code, menu and set of allowed ordinal names
-at each label. For every $a$ of size at most $\aleph_1$
-in $V[H_\xi^0]$, $j^*(a)=j^*\,''a$ by an enumeration
-since $j^*$ fixes every ordinal at most $\om$.
-Apply the equality to $A_t$, each tower code and the
-set of all allowed ordinal names at $t$. Each has size at
-most $\aleph_1$ by Section~3 in $V[H_\xi^0]$.
-Each deciding antichain is countable. For every Cohen
-coordinate $\zeta$ and each word coordinate $(\alpha,u)$
-with $\alpha<\xi$,
-\[
-        j^*(\zeta)=j(\zeta),\hspace{1em}
-        j^*((\alpha,u))=(\alpha,j(u)).
-\]
-The entry indices and ordinal answers are below $\om$.
-Thus, the tower, menu and allowed entry codes at $j(t)$
-are exactly the relabeled old ones.
-
-Let $r_\xi,\bar r_\xi$ be the old and image rows. For every
-$t\in T_\xi[H_\xi^0]$ and each $\eta<\om$,
-\[
-                \bar r_\xi(j(t),\eta)=j^*(r_\xi(t,\eta)).
-\]
-Indeed, the row is the union of the rows in the stage filter,
-and $j^*(H_{\xi+1}^0)=\bar H_{\xi+1}$. The right side is
-the relabeled entry by the calculation on names. The $L$
-filter is the restriction of the $j(L)$ filter since
-$j(l)=l$ for every $l\in L$.
-
-These equalities hold as forcing assertions in $M$.
-Indeed, a contrary decision in $\bar P_{\xi+1}^0$ in $M$
-would hold in a $j(P)$-generic filter over $V$ through
-that condition, contrary to the equalities above. At each
-$\xi<\kappa$, after identifying the earlier $O$ stages,
-the $L$ filter and the earlier $O$ rows determine $H_\xi^0$
-by \eqref{memall} and Proposition~\ref{extra0}. Thus, the
-data on $O_\xi$ are the original names on that prefix.
-The data on $E_\xi$ may use the full preceding prefix.
-
-Apply Proposition~\ref{diagonal} in $M$ after $j(L)$,
-over the full initial Cohen order. Denote the iteration of
-the $E$ preparations after the $O$ preparations by $C^E$.
-Let $S^E$ denote the resulting entire word order, with
-initial words $S_\kappa\times Z$. We have, up to equivalence,
-\begin{equation}\label{factorfinal}
-        P_*\simeq
-        L*\bigl((\C_\kappa\times R)*C^E*S^E\bigr).
-\end{equation}
-Now choose $H$ through $j(p)$, so $p\in G$.
-In \eqref{factorfinal}, restriction to the old coordinates
-and inverse relabeling yield exactly $G$. Indeed, the
-$L$ filter and all the old rows agree, so the old preparation
-filter agrees by \eqref{memall}. Let $G_S$ and $\bar G_S$
-be the full word filters of $G$ and $H$, respectively.
+For each $a\in V[G]$ of size at most $\aleph_1$,
+$j^*(a)=j^*\,''a$ by an enumeration since $(\forall\alpha\leq\om)\ j^*(\alpha)=\alpha$. Apply the equality to the codes, menus, sets
+of allowed names, rows and deciding antichains by Section~3.
 For every $w\in S_\kappa$,
-\[
- w\in G_S\ \Longleftrightarrow\ j(w)\in\bar G_S
-           \ \Longleftrightarrow\ j(w)\in\bar G_S\cap\bar S_\kappa .
-\]
-The first equivalence holds since $j^*(G_S)=\bar G_S$
-by the canonical name and $w$ is a finite word coded by
-ordinals. Its stage indices are below $\kappa$, so $j(w)$
-is the relabeled word in $\bar S_\kappa$. The old coordinates
-are closed under predecessors, so Section~2 applies.
+$j^*(w)=\bar w=\{((\alpha,j(u)),b):((\alpha,u),b)\in w\}$
+since $\alpha<\kappa$ and all ordinal answers and indices are below $\om$.
+Since $j(l)=l$ for all $l\in L$, the $L$ filter agrees.
+By \eqref{memall}, the $L$ filter and $(r_\alpha)_{\alpha<\xi}$
+determine the old preparation filter up to $\xi$. Thus, use the old names at
+$O_\xi$ over $O_{<\xi}$ after relabeling. These equalities hold in $M$
+as forcing assertions since a contrary decision could be included in
+$H$ over $V$.
 
-Thus, $G\in M[H_*]$ and $G$ is generic over $M$.
-Let $\I=\dot\I[G]\in M[G]$.
-In $M[G]$ the family $\I$ is a $P$-ideal on $\chi$
-with no countable orthogonal cover. Indeed, a cover there
-would be one in $V[G]$. All countable subsets of members
-and all sequences of members in $M[G]$ have the required
-witnesses in the same family by the $P$-ideal property in
-$V[G]$.
-
-Work in $M$ after $L*\C_\kappa$ in \eqref{factorfinal}.
-Here $R$ is countably closed, and $S_\kappa$ is ccc with
-\eqref{cat}. The restriction to $R$ and the initial words is
-generic for
-\[
-                         R\times S_\kappa\times Z .
-\]
-Indeed, after $R$ the remaining preparation $C^E$ is
-countably closed and the initial words $S_\kappa\times Z$
-are unchanged. Thus, $C^E$ and the initial words form a
-product followed by the quotient of $S^E$ over those words.
-In particular we can first use $S_\kappa$, then $R$, then $Z$
-in the restricted extension. After $S_\kappa$ we are in $M[G]$.
-By Lemma~\ref{closedpres}, $R$ adds no countable sequences
-over $M[G]$ and preserves the failure of a countable orthogonal
-cover of $\I$. In particular $\I$ is still a $P$-ideal.
-By Lemma~\ref{Cohen}, $\chi\notin\sigma(\I^\perp)$ after $Z$.
-By Section~8, $\langle\I\rangle$ is a $P$-ideal there and
-$\langle\I\rangle^\perp=\I^\perp$.
-
-After $L*(\C_\kappa\times R)$, apply the conclusion after
-Theorem~\ref{mixedmaster} at cut zero to $C^E,S^E$,
-with initial words $S_\kappa\times Z$ and the ideal
-$\langle\I\rangle$ in the initial word extension. Thus,
+To define $D$, work after $L*\C_\kappa*R$ in the first order.
+Since $S_\kappa$ is fixed before $R$, by Section~4
+\begin{equation}\label{factorfinal}
+ L*\C_\kappa*R*S_\kappa\simeq L*\C_\kappa*(R\times S_\kappa).
+\end{equation}
+Let $G'$ be the $P$ filter in \eqref{factorfinal}, $G'_S$ the word filter, $H_R$ the $R$ filter and
+$W=M[G'][H_R]$. Suppose $p\in G'$. In $M[G']$, $\I=\dot\I[G']$
+is a $P$-ideal on $\chi$ with no countable orthogonal cover.
+Indeed, a contrary decision could be included in a $P$ filter over $V$.
+Any cover in $M[G']$ is one in $V[G']$ and all
+witnesses in $\I$ in $V[G']$ are in $M[G']$. By \eqref{factorfinal} and Section~4,
 \begin{equation}\label{missing}
-                M[H_*]\models\chi\notin\sigma(\I^\perp).
+             W\models\chi\notin\sigma(\I^\perp).
 \end{equation}
 
-In $M[H_*]$, $|\chi|,|\I|\leq\aleph_1$ since $j(L)$
-collapses $\nu$ to $\aleph_1$ and $|\chi|,|\dot\I|\leq\nu$
-in $M$. By Section~8 with $M\subseteq M[G]\subseteq M[H_*]$,
-$\langle\I\rangle$ is a $P$-ideal since $P_*$ is countably
-closed followed by ccc. By \eqref{missing}, $|\chi|=\aleph_1$.
-Choose a bijection $e:\om\to\chi$.
-Define
+For each ordinal $\theta$, $(\theta^\omega)^W=(\theta^\omega)^{M[G']}$.
+Indeed, each $S_\kappa$-name for such a sequence has a code of
+countably many countable deciding antichains with ordinal answers,
+old before $R$ by closure. By a well-order of $\I$ in $M[G']$,
+$(\I^\omega)^W=(\I^\omega)^{M[G']}$. Thus, $\I$ is still a $P$-ideal.
+Since $j(L)$ collapses $\nu$ to $\aleph_1$ and
+$|\chi|,|\dot\I|\leq\nu$ in $M$, by \eqref{missing}
+$|\chi|=\aleph_1$ and $|\I|\leq\aleph_1$ in $W$.
+Choose a bijection $e:\om\to\chi$. By Section~1 choose a tower
+$a$ with
 \[
- \J=\{b\in\pwr:(\exists a\in\I)\ e\,''b\subseteq^* a\}.
+ \I(a)=\{e^{-1}[b]:b\in\I\},\hspace{1em}
+ \om\notin\sigma(\I(a)^\perp)
 \]
-The ideal $\J$ is generated by the sets $e^{-1}[a]$ for
-$a\in\I$, including all finite enlargements. Thus, $\J$ is
-an $\aleph_1$-generated $P$-ideal. By \eqref{missing},
-$\om\notin\sigma(\J^\perp)$ since $e$ takes a cover to a cover.
-By Section~1 and the image of Section~6 at stage $\kappa$,
-choose a label $t$ with $\J=\I(a_t)$.
+since $e$ preserves intersections and countable unions.
 
-In $M[H]$ define
+Let $b=\bv{p\in G'}_{S_\kappa}$. By the maximum principle choose
+$S_\kappa$-names for $e,a$ below $b$ with $a$ nice and
+$\neg b\f a=\langle\xi:\xi<\om\rangle$. At $D$ use $T=\{0\}$
+with tower name $\bar a$ and menu $A=\kappa\times j\,''\lambda$.
+Replace each $w$ in $a$ by $\bar w$.
+After $R$, $|A|=\aleph_1$. Since $A$ includes all initial coordinates,
+by the maximum principle we have the conclusion of Lemma~\ref{menu}.
+Since the default ideal is $\pwr$, $\sup E_{(D,0)}=\om$ by Section~3.
+
+In the second order the data at $D$ agree by induction on $P_D$.
+Indeed, $A$ is closed by the description of the menus, so
+$\bar S_\kappa[A]=\{\bar w:w\in S_\kappa\}$ by Section~2.
+The tower name is still on $A$ by completeness, with the same
+allowed entries since the remaining preparation adds no countable antichain codes. By Section~6 let $t$ be the least label at stage
+$\kappa$ with pair $(A,\bar a)$. By Proposition~\ref{swap} take $t$
+first with $(D,0)\mapsto(\kappa,t)$. Thus, the second order is an
+initial part of the image preparation.
+
+Choose $H$ through $j(p)$. By Proposition~\ref{diagonal} the rows agree,
+in particular $E_{(\kappa,t)}=E_{(D,0)}$.
+In \eqref{factorfinal} the $L$ filter and all old rows agree, so the
+$\C_\kappa$ filter agrees by \eqref{memall}. For each $w\in S_\kappa$,
 \[
-  Y=\{x_{t,\xi}:\xi\in U_t\},\hspace{1em}
-  f:\om\longrightarrow j(\chi),\hspace{1em} f(x)=j(e(x)).
+ w\in G_S\ \Longleftrightarrow\ j^*(w)\in\bar G_S
+          \ \Longleftrightarrow\ \bar w\in\bar G_S
+          \ \Longleftrightarrow\ w\in G'_S .
 \]
+Indeed, later preparation is countably closed and the words on
+$A$ are complete by Sections~2 and~6. Thus, $G'=G$ and $p\in G'$
+since $j(p)\in H$.
+Thus, in $M[H]$ the set $Y=\{x_{(\kappa,t),\xi}:\xi\in U_{(\kappa,t)}\}$ is unbounded
+and homogeneous for $\I(a)$ by Section~4.
+
+Define $f:\om\to j(\chi)$ by $f(x)=j(e(x))$.
 The injection $f$ is in $M[H]$ since $j\restr\chi\in M$.
-By Section~4, $|f\,''Y|=\aleph_1$. For every countable
-$D'\subseteq f\,''Y$, let $B=f^{-1}[D']$. By \eqref{order}
-as in Section~4, $B\subseteq^*a_{t,\zeta}$ for some
-$\zeta\in U_t$ above all its indices. Since $a_{t,\zeta}\in\J$
-in $M[H_*]$, choose $a\in\I$ with $e\,''a_{t,\zeta}\subseteq^*a$.
-Then,
+Thus, $|f\,''Y|=\aleph_1$. For every countable $D'\subseteq f\,''Y$,
+choose $\zeta<\om$ with $f^{-1}[D']\subseteq^*a_\zeta$. Let $c_\zeta=e\,''a_\zeta\in\I$.
+Thus,
 \[
-       D'=f\,''B\subseteq^* f\,''a_{t,\zeta}
-           \subseteq^* j\,''a=j^*(a)\in j^*(\I).
+  D'\subseteq^* f\,''a_\zeta
+     =j\,''c_\zeta=j^*(c_\zeta)\in j^*(\I),
 \]
-The equality holds by countability of $a$ in $V[G]$.
-Since $j^*(\I)$ contains all finite sets, $D'\in j^*(\I)$.
+since $c_\zeta\in\I$ is countable in $V[G]$.
+Hence, $D'\in j^*(\I)$ since $j^*(\I)$ contains the finite subsets of $j(\chi)$.
 Thus, $f\,''Y$ is homogeneous, contrary to $j(p)\in H$.
 \end{proof}
 
-For every cardinal $\lambda>\kappa$ with
-$\lambda^{<\kappa}=\lambda$ in $V$, the same proof yields
-$2^{\aleph_0}=\lambda$. Indeed, $L$ is $\kappa$-cc of size
-$\kappa$. Each name for a function $\om\to\lambda$ has a
-code of $\aleph_1$ antichains of size less than $\kappa$
-with answers in $\lambda$. Thus, $\lambda^{\aleph_1}=\lambda$
-after $L$ by $\lambda^{<\kappa}=\lambda$. Choose $\nu$ above
-the size of the data including $\lambda$ as before.
+Thus, for every cardinal $\lambda>\kappa$ with $\lambda^{<\kappa}=\lambda$
+in $V$, the same proof yields $2^{\aleph_0}=\lambda$.
 
 In particular, in the extension of Theorem~\ref{full} let
 $D_0=([\lambda]^{<\kappa})^V$ and, for each $i<\lambda$,
